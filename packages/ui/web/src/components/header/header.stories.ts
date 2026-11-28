@@ -52,3 +52,16 @@ export const MobileNarrow: Story = {
         },
     },
 };
+
+/**
+ * The header at 1920 px, wider than 1440 px: its parts sit in the page column, 1200 px wide and centered, while its
+ * background and its bottom border fill the width.
+ */
+export const DesktopWide: Story = {
+    globals: { viewport: { value: 'wide', isRotated: false } },
+    parameters: {
+        viewport: {
+            options: { wide: { name: '1920 px', styles: { width: '1920px', height: '640px' }, type: 'desktop' } },
+        },
+    },
+};
