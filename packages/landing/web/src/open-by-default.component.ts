@@ -9,8 +9,8 @@ import {
 
 /**
  * The open-by-default section of the landing page: four Cards that say what Critsource promises about its code, its
- * rules, your data, and where it runs, and a link to the roadmap. A Planned Chip marks each promise that is not built
- * yet, and stays until it ships. The section names no price, plan, or tier.
+ * rules, your data, and where it runs, and a link to the roadmap. A Planned Chip marks the export and self-hosting
+ * promises, which are not built yet, and stays until each ships. The section names no price, plan, or tier.
  */
 @Component({
     selector: 'dma-open-by-default',
