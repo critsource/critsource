@@ -1,5 +1,6 @@
 import { type ElementDimensions } from '@angular/cdk/testing';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { type ComponentFixture } from '@angular/core/testing';
 import { page } from 'vitest/browser';
 import { OpenByDefaultComponent } from './open-by-default.component';
 import { OpenByDefaultHarness } from '@critsource/landing-web/testing';
@@ -55,15 +56,30 @@ async function getCard(harness: OpenByDefaultHarness, title: string): Promise<Ca
 
 describe('OpenByDefaultComponent', () => {
     @Component({
-        template: `<dma-open-by-default />`,
+        template: `<dma-open-by-default [style.inline-size]="inlineSize()" />`,
         imports: [OpenByDefaultComponent],
     })
-    class TestComponent {}
+    class TestComponent {
+        public readonly inlineSize = signal<string | null>(null);
+    }
 
     async function setupTest() {
-        const { harness } = await setupTestEnvironment({ host: TestComponent, harness: OpenByDefaultHarness });
+        const { fixture, harness } = await setupTestEnvironment({ host: TestComponent, harness: OpenByDefaultHarness });
 
-        return { harness };
+        return { fixture, harness };
+    }
+
+    /** Narrows the section, so the column of its content, which holds the Cards, is the given width in px. */
+    async function setColumnWidth(
+        fixture: ComponentFixture<TestComponent>,
+        harness: OpenByDefaultHarness,
+        width: number,
+    ): Promise<void> {
+        const host = await (await harness.host()).getDimensions();
+        const content = await (await harness.getSection()).getContentBox();
+
+        fixture.componentInstance.inlineSize.set(`${String(width + host.width - content.width)}px`);
+        expect((await (await harness.getSection()).getContentBox()).width).toBeCloseTo(width);
     }
 
     const { innerWidth, innerHeight } = window;
@@ -186,6 +202,20 @@ describe('OpenByDefaultComponent', () => {
             const { top, bottom } = await (await harness.getIntro()).getBox('intro');
 
             expect(bottom - top).toBeGreaterThan(0);
+        });
+
+        it('should keep the Cards in the column when it is narrower than the minimum width of Card', async () => {
+            const { fixture, harness } = await setupTest();
+
+            await setColumnWidth(fixture, harness, 265);
+            const boxes = await getCardBoxes(harness);
+
+            expect(boxes.map((box) => box.width)).toEqual([
+                expect.closeTo(265),
+                expect.closeTo(265),
+                expect.closeTo(265),
+                expect.closeTo(265),
+            ]);
         });
 
         it('should set each Planned Chip on a row of its own, below the title and text of its Card', async () => {

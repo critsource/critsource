@@ -24,6 +24,14 @@
     display: grid;
 }
 
+// A stack has no columns to drop, so the Cards give up the minimum width of Card and take the width of the column, even
+// when a classic scrollbar leaves less than size.card-min at 320 px.
+@media (width < breakpoints.$breakpoint-desktop) {
+    .cards dma-card {
+        min-inline-size: 0;
+    }
+}
+
 // From the desktop breakpoint up, the Cards sit in two columns space.24 apart, until four fit at the minimum width of
 // Card, size.card-min (17.5rem): 4 × 17.5rem and 3 × 1.5rem make 74.5rem. Container queries can't read custom
 // properties, so the width spells out the token and the gap. Three columns would leave the last Card alone on a row,
