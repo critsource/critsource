@@ -11,6 +11,7 @@ This roadmap shows what Critsource builds now, what comes next, and what comes l
 
 - [Landing page](https://github.com/critsource/critsource/issues/200): visitors learn what Critsource is and where it is headed.
 - [Privacy, Accessibility, and Not found pages](https://github.com/critsource/critsource/issues/290): visitors read how Critsource handles their data and how accessible it is, and an unknown path shows a Not found page.
+- [Animated transitions](https://github.com/critsource/critsource/issues/325): components and pages animate as they change state or route, and follow the reader's preference for reduced motion.
 
 ## Next
 
