@@ -115,7 +115,7 @@ A device without the local font, such as most Linux and Android devices, skips t
 
 ## Roadmap timeline
 
-The Roadmap page of the Docs file draws the epics of [`ROADMAP.md`](../ROADMAP.md) as a timeline, with an arrow from each epic to the epics it unblocks. The board uses the semantic tokens of the design system, so it serves both color schemes. Update it in the pull request that changes the roadmap, then export it again:
+The Roadmap page of the Docs file draws the epics of [`ROADMAP.md`](../ROADMAP.md) as a timeline, with an arrow from each epic to the epics it unblocks. The board uses the semantic tokens of the design system through the shared library, so it serves both color schemes, and a token change reaches it. Update it in the pull request that changes the roadmap, then export it again:
 
 1. Move, add, or remove the cards on the Roadmap board, and redraw the arrows of each card that moved, since an arrow doesn't follow its cards.
 2. Activate the Dark theme of the Color scheme group, and export the board as a PNG at 2x over `docs/images/roadmap-dark.png`.
