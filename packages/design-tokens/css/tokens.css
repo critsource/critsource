@@ -20,6 +20,8 @@
     --color-neutral-63: #808b96;
     /** oklch(0.77 0.018 248) */
     --color-neutral-77: #acb6bf;
+    /** oklch(0.86 0.012 248) */
+    --color-neutral-86: #cbd2d9;
     /** oklch(0.91 0.008 248) */
     --color-neutral-91: #dde2e6;
     /** oklch(0.94 0.006 248) */
@@ -391,11 +393,11 @@
 @media (prefers-color-scheme: light) {
     :root:not([data-theme='dark']) {
         color-scheme: light;
-        --color-background-page: var(--color-neutral-99);
-        --color-background-surface: var(--color-neutral-97);
+        --color-background-page: var(--color-neutral-97);
+        --color-background-surface: var(--color-neutral-94);
         --color-background-raised: var(--color-neutral-99);
         --color-background-sunken: var(--color-neutral-94);
-        --color-background-footer: var(--color-neutral-94);
+        --color-background-footer: var(--color-neutral-91);
         /** Fill behind secondary and quiet buttons, nav links, tabs, and FAQ rows on hover */
         --color-background-hover: var(--color-neutral-91);
         --color-background-hover-raised: var(--color-background-hover);
@@ -408,11 +410,11 @@
         /** Primary button fill on hover */
         --color-accent-hover: var(--color-red-41);
         --color-secondary-default: var(--color-green-41);
-        --color-border-divider: var(--color-neutral-91);
+        --color-border-divider: var(--color-neutral-86);
         --color-border-control: var(--color-neutral-52);
         --color-border-strong: var(--color-foreground-default);
         --color-focus-ring: var(--color-blue-52);
-        --opacity-glow: 0.07;
+        --opacity-glow: 0.15;
         --shadow-raised: 0px 1px 3px 0px #0f172a12;
     }
 }
@@ -420,11 +422,11 @@
 /* color/light */
 :root[data-theme='light'] {
     color-scheme: light;
-    --color-background-page: var(--color-neutral-99);
-    --color-background-surface: var(--color-neutral-97);
+    --color-background-page: var(--color-neutral-97);
+    --color-background-surface: var(--color-neutral-94);
     --color-background-raised: var(--color-neutral-99);
     --color-background-sunken: var(--color-neutral-94);
-    --color-background-footer: var(--color-neutral-94);
+    --color-background-footer: var(--color-neutral-91);
     /** Fill behind secondary and quiet buttons, nav links, tabs, and FAQ rows on hover */
     --color-background-hover: var(--color-neutral-91);
     --color-background-hover-raised: var(--color-background-hover);
@@ -437,11 +439,11 @@
     /** Primary button fill on hover */
     --color-accent-hover: var(--color-red-41);
     --color-secondary-default: var(--color-green-41);
-    --color-border-divider: var(--color-neutral-91);
+    --color-border-divider: var(--color-neutral-86);
     --color-border-control: var(--color-neutral-52);
     --color-border-strong: var(--color-foreground-default);
     --color-focus-ring: var(--color-blue-52);
-    --opacity-glow: 0.07;
+    --opacity-glow: 0.15;
     --shadow-raised: 0px 1px 3px 0px #0f172a12;
 }
 
