@@ -41,6 +41,13 @@ config:
     MD024:
         siblings_only: true
 
+    # Allow the HTML of an image that follows the color scheme of the reader, which Markdown has no syntax for.
+    MD033:
+        allowed_elements:
+            - picture
+            - source
+            - img
+
     # Resolve a link that starts with / from the root of the repository, as GitHub does.
     relative-links:
         root_path: "."

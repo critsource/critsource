@@ -11,7 +11,7 @@ Critsource is an open-source web app for dungeon masters and players of Dungeons
 
 ## Features
 
-Every tool is open to all users, except those marked for dungeon masters (DMs).
+Every tool is open to all users, except those marked for dungeon masters (DMs). [`ROADMAP.md`](ROADMAP.md) shows the order in which they get built.
 
 ### Rules and dice
 

@@ -13,6 +13,7 @@ The designs live in [Penpot](https://penpot.app), in the Critsource project of t
 | Tablet                     | Landing page, Privacy, Accessibility, Not found | The wireframes of every page at tablet widths.                                                                                   | [Open][tablet]        |
 | Mobile                     | Landing page, Privacy, Accessibility, Not found | The wireframes of every page at mobile widths.                                                                                   | [Open][mobile]        |
 | Landing page · exploration | Mood board, Wireframe                           | The mood board and the first wireframe of the landing page.                                                                      | [Open][exploration]   |
+| Docs                       | Roadmap                                         | The roadmap timeline that `ROADMAP.md` shows, in both color schemes.                                                             | [Open][docs]          |
 
 The design system is a shared library: Desktop, Tablet, and Mobile use its components, so a change to a component reaches every page that uses it.
 
@@ -114,6 +115,16 @@ Every face uses `font-display: swap`, so text shows at once in a fallback and sw
 
 A device without the local font, such as most Linux and Android devices, skips the fallback face and shows the generic family until the family loads.
 
+## Roadmap timeline
+
+The Roadmap page of the Docs file draws the epics of [`ROADMAP.md`](../ROADMAP.md) as a timeline, with an arrow from each epic to the epics it unblocks. The board uses the semantic tokens of the design system through the shared library, so it serves both color schemes, and a token change reaches it. Update it in the pull request that changes the roadmap, then export it again:
+
+1. Move, add, or remove the cards on the Roadmap board, and redraw the arrows of each card that moved, since an arrow doesn't follow its cards.
+2. Activate the Dark theme of the Color scheme group, and export the board as a PNG at 2x over `docs/images/roadmap-dark.png`.
+3. Activate the Light theme, export the board the same way over `docs/images/roadmap-light.png`, and switch back to Dark.
+
+The images are PNG rather than SVG: GitHub shows an SVG as an image, which can't load the fonts that Penpot's export names, so its text would fall back to another font.
+
 ## With an agent
 
 The Penpot MCP server lets an agent read and export the shapes of a file, but only of the file that a team member has open with the Penpot MCP plugin. Without that, give the agent the view links above.
@@ -123,3 +134,4 @@ The Penpot MCP server lets an agent read and export the shapes of a file, but on
 [tablet]: https://design.penpot.app/?screen=viewer&file-id=e7ca6b81-c0d3-8029-8008-fdd9ebc3e35a&page-id=30236a8e-51bf-80ba-8008-fdda9ba4ceea&section=interactions&index=0&share-id=dd7e7b56-b6cb-4652-9ee0-1f8095c3b4b0
 [mobile]: https://design.penpot.app/?screen=viewer&file-id=110d30a4-9d92-80de-8008-edd7f79f65a1&page-id=110d30a4-9d92-80de-8008-edd7f79f65a2&section=interactions&index=0&share-id=ecd810d5-8de8-4fc6-9285-31c76e35bf13
 [exploration]: https://design.penpot.app/?screen=viewer&file-id=275e4692-9a43-8087-8008-ecfce5bd5ca1&page-id=275e4692-9a43-8087-8008-ecfce5bd5ca2&section=interactions&index=0&share-id=3564107c-c9f0-42b8-be20-a6ac3fae426f
+[docs]: https://design.penpot.app/?screen=viewer&file-id=3db45ae8-1dfd-81ce-8009-03dff6bb3ee8&page-id=3db45ae8-1dfd-81ce-8009-03dff6bb3ee9&section=interactions&index=0&share-id=71c6fb27-bb29-4385-8fec-a664c039083d
