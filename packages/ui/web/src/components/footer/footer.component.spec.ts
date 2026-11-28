@@ -4,6 +4,7 @@ import { page } from 'vitest/browser';
 import { FooterComponent } from './footer.component';
 import { LinkComponent } from '../link';
 import { LinkGroupComponent } from '../link-group';
+import { Theme } from '../../theme';
 import {
     FooterHarness,
     InMemoryStorage,
@@ -154,6 +155,22 @@ describe('FooterComponent', () => {
         for (const part of ['tagline', 'license', 'attribution', 'notice'] as const) {
             expect(await harness.getTextLook(part)).toEqual(muted);
         }
+    });
+
+    // The divider sits on the footer background, so in no theme may the two share a color.
+    describe.each([Theme.Dark, Theme.Light])('in the %s theme', (theme) => {
+        afterEach(() => {
+            document.documentElement.removeAttribute('data-theme');
+        });
+
+        it('should draw the divider line in another color than its background', async () => {
+            const { harness } = await setupTest();
+
+            document.documentElement.setAttribute('data-theme', theme);
+            const look = await harness.getLook();
+
+            expect(look.dividerColor).not.toBe(look.background);
+        });
     });
 
     describe('on narrow screens', () => {

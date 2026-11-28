@@ -84,7 +84,7 @@ expect(await harness.getLook()).toEqual({
 });
 ```
 
-`readColorToken` throws when `tokens.css` doesn't define the token. In Dark, `--color-background-hover` and `--color-background-raised` share a color, so a test that compares two states checks a property that tells them apart, such as a border.
+`readColorToken` throws when `tokens.css` doesn't define the token. In Dark, `--color-background-hover` and `--color-background-raised` share a color. In Light, `--color-background-surface` shares one with `--color-background-sunken`, and `--color-background-footer` with `--color-background-hover`. A test that compares two tokens of such a pair checks a property that tells them apart, such as a border.
 
 ## The pointer setup file
 
