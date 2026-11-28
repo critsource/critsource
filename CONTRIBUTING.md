@@ -16,6 +16,8 @@ The [Critsource project](https://github.com/orgs/critsource/projects/10) has two
 - **Epic status.** An epic moves to In progress when its first sub-issue does, and to Done when its last sub-issue does. Epics skip In review, since review happens on the pull requests of their sub-issues.
 - **Blocked epics.** When an epic in progress gets blocked, the next Ready epic moves to In progress, and the blocked epic goes back to Ready until its blocker clears.
 
+[`ROADMAP.md`](ROADMAP.md) groups the epics that users notice by their status on the Epics board: those in In progress or Ready under Now, the first one or two in Backlog, in board order, under Next, and the rest of Backlog under Later. Internal epics, such as those for CI or Storybook, stay off it. Update the file in the pull request that moves an epic between groups or closes it.
+
 ## Using AI tools
 
 AI tools are welcome on the terms that [`GOVERNANCE.md`](GOVERNANCE.md#roles) sets for everyone in every role, maintainers included. This section spells out what those terms ask of each kind of contribution.
