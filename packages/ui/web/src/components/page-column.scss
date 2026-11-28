@@ -1,0 +1,7 @@
+// The column that the content of a full-width band of a page sits in, such as that of Header, Section, and Footer: at
+// most the content width wide, and centered in the band. The band keeps the page margin as its inline padding, so up to
+// 1440 px the column fills the band inside that padding, and above it the column of every band lines up.
+@mixin page-column {
+    max-inline-size: var(--size-content-max);
+    margin-inline: auto;
+}
