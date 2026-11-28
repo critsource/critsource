@@ -60,6 +60,7 @@ export const MobileNarrow: Story = {
 export const DesktopWide: Story = {
     globals: { viewport: { value: 'wide', isRotated: false } },
     parameters: {
+        layout: 'fullscreen',
         viewport: {
             options: { wide: { name: '1920 px', styles: { width: '1920px', height: '640px' }, type: 'desktop' } },
         },
