@@ -8,7 +8,9 @@ $content: '#{$host} > .content';
 
 // A bar 68 px tall: the 44 px of the buttons with the block padding around them. Penpot lays its divider over the bottom
 // edge, so the bottom border takes its place across the full width, and the block-end padding gives up the width of
-// the border. The header is a size container, so the Menu button can drop its label where the bar runs out of room.
+// the border. The header is a size container, so the Menu button can drop its label where the bar runs out of room. It
+// stays the container rather than its content, since the two are as wide up to 1440 px, and the bar runs out of room
+// only far below that.
 #{$host} {
     box-sizing: border-box;
     display: block;

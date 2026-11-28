@@ -74,7 +74,7 @@ The `exports` of [`package.json`](package.json) point at the TypeScript sources,
 
 ### Shared Sass
 
-Sass that more than one component needs lives in [`@critsource/design-tokens`](../../design-tokens/README.md#the-sass), next to the tokens it reads, and a stylesheet imports it with `@use`. The package has three partials: `breakpoints.scss` for the desktop breakpoint, `typography.scss` for the `typography($name)` mixin, which sets the font properties of a `--typography-*` token, and `narrow-bar.scss` for the `narrow-bar-button($container, $button)` mixin, which shows the button of a narrow bar as its icon alone. A component stylesheet defines no copy of any of them:
+Sass that projects other than this one may need lives in [`@critsource/design-tokens`](../../design-tokens/README.md#the-sass), next to the tokens it reads, and a stylesheet imports it with `@use`. The package has three partials: `breakpoints.scss` for the desktop breakpoint, `typography.scss` for the `typography($name)` mixin, which sets the font properties of a `--typography-*` token, and `narrow-bar.scss` for the `narrow-bar-button($container, $button)` mixin, which shows the button of a narrow bar as its icon alone. A component stylesheet defines no copy of any of them:
 
 ```scss
 @use '@critsource/design-tokens/typography.scss' as *;
@@ -84,7 +84,7 @@ Sass that more than one component needs lives in [`@critsource/design-tokens`](.
 }
 ```
 
-Sass that only the components of this package share lives in `src/components`, and a stylesheet imports it by its relative path. [`page-column.scss`](src/components/page-column.scss) holds the `page-column` mixin, which caps the content of Header, Section, and Footer at `--size-content-max` and centers it, so the three line up above 1440 px:
+Sass that lays out the components of this package lives in `src/components`, and a stylesheet imports it by its relative path. [`page-column.scss`](src/components/page-column.scss) holds the `page-column` mixin, which caps the content of Header, Section, and Footer at `--size-content-max` and centers it, so the three line up above 1440 px:
 
 ```scss
 @use '../page-column' as *;

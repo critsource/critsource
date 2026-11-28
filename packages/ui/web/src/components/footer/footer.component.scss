@@ -103,7 +103,7 @@ $content: '#{$host} > .content';
 }
 
 // From the desktop breakpoint up, the brand sits beside the columns, and the legal text beside the Theme picker, each
-// pair at both ends of the footer.
+// pair at both ends of the page column.
 @media (min-width: breakpoints.$breakpoint-desktop) {
     #{$content} > .top,
     #{$content} > .bottom {
