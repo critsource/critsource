@@ -169,6 +169,7 @@ describe('FooterComponent', () => {
             document.documentElement.setAttribute('data-theme', theme);
             const look = await harness.getLook();
 
+            expect(getComputedStyle(document.documentElement).colorScheme).toBe(theme);
             expect(look.dividerColor).not.toBe(look.background);
         });
     });
