@@ -138,6 +138,7 @@ test.describe('app', () => {
         await expectShell(page);
         await expectHero(page);
         await expectFeatures(page);
+        await expectOpenByDefault(page);
         await expectGetInvolved(page);
         await expectFaq(page);
         await expectClosingCallToAction(page);
