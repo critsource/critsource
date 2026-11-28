@@ -13,7 +13,8 @@ import { TabbedPreviewComponent } from './tabbed-preview.component';
 /**
  * The landing page at `/`. Its hero says what Critsource is and that it is in early development, offers the calls to
  * action, and previews the app, on the glow. The problem section, the features section, the open-by-default section,
- * the get-involved section, the FAQ, and the closing call to action follow it. It follows the rules of ADR 0013 for a prerendered page.
+ * the get-involved section, the FAQ, and the closing call to action follow it. It follows the rules of ADR 0013 for a
+ * prerendered page.
  */
 @Component({
     selector: 'dma-landing-page',
