@@ -2,6 +2,11 @@
 
 This roadmap shows what Critsource builds now, what comes next, and what comes later. The order is intent, not a commitment, and it changes as the work goes on. Each item links to its epic, whose sub-issues track the progress on the [Critsource project](https://github.com/orgs/critsource/projects/10).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/roadmap-dark.png">
+  <img src="docs/images/roadmap-light.png" width="1448" alt="The epics below as a timeline in three groups, Now, Next, and Later, with an arrow from each epic to the epics it unblocks.">
+</picture>
+
 ## Now
 
 - [Landing page](https://github.com/critsource/critsource/issues/200): visitors learn what Critsource is and where it is headed.
