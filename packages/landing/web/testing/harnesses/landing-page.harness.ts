@@ -6,6 +6,7 @@ import { FaqHarness } from './faq.harness';
 import { FeaturesHarness } from './features.harness';
 import { GetInvolvedHarness } from './get-involved.harness';
 import { GlowHarness } from './glow.harness';
+import { OpenByDefaultHarness } from './open-by-default.harness';
 import { ProblemHarness } from './problem.harness';
 import { TabbedPreviewHarness } from './tabbed-preview.harness';
 
@@ -20,7 +21,7 @@ export interface LandingPageTextLook {
 
 /**
  * Reads the landing page: the chip, texts, calls to action, glow, and preview of its hero, its problem section, its
- * features section, its get-involved section, its FAQ, and its closing call to action.
+ * features section, its open-by-default section, its get-involved section, its FAQ, and its closing call to action.
  */
 export class LandingPageHarness extends ComponentHarness {
     public static readonly hostSelector = 'dma-landing-page';
@@ -39,6 +40,7 @@ export class LandingPageHarness extends ComponentHarness {
     private readonly textBoxLocator = this.locatorFor('.text');
     private readonly problemLocator = this.locatorFor(ProblemHarness);
     private readonly featuresLocator = this.locatorFor(FeaturesHarness);
+    private readonly openByDefaultLocator = this.locatorFor(OpenByDefaultHarness);
     private readonly getInvolvedLocator = this.locatorFor(GetInvolvedHarness);
     private readonly faqLocator = this.locatorFor(FaqHarness);
     private readonly closingCallToActionLocator = this.locatorFor(ClosingCallToActionHarness);
@@ -101,6 +103,10 @@ export class LandingPageHarness extends ComponentHarness {
 
     public async getFeatures(): Promise<FeaturesHarness> {
         return await this.featuresLocator();
+    }
+
+    public async getOpenByDefault(): Promise<OpenByDefaultHarness> {
+        return await this.openByDefaultLocator();
     }
 
     public async getGetInvolved(): Promise<GetInvolvedHarness> {
