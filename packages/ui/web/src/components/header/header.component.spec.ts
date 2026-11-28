@@ -48,6 +48,8 @@ describe('HeaderComponent', () => {
         return { host: fixture.componentInstance, harness };
     }
 
+    const { innerWidth, innerHeight } = window;
+
     afterEach(async () => {
         document.documentElement.removeAttribute('data-theme');
         await page.viewport(innerWidth, innerHeight);
