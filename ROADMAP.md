@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap shows what Critsource builds now, what comes next, and what comes later. The order is intent, not a commitment, and it changes as the work goes on. Each item links to its epic, whose sub-issues track the progress on the [Critsource project](https://github.com/orgs/critsource/projects/10).
+This roadmap shows what Critsource has started or is ready to start, what comes next, and what comes later. The order is intent, not a commitment, and it changes as the work goes on. Each item links to its epic, whose sub-issues track the progress on the [Critsource project](https://github.com/orgs/critsource/projects/10).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/roadmap-dark.png">
