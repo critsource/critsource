@@ -84,6 +84,16 @@ Sass that more than one component needs lives in [`@critsource/design-tokens`](.
 }
 ```
 
+Sass that only the components of this package share lives in `src/components`, and a stylesheet imports it by its relative path. [`page-column.scss`](src/components/page-column.scss) holds the `page-column` mixin, which caps the content of Header, Section, and Footer at `--size-content-max` and centers it, so the three line up above 1440 px:
+
+```scss
+@use '../page-column' as *;
+
+section[dma-section] > .content {
+    @include page-column;
+}
+```
+
 ## Theme
 
 `ThemeService` owns the color scheme that the reader picks, the one piece of state in this package that [ADR 0001](../../../docs/adr/0001-ui-and-token-packages.md) allows. [ADR 0008](../../../docs/adr/0008-theme-mapping.md) records how the choice maps to the themes of `tokens.css`. Inject the service where the reader picks a theme, such as the Theme picker:
