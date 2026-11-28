@@ -9,10 +9,19 @@
     container-type: inline-size;
 }
 
-// Below the desktop breakpoint, the Cards stack space.12 apart, as the Mobile and Tablet files draw them.
+// The Cards are a list, as Card asks of a grid of Cards. Below the desktop breakpoint, they stack space.12 apart, as the
+// Mobile and Tablet files draw them.
 .cards {
     display: grid;
     gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// Each item is a grid, so its Card stretches to the height of its row.
+.cards > li {
+    display: grid;
 }
 
 // From the desktop breakpoint up, the Cards sit in two columns space.24 apart, until four fit at the minimum width of

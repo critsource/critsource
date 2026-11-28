@@ -112,6 +112,15 @@ describe('OpenByDefaultComponent', () => {
         await expect.element(page.getByRole('heading', { level: 3, name: 'Run it yourself' })).toBeInTheDocument();
     });
 
+    it('should list the Cards, so assistive technology reads how many there are', async () => {
+        await setupTest();
+
+        const list = page.getByRole('list');
+
+        await expect.element(list).toBeInTheDocument();
+        expect(list.getByRole('listitem').elements()).toHaveLength(CARDS.length);
+    });
+
     it('should mark the promises that are not built yet with a status Chip', async () => {
         const { harness } = await setupTest();
 
