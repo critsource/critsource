@@ -137,7 +137,15 @@ describe('LandingPage', () => {
         expect(await (await harness.getFeatures()).getId()).toBe('features');
     });
 
-    it('should follow the features section with the get-involved section', async () => {
+    it('should follow the features section with the open-by-default section', async () => {
+        const { harness } = await setupTest();
+
+        const intro = await (await harness.getOpenByDefault()).getIntro();
+
+        expect(await intro.getText('heading')).toBe('Built in the open, and yours to keep');
+    });
+
+    it('should follow the open-by-default section with the get-involved section', async () => {
         const { harness } = await setupTest();
 
         const intro = await (await harness.getGetInvolved()).getIntro();
@@ -159,12 +167,13 @@ describe('LandingPage', () => {
         expect(heading.text).toBe('Be there for the first roll');
     });
 
-    it('should draw the hero, problem, features, get-involved, FAQ, and closing sections from top to bottom', async () => {
+    it('should draw the hero, problem, features, open-by-default, get-involved, FAQ, and closing sections from top to bottom', async () => {
         const { harness } = await setupTest();
 
         const sections = [
             await harness.getProblem(),
             await harness.getFeatures(),
+            await harness.getOpenByDefault(),
             await harness.getGetInvolved(),
             await harness.getFaq(),
             await harness.getClosingCallToAction(),

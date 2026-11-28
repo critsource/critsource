@@ -34,6 +34,12 @@ Every tool is open to all users, except those marked for dungeon masters (DMs). 
 - Explore dungeons and other locations from your maps on a virtual tabletop (VTT), and play out combat on a rules engine built on the 5e mechanics. DMs run the session, and players join it.
 - Build encounters and write stats for custom monsters (DMs).
 
+### Your data and hosting
+
+- Export everything you make, whenever you want.
+- Host your own copy on your own server.
+- Use the hosted version, which gets the most support.
+
 ## Getting started
 
 [Development](docs/development.md) lists the tools to install, then sets up the repository and serves the web client in four steps.

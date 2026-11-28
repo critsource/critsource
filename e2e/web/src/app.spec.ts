@@ -38,6 +38,24 @@ async function expectFeatures(page: Page) {
     await expect(features.getByRole('link', { name: 'See every planned feature in the README' })).toBeVisible();
 }
 
+/** Expects the open-by-default section of the landing page: its heading, the headings of its Cards, and its link. */
+async function expectOpenByDefault(page: Page) {
+    const section = page.locator('dma-open-by-default');
+
+    await expect(section.getByRole('heading', { level: 2 })).toHaveText('Built in the open, and yours to keep');
+    await expect(section.getByRole('heading', { level: 3 })).toHaveText([
+        'Free and open source',
+        'SRD 5.1 and your homebrew',
+        'Your data stays yours',
+        'Run it yourself',
+    ]);
+    await expect(section.getByText('Planned', { exact: true })).toHaveCount(2);
+    await expect(section.getByRole('link', { name: 'Read the roadmap' })).toHaveAttribute(
+        'href',
+        'https://github.com/critsource/critsource/blob/main/ROADMAP.md',
+    );
+}
+
 /** Expects the get-involved section of the landing page: its heading, the headings of its cards, and their links. */
 async function expectGetInvolved(page: Page) {
     const section = page.locator('dma-get-involved');
@@ -95,6 +113,7 @@ test.describe('app', () => {
             await expectShell(page);
             await expectHero(page);
             await expectFeatures(page);
+            await expectOpenByDefault(page);
             await expectGetInvolved(page);
             await expectFaq(page);
             await expectClosingCallToAction(page);
@@ -119,6 +138,7 @@ test.describe('app', () => {
         await expectShell(page);
         await expectHero(page);
         await expectFeatures(page);
+        await expectOpenByDefault(page);
         await expectGetInvolved(page);
         await expectFaq(page);
         await expectClosingCallToAction(page);

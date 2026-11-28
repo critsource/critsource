@@ -16,6 +16,7 @@ export {
 export { GetInvolvedCardHarness, GetInvolvedHarness, type GetInvolvedTextLook } from './harnesses/get-involved.harness';
 export { GlowHarness, type GlowLook } from './harnesses/glow.harness';
 export { LandingPageHarness, type LandingPageText, type LandingPageTextLook } from './harnesses/landing-page.harness';
+export { OpenByDefaultHarness } from './harnesses/open-by-default.harness';
 export {
     type ProblemArrow,
     ProblemHarness,
