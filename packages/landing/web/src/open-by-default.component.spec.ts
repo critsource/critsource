@@ -272,6 +272,26 @@ describe('OpenByDefaultComponent', () => {
             );
         });
 
+        it('should keep two columns until the column fits four Cards at the minimum width of Card', async () => {
+            const { fixture, harness } = await setupTest();
+
+            await setColumnWidth(fixture, harness, 1191);
+            const [first, second, third] = await getCardBoxes(harness);
+
+            expect(second.top).toBe(first.top);
+            expect(third.left).toBe(first.left);
+        });
+
+        it('should set four columns that fit the column once it is wide enough for them', async () => {
+            const { fixture, harness } = await setupTest();
+
+            await setColumnWidth(fixture, harness, 1192);
+            const [first, second, third, fourth] = await getCardBoxes(harness);
+
+            expect([second.top, third.top, fourth.top]).toEqual([first.top, first.top, first.top]);
+            expect(fourth.left + fourth.width - first.left).toBeCloseTo(1192, 1);
+        });
+
         it('should keep the link to the roadmap 40 px under the Cards, at the width of its label', async () => {
             const { harness } = await setupTest();
 
