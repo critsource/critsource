@@ -48,6 +48,8 @@ describe('HeaderComponent', () => {
         return { host: fixture.componentInstance, harness };
     }
 
+    const { innerWidth, innerHeight } = window;
+
     afterEach(async () => {
         document.documentElement.removeAttribute('data-theme');
         await page.viewport(innerWidth, innerHeight);
@@ -319,6 +321,27 @@ describe('HeaderComponent', () => {
 
             expect(await (await harness.getThemePicker()).getSelected()).toBe(Theme.Dark);
             expect(document.documentElement.getAttribute('data-theme')).toBe(Theme.Dark);
+        });
+    });
+
+    // Above 1440 px, the parts join the page column of Section, 1200 px wide and centered.
+    describe('with the Desktop layout on a wider screen', () => {
+        beforeEach(async () => {
+            await page.viewport(1920, 800);
+        });
+
+        it('should fill the width of the page, 68 px tall', async () => {
+            const { harness } = await setupTest();
+
+            expect(await harness.getSize()).toEqual({ width: 1920, height: 68 });
+        });
+
+        it('should put the link home and the Theme picker at the edges of the 1200 px page column', async () => {
+            const { harness } = await setupTest();
+            const [home, theme] = await Promise.all([harness.getInsets('home'), harness.getInsets('theme')]);
+
+            expect(home.left).toBe(360);
+            expect(theme.right).toBe(360);
         });
     });
 });

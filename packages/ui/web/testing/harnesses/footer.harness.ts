@@ -39,22 +39,24 @@ export interface FooterBox {
 }
 
 const PART_SELECTORS: Record<FooterPart, string> = {
-    brand: ':scope > .top > .brand',
-    tagline: ':scope > .top > .brand > .tagline',
-    groups: ':scope > .top > .groups',
-    bottom: ':scope > .bottom',
-    legal: ':scope > .bottom > .legal',
-    license: ':scope > .bottom > .legal > .license',
-    attribution: ':scope > .bottom > .legal > .attribution',
-    notice: ':scope > .bottom > .legal > .notice',
-    themePicker: ':scope > .bottom > [dma-theme-picker]',
+    brand: ':scope > .content > .top > .brand',
+    tagline: ':scope > .content > .top > .brand > .tagline',
+    groups: ':scope > .content > .top > .groups',
+    bottom: ':scope > .content > .bottom',
+    legal: ':scope > .content > .bottom > .legal',
+    license: ':scope > .content > .bottom > .legal > .license',
+    attribution: ':scope > .content > .bottom > .legal > .attribution',
+    notice: ':scope > .content > .bottom > .legal > .notice',
+    themePicker: ':scope > .content > .bottom > [dma-theme-picker]',
 };
 
 export class FooterHarness extends ComponentHarness {
     public static readonly hostSelector = 'footer[dma-footer]';
 
-    private readonly columnsLocator = this.locatorForAll(':scope > .top > .groups > nav');
-    private readonly attributionLinksLocator = this.locatorForAll(':scope > .bottom > .legal > .attribution > a');
+    private readonly columnsLocator = this.locatorForAll(':scope > .content > .top > .groups > nav');
+    private readonly attributionLinksLocator = this.locatorForAll(
+        ':scope > .content > .bottom > .legal > .attribution > a',
+    );
 
     /** The harness of the logo in the brand. */
     public readonly getLogo = this.locatorFor(LogoHarness);

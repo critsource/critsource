@@ -1,39 +1,49 @@
 @use '@critsource/design-tokens/breakpoints.scss' as breakpoints;
 @use '@critsource/design-tokens/narrow-bar.scss' as *;
+@use '../page-column' as *;
 
 // The component turns encapsulation off to style its projected children, so every rule starts with its selector.
 $host: 'header[dma-header]';
+$content: '#{$host} > .content';
 
-// The start group sits at the start and the end group at the end, both centered in a bar 68 px tall: the 44 px of the
-// buttons with the block padding around them. Penpot lays its divider over the bottom edge, so the bottom border takes
-// its place, and the block-end padding gives up the width of the border. The gap keeps the groups apart on a narrow
-// screen, and the header is a size container, so the Menu button can drop its label where the bar runs out of room.
+// A bar 68 px tall: the 44 px of the buttons with the block padding around them. Penpot lays its divider over the bottom
+// edge, so the bottom border takes its place across the full width, and the block-end padding gives up the width of
+// the border. The header is a size container, so the Menu button can drop its label where the bar runs out of room. It
+// stays the container rather than its content, since the two are as wide up to 1440 px, and the bar runs out of room
+// only far below that.
 #{$host} {
     box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    column-gap: var(--space-16);
+    display: block;
     padding: var(--space-12) var(--space-page-inline) calc(var(--space-12) - var(--border-width-default));
     border-block-end: var(--border-width-default) solid var(--color-border-divider);
     background: var(--color-background-page);
     container: dma-header / inline-size;
 }
 
+// The start group sits at the start of the page column and the end group at its end, both centered in the bar. The gap
+// keeps the groups apart on a narrow screen.
+#{$content} {
+    @include page-column;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-16);
+}
+
 // The link home and the nav, then the nav links in a row.
-#{$host} > .start {
+#{$content} > .start {
     display: flex;
     align-items: center;
     gap: var(--space-32);
 }
 
-#{$host} > .start > nav {
+#{$content} > .start > nav {
     display: flex;
     gap: var(--space-4);
 }
 
 // The GitHub button, the Theme picker, and the Menu button. Only the parts of the current layout take a gap.
-#{$host} > .end {
+#{$content} > .end {
     display: flex;
     align-items: center;
     gap: var(--space-12);
@@ -42,7 +52,7 @@ $host: 'header[dma-header]';
 // The link home takes the size of the logo, so no line box below the logo moves it off center. As a flex item, the logo
 // would take the underline of the link, so the link draws none. Penpot draws no focus state for it, so it draws the
 // focus ring of Link.
-#{$host} > .start > a {
+#{$content} > .start > a {
     display: flex;
     border-radius: var(--radius-xs);
     text-decoration: none;
@@ -56,19 +66,19 @@ $host: 'header[dma-header]';
 // Where the header has less than `$narrow-bar-width` inside its padding, the Menu button draws as a square around its
 // icon, and keeps its label for assistive technology. Close in Mobile menu switches at the same width, so the bar does
 // not jump when the menu opens. The spec of the header checks that the parts fit at that width.
-@include narrow-bar-button(dma-header, '#{$host} > .end > .menu');
+@include narrow-bar-button(dma-header, '#{$content} > .end > .menu');
 
 // Each layout hides the parts of the other, which also takes them out of the accessibility tree.
 @media (width < breakpoints.$breakpoint-desktop) {
-    #{$host} > .start > nav,
-    #{$host} > .end > a[dma-button],
-    #{$host} > .end > fieldset[dma-theme-picker] {
+    #{$content} > .start > nav,
+    #{$content} > .end > a[dma-button],
+    #{$content} > .end > fieldset[dma-theme-picker] {
         display: none;
     }
 }
 
 @media (width >= breakpoints.$breakpoint-desktop) {
-    #{$host} > .end > .menu {
+    #{$content} > .end > .menu {
         display: none;
     }
 }

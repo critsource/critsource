@@ -323,4 +323,38 @@ describe('FooterComponent', () => {
             expect(picker.height).toBe(44);
         });
     });
+
+    // Above 1440 px, the parts join the page column of Section, 1200 px wide and centered.
+    describe('on screens wider than 1440 px', () => {
+        const { innerWidth, innerHeight } = window;
+
+        beforeEach(async () => {
+            await page.viewport(1920, 900);
+        });
+
+        afterEach(async () => {
+            await page.viewport(innerWidth, innerHeight);
+        });
+
+        it('should keep its padding, and put its parts and the divider line in the 1200 px page column', async () => {
+            const { harness } = await setupTest();
+            const [width, look, brand, groups, bottom, picker] = await Promise.all([
+                harness.getWidth(),
+                harness.getLook(),
+                harness.getBox('brand'),
+                harness.getBox('groups'),
+                harness.getBox('bottom'),
+                harness.getBox('themePicker'),
+            ]);
+            const start = (width - 1200) / 2;
+
+            expect(start).toBeGreaterThan(120);
+            expect(look.padding).toBe('48px 120px');
+            expect(brand.left).toBe(start);
+            expect(groups.left + groups.width).toBeCloseTo(start + 1200);
+            expect(bottom.left).toBe(start);
+            expect(bottom.width).toBe(1200);
+            expect(picker.left + picker.width).toBeCloseTo(start + 1200);
+        });
+    });
 });

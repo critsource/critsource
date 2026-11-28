@@ -1,44 +1,52 @@
 @use '@critsource/design-tokens/breakpoints.scss' as breakpoints;
+@use '../page-column' as *;
 @use '@critsource/design-tokens/typography.scss' as *;
 
 // The component turns encapsulation off to style the options of its Theme picker, so every rule starts with its
 // selector.
 $host: 'footer[dma-footer]';
+$content: '#{$host} > .content';
 
 // The inline padding follows the Viewport theme of `tokens.css`: 120 px on Desktop, 48 px on Tablet, and 20 px on Mobile.
 #{$host} {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-32);
+    display: block;
     padding-block: var(--space-48);
     padding-inline: var(--space-page-inline);
     background: var(--color-background-footer);
 }
 
+// The top and the bottom part sit in the page column, so the divider line between them spans the column.
+#{$content} {
+    @include page-column;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+}
+
 // Below the desktop breakpoint, the brand stacks above the columns, and the columns above each other.
-#{$host} > .top,
-#{$host} > .top > .groups {
+#{$content} > .top,
+#{$content} > .top > .groups {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-32);
 }
 
-#{$host} > .top > .brand {
+#{$content} > .top > .brand {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-12);
 }
 
-#{$host} > .top > .brand > .tagline {
+#{$content} > .top > .brand > .tagline {
     margin: 0;
     color: var(--color-foreground-muted);
     @include typography(body-sm);
 }
 
 // The divider line sits on top of the bottom part, as far from the columns as from the legal text.
-#{$host} > .bottom {
+#{$content} > .bottom {
     display: flex;
     flex-direction: column;
     gap: var(--space-24);
@@ -46,14 +54,14 @@ $host: 'footer[dma-footer]';
     border-block-start: var(--border-width-default) solid var(--color-border-divider);
 }
 
-#{$host} > .bottom > .legal {
+#{$content} > .bottom > .legal {
     display: flex;
     flex-direction: column;
     gap: var(--space-8);
     max-inline-size: var(--size-measure);
 }
 
-#{$host} > .bottom > .legal > p {
+#{$content} > .bottom > .legal > p {
     margin: 0;
     color: var(--color-foreground-muted);
     @include typography(body-sm);
@@ -61,67 +69,67 @@ $host: 'footer[dma-footer]';
 
 // Penpot draws the unofficial notice as the next line of the attribution text, so it cancels the gap between the legal
 // paragraphs.
-#{$host} > .bottom > .legal > .notice {
+#{$content} > .bottom > .legal > .notice {
     margin-block-start: calc(-1 * var(--space-8));
 }
 
 // Penpot draws the URLs as plain text. They take its color, and an underline sets them apart from the text around them,
 // so color is not the only cue. A URL breaks anywhere, so it never widens a narrow screen.
-#{$host} > .bottom > .legal a {
+#{$content} > .bottom > .legal a {
     border-radius: var(--radius-xs);
     color: inherit;
     text-decoration: underline;
     overflow-wrap: anywhere;
 }
 
-#{$host} > .bottom > .legal a:hover {
+#{$content} > .bottom > .legal a:hover {
     color: var(--color-foreground-default);
 }
 
-#{$host} > .bottom > .legal a:focus-visible {
+#{$content} > .bottom > .legal a:focus-visible {
     outline: var(--border-width-focus) solid var(--color-focus-ring);
     outline-offset: var(--focus-offset);
 }
 
 // Below the desktop breakpoint, the Theme picker fills the width of the footer, and its options share it equally. It is a
 // size container there, so its options show the icons alone where the labels no longer fit.
-#{$host} > .bottom > [dma-theme-picker] {
+#{$content} > .bottom > [dma-theme-picker] {
     display: flex;
     container-type: inline-size;
 }
 
-#{$host} > .bottom > [dma-theme-picker] > dma-theme-option {
+#{$content} > .bottom > [dma-theme-picker] > dma-theme-option {
     flex: 1 1 0;
 }
 
 // From the desktop breakpoint up, the brand sits beside the columns, and the legal text beside the Theme picker, each
-// pair at both ends of the footer.
+// pair at both ends of the page column.
 @media (min-width: breakpoints.$breakpoint-desktop) {
-    #{$host} > .top,
-    #{$host} > .bottom {
+    #{$content} > .top,
+    #{$content} > .bottom {
         flex-direction: row;
         justify-content: space-between;
         align-items: flex-start;
         gap: var(--space-48);
     }
 
-    #{$host} > .top > .groups {
+    #{$content} > .top > .groups {
         flex-direction: row;
         gap: var(--space-48);
     }
 
-    #{$host} > .bottom > .legal {
+    #{$content} > .bottom > .legal {
         flex: 1 1 auto;
     }
 
     // The picker sizes to its options, which always fit, so it is no size container.
-    #{$host} > .bottom > [dma-theme-picker] {
+    #{$content} > .bottom > [dma-theme-picker] {
         display: inline-flex;
         flex: none;
         container-type: normal;
     }
 
-    #{$host} > .bottom > [dma-theme-picker] > dma-theme-option {
+    #{$content} > .bottom > [dma-theme-picker] > dma-theme-option {
         flex: none;
     }
 }

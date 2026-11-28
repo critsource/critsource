@@ -1,12 +1,11 @@
+@use '../page-column' as *;
+
 // The component turns encapsulation off to style its projected children, so every rule starts with its selector.
 $host: 'section[dma-section]';
 
-// The Page background. The section fills its container, and centers its content in it, inside the block and inline
-// padding of the Viewport tokens.
+// The Page background. The section fills its container inside the block and inline padding of the Viewport tokens.
 #{$host} {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: block;
     padding: var(--space-section-block) var(--space-page-inline);
     background: var(--color-background-page);
 }
@@ -15,14 +14,13 @@ $host: 'section[dma-section]';
     background: var(--color-background-surface);
 }
 
-// The content fills the section up to the content width, and stretches each child across it, as Penpot does. A child
-// with a width of its own, such as a Section intro, keeps it.
+// The content sits in the page column, the same as that of Header and Footer, and stretches each child across it, as
+// Penpot does. A child with a width of its own, such as a Section intro, keeps it.
 #{$host} > .content {
+    @include page-column;
     display: flex;
     flex-direction: column;
     gap: var(--space-section-gap);
-    inline-size: 100%;
-    max-inline-size: var(--size-content-max);
 }
 
 // The gap spaces the children, so none keeps the margin of its element.
