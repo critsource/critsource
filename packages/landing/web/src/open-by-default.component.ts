@@ -1,0 +1,23 @@
+import { Component } from '@angular/core';
+import {
+    CardComponent,
+    ChipComponent,
+    LinkComponent,
+    SectionComponent,
+    SectionIntroComponent,
+} from '@critsource/ui-web';
+
+/**
+ * The open-by-default section of the landing page: four Cards that say what Critsource promises about its code, its
+ * rules, your data, and where it runs, and a link to the roadmap. A Planned Chip marks each promise that is not built
+ * yet, and stays until it ships. The section names no price, plan, or tier.
+ */
+@Component({
+    selector: 'dma-open-by-default',
+    templateUrl: './open-by-default.component.html',
+    styleUrl: './open-by-default.component.scss',
+    imports: [CardComponent, ChipComponent, LinkComponent, SectionComponent, SectionIntroComponent],
+})
+export class OpenByDefaultComponent {
+    protected readonly roadmapUrl = 'https://github.com/critsource/critsource/blob/main/ROADMAP.md';
+}

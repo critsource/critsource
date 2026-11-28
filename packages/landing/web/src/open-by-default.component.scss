@@ -1,0 +1,38 @@
+@use '@critsource/design-tokens/breakpoints.scss' as breakpoints;
+
+:host {
+    display: block;
+}
+
+// The Principles board of Penpot. It is a size container, so the Cards can switch to four columns once four fit.
+.principles {
+    container-type: inline-size;
+}
+
+// Below the desktop breakpoint, the Cards stack space.12 apart, as the Mobile and Tablet files draw them.
+.cards {
+    display: grid;
+    gap: var(--space-12);
+}
+
+// From the desktop breakpoint up, the Cards sit in two columns space.24 apart, until four fit at the minimum width of
+// Card, size.card-min (17.5rem): 4 × 17.5rem and 3 × 1.5rem make 74.5rem. Container queries can't read custom
+// properties, so the width spells out the token and the gap. Three columns would leave the last Card alone on a row,
+// so the grid skips them.
+@media (min-width: breakpoints.$breakpoint-desktop) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-24);
+    }
+
+    @container (inline-size >= 74.5rem) {
+        .cards {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+}
+
+// The link hugs its label, so the space beside it is not part of the link.
+a {
+    align-self: flex-start;
+}
