@@ -13,3 +13,9 @@ body {
 .sbdocs.sbdocs-preview {
     background: var(--color-background-page);
 }
+
+/* An iframe sits on the baseline of a line by default, so the space below it would overflow the box of a story drawn in
+   one, and its scrollbar would take width from the story. */
+.docs-story iframe {
+    display: block;
+}
