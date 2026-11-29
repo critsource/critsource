@@ -29,26 +29,29 @@ describe('FooterComponent', () => {
     @Component({
         template: `
             <footer dma-footer>
-                <nav aria-labelledby="footer-product">
-                    <dma-link-group>
-                        <h2 id="footer-product">Product</h2>
-                        <li><a dma-link kind="quiet" href="#">Compendium</a></li>
-                        <li><a dma-link kind="quiet" href="#">Dice</a></li>
-                        <li><a dma-link kind="quiet" href="#">Characters</a></li>
-                        <li><a dma-link kind="quiet" href="#">Campaigns</a></li>
-                    </dma-link-group>
-                </nav>
                 <nav aria-labelledby="footer-project">
                     <dma-link-group>
                         <h2 id="footer-project">Project</h2>
-                        <li><a dma-link kind="quiet" href="#">GitHub</a></li>
+                        <li><a dma-link kind="quiet" href="#">Roadmap</a></li>
+                        <li><a dma-link kind="quiet" href="#">Changelog</a></li>
+                        <li><a dma-link kind="quiet" href="#">Source on GitHub</a></li>
+                    </dma-link-group>
+                </nav>
+                <nav aria-labelledby="footer-community">
+                    <dma-link-group>
+                        <h2 id="footer-community">Community</h2>
+                        <li><a dma-link kind="quiet" href="#">Discussions</a></li>
                         <li><a dma-link kind="quiet" href="#">Contributing</a></li>
+                        <li><a dma-link kind="quiet" href="#">Code of conduct</a></li>
+                        <li><a dma-link kind="quiet" href="#">support&#64;critsource.com</a></li>
                     </dma-link-group>
                 </nav>
                 <nav aria-labelledby="footer-legal">
                     <dma-link-group>
                         <h2 id="footer-legal">Legal</h2>
+                        <li><a dma-link kind="quiet" href="#">MIT License</a></li>
                         <li><a dma-link kind="quiet" href="#">Privacy</a></li>
+                        <li><a dma-link kind="quiet" href="#">Accessibility</a></li>
                     </dma-link-group>
                 </nav>
                 <p>Not a column</p>
@@ -81,11 +84,11 @@ describe('FooterComponent', () => {
         const groups = await harness.getLinkGroups();
 
         expect(await Promise.all(groups.map((group) => group.getHeadingText()))).toEqual([
-            'Product',
             'Project',
+            'Community',
             'Legal',
         ]);
-        for (const name of ['Product', 'Project', 'Legal']) {
+        for (const name of ['Project', 'Community', 'Legal']) {
             await expect.element(page.getByRole('navigation', { name, exact: true })).toBeInTheDocument();
         }
     });
@@ -181,26 +184,60 @@ describe('FooterComponent', () => {
             expect((await harness.getLook()).padding).toBe('48px 20px');
         });
 
-        it('should stack the brand and the columns 32 px apart', async () => {
+        it('should stack the columns 32 px below the brand', async () => {
             const { harness } = await setupTest();
-            const [brand, groups, columns] = await Promise.all([
-                harness.getBox('brand'),
-                harness.getBox('groups'),
-                harness.getColumnBoxes(),
-            ]);
+            const [brand, groups] = await Promise.all([harness.getBox('brand'), harness.getBox('groups')]);
 
             expect(brand.top).toBe(48);
             expect(brand.left).toBe(20);
             expect(groups.top - (brand.top + brand.height)).toBeCloseTo(32);
-            expect(columns).toHaveLength(3);
-            for (const [index, column] of columns.entries()) {
-                const previous = columns[index - 1];
+            expect(groups.left).toBe(20);
+        });
 
-                expect(column.left).toBe(20);
-                if (previous) {
-                    expect(column.top - (previous.top + previous.height)).toBeCloseTo(32);
+        it('should keep the links of each column on 24 px rows, 8 px apart', async () => {
+            const { harness } = await setupTest();
+
+            for (const group of await harness.getLinkGroups()) {
+                const items = await group.getItemBoxes();
+
+                for (const [index, item] of items.entries()) {
+                    const previous = items[index - 1];
+
+                    expect(item.bottom - item.top).toBeCloseTo(24);
+                    if (previous) {
+                        expect(item.top - previous.bottom).toBeCloseTo(8);
+                    }
                 }
             }
+        });
+
+        // Mobile in Penpot is 390 px wide, where the first two columns fit side by side and the third wraps below them.
+        describe('at 390 px', () => {
+            const { innerWidth, innerHeight } = window;
+
+            beforeEach(async () => {
+                await page.viewport(390, 844);
+            });
+
+            afterEach(async () => {
+                await page.viewport(innerWidth, innerHeight);
+            });
+
+            it('should wrap the columns two by two, 32 px apart both ways', async () => {
+                const { harness } = await setupTest();
+                const [project, community, legal] = await harness.getColumnBoxes();
+
+                if (!project || !community || !legal) {
+                    throw new Error('Expected three columns.');
+                }
+                const firstRowBottom = Math.max(project.top + project.height, community.top + community.height);
+
+                expect(project.left).toBe(20);
+                expect(community.top).toBe(project.top);
+                expect(community.left - (project.left + project.width)).toBeCloseTo(32);
+                expect(legal.left).toBe(20);
+                expect(legal.top - firstRowBottom).toBeCloseTo(32);
+            });
         });
 
         it('should let the tagline fill the width of the footer', async () => {
@@ -266,6 +303,16 @@ describe('FooterComponent', () => {
                 options.map(() => labelsShown),
             );
             expect(await picker.getOverflow()).toBeCloseTo(0, 0);
+        });
+
+        it('should keep every column inside its padding', async () => {
+            const { harness } = await setupTest();
+            const [footerWidth, columns] = await Promise.all([harness.getWidth(), harness.getColumnBoxes()]);
+
+            for (const column of columns) {
+                expect(column.left).toBeGreaterThanOrEqual(20);
+                expect(column.left + column.width).toBeLessThanOrEqual(footerWidth - 20);
+            }
         });
     });
 
