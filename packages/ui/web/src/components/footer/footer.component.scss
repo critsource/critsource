@@ -23,12 +23,22 @@ $content: '#{$host} > .content';
     gap: var(--space-32);
 }
 
-// Below the desktop breakpoint, the brand stacks above the columns, and the columns above each other.
-#{$content} > .top,
-#{$content} > .top > .groups {
+// Below the desktop breakpoint, the brand stacks above the columns.
+#{$content} > .top {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: var(--space-32);
+}
+
+// The columns wrap onto as many rows as the width needs, 32 px apart both ways, each as wide as its links. On Mobile
+// that puts three columns two by two, as Penpot draws them. The columns fill the width of the footer, so they wrap
+// only where they run out of room.
+#{$content} > .top > .groups {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-self: stretch;
     gap: var(--space-32);
 }
 
@@ -114,7 +124,8 @@ $content: '#{$host} > .content';
     }
 
     #{$content} > .top > .groups {
-        flex-direction: row;
+        flex-wrap: nowrap;
+        align-self: auto;
         gap: var(--space-48);
     }
 
