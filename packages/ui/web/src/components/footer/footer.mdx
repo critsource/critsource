@@ -15,17 +15,17 @@ Footer is an attribute on `<footer>`. Project each column as a `<nav>` around a 
 
 ```html
 <footer dma-footer>
-    <nav aria-labelledby="footer-product">
-        <dma-link-group>
-            <h2 id="footer-product">Product</h2>
-            <li><a dma-link kind="quiet" routerLink="/compendium">Compendium</a></li>
-            <li><a dma-link kind="quiet" routerLink="/dice">Dice</a></li>
-        </dma-link-group>
-    </nav>
     <nav aria-labelledby="footer-project">
         <dma-link-group>
             <h2 id="footer-project">Project</h2>
-            <li><a dma-link kind="quiet" href="https://github.com/critsource/critsource">GitHub</a></li>
+            <li><a dma-link kind="quiet" href="https://github.com/critsource/critsource">Source on GitHub</a></li>
+        </dma-link-group>
+    </nav>
+    <nav aria-labelledby="footer-legal">
+        <dma-link-group>
+            <h2 id="footer-legal">Legal</h2>
+            <li><a dma-link kind="quiet" routerLink="/privacy">Privacy</a></li>
+            <li><a dma-link kind="quiet" routerLink="/accessibility">Accessibility</a></li>
         </dma-link-group>
     </nav>
 </footer>
@@ -43,9 +43,9 @@ From the breakpoint up, the brand sits at the start of the footer and the column
 
 ### Mobile
 
-Below the breakpoint, every part stacks in one column, with the columns 32 px apart, and the Theme picker fills the width of the footer.
+Below the breakpoint, the brand, the columns, the legal text, and the Theme picker stack, and the Theme picker fills the width of the footer. The columns wrap onto as many rows as the width needs, 32 px apart both ways, each as wide as its links, which keep their 24 px rows 8 px apart. At 390 px, the width of Mobile in Penpot, three columns sit two by two:
 
-<Canvas of={FooterStories.Mobile} story={{ inline: false, height: '68rem' }} />
+<Canvas of={FooterStories.Mobile} story={{ inline: false, height: '64rem' }} />
 
 The Theme picker shows its labels while they fit. When its width inside the border drops below 17.5rem (280 px), the options show their icons alone and keep their labels for assistive technology, as the Theme picker describes. At this width, that happens in a viewport narrower than 328 px:
 
