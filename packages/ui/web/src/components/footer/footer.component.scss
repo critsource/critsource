@@ -31,9 +31,9 @@ $content: '#{$host} > .content';
     gap: var(--space-32);
 }
 
-// The columns wrap onto as many rows as the width needs, 32 px apart both ways, each as wide as its links. On Mobile
-// that puts three columns two by two, as Penpot draws them. The columns fill the width of the footer, so they wrap
-// only where they run out of room.
+// The columns wrap onto as many rows as the width needs, 32 px apart both ways, each as wide as its links. At 390 px,
+// the width of Mobile in Penpot, that puts three columns two by two, as Penpot draws them. The columns fill the width
+// of the footer, so they wrap only where they run out of room.
 #{$content} > .top > .groups {
     display: flex;
     flex-wrap: wrap;
