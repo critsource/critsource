@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- On narrow screens, the columns of links in the footer sit side by side where they fit, instead of each on a row of its own.
 - On screens wider than 1440 px, the header and the footer line up with the content of the page in its centered column, instead of running out toward the edges of the screen. Their backgrounds and the header's bottom line still fill the width, while the footer's divider line spans the column.
 - From 600 px up to desktop widths, such as on a tablet, pages keep a 48 px margin at the sides instead of 20 px, so the header, the sections, and the footer no longer run along the edge of the screen.
 - The image now enforces its Content Security Policy: it sends the policy as `Content-Security-Policy` instead of `Content-Security-Policy-Report-Only`, so browsers block each script or style that neither the app nor Cloudflare's bot check loads. If you mount your own copy of `/etc/nginx/csp.inc`, change its header name to match.

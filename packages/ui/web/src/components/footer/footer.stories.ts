@@ -14,30 +14,29 @@ const meta = {
     render: () => ({
         template: `
             <footer dma-footer>
-                <nav aria-labelledby="footer-product">
-                    <dma-link-group>
-                        <h2 id="footer-product">Product</h2>
-                        <li><a dma-link kind="quiet" href="#">Compendium</a></li>
-                        <li><a dma-link kind="quiet" href="#">Dice</a></li>
-                        <li><a dma-link kind="quiet" href="#">Characters</a></li>
-                        <li><a dma-link kind="quiet" href="#">Campaigns</a></li>
-                    </dma-link-group>
-                </nav>
                 <nav aria-labelledby="footer-project">
                     <dma-link-group>
                         <h2 id="footer-project">Project</h2>
-                        <li><a dma-link kind="quiet" href="#">GitHub</a></li>
+                        <li><a dma-link kind="quiet" href="#">Roadmap</a></li>
+                        <li><a dma-link kind="quiet" href="#">Changelog</a></li>
+                        <li><a dma-link kind="quiet" href="#">Source on GitHub</a></li>
+                    </dma-link-group>
+                </nav>
+                <nav aria-labelledby="footer-community">
+                    <dma-link-group>
+                        <h2 id="footer-community">Community</h2>
+                        <li><a dma-link kind="quiet" href="#">Discussions</a></li>
                         <li><a dma-link kind="quiet" href="#">Contributing</a></li>
                         <li><a dma-link kind="quiet" href="#">Code of conduct</a></li>
-                        <li><a dma-link kind="quiet" href="#">Support</a></li>
+                        <li><a dma-link kind="quiet" href="#">support&#64;critsource.com</a></li>
                     </dma-link-group>
                 </nav>
                 <nav aria-labelledby="footer-legal">
                     <dma-link-group>
                         <h2 id="footer-legal">Legal</h2>
+                        <li><a dma-link kind="quiet" href="#">MIT License</a></li>
                         <li><a dma-link kind="quiet" href="#">Privacy</a></li>
                         <li><a dma-link kind="quiet" href="#">Accessibility</a></li>
-                        <li><a dma-link kind="quiet" href="#">License</a></li>
                     </dma-link-group>
                 </nav>
             </footer>
@@ -53,11 +52,16 @@ type Story = StoryObj<FooterComponent>;
 export const Desktop: Story = {};
 
 /**
- * Every part stacks in one column, below the desktop breakpoint. The docs page shows the story in an iframe narrower
- * than the breakpoint.
+ * The footer at 390 px, the width of Mobile in Penpot: the parts stack, and the columns wrap two by two. The docs page
+ * shows the story in an iframe of that width.
  */
 export const Mobile: Story = {
-    globals: { viewport: { value: 'mobile1', isRotated: false } },
+    globals: { viewport: { value: 'mobile', isRotated: false } },
+    parameters: {
+        viewport: {
+            options: { mobile: { name: '390 px', styles: { width: '390px', height: '844px' }, type: 'mobile' } },
+        },
+    },
 };
 
 /**
