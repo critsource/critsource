@@ -1,12 +1,21 @@
 <a dma-skip-link href="#main">Skip to main content</a>
 
+<!-- Features and FAQ link to sections of the landing page, so they work from every page and without JavaScript. None
+     of the nav links marks the current page, since none of them leads to a page of its own. -->
 <header dma-header (menuPressed)="mobileMenu.showModal()">
     <a routerLink="/"><dma-logo size="small" /></a>
+    <a dma-nav-link routerLink="/" fragment="features">Features</a>
+    <a dma-nav-link [href]="roadmapUrl">Roadmap</a>
+    <a dma-nav-link routerLink="/" fragment="faq">FAQ</a>
     <a dma-button kind="quiet" [href]="githubUrl"><dma-icon-github />GitHub</a>
 </header>
 
+<!-- Each link closes the menu, so the section it leads to shows rather than the menu over it. -->
 <dialog dma-mobile-menu #mobileMenu>
     <a routerLink="/" (click)="mobileMenu.close()"><dma-logo size="small" /></a>
+    <a dma-nav-link kind="row" routerLink="/" fragment="features" (click)="mobileMenu.close()">Features</a>
+    <a dma-nav-link kind="row" [href]="roadmapUrl" (click)="mobileMenu.close()">Roadmap</a>
+    <a dma-nav-link kind="row" routerLink="/" fragment="faq" (click)="mobileMenu.close()">FAQ</a>
     <a dma-button kind="quiet" [href]="githubUrl"><dma-icon-github />GitHub</a>
 </dialog>
 

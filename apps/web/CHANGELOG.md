@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The landing page offers three ways to get involved before launch: star the repository on GitHub and watch its releases, share an idea in Discussions, or read the contributing guide and the code of conduct.
 - The landing page answers the questions visitors ask most: whether Critsource is free, when you can use it, which rules it covers, whether it is official, whether you can bring your homebrew or run it on your own server, and who builds it. Open a question to read its answer.
 - The landing page closes with a call to follow along: star the repository on GitHub or share an idea in Discussions, with the same buttons as the top of the page.
+- The header and the menu on narrow screens link to the Features and FAQ sections of the landing page from every page, and to the roadmap on GitHub.
 
 ### Changed
 
