@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { InMemoryStorage, provideBrowserStorage, setupTestEnvironment } from '@critsource/ui-web/testing';
-import { page, userEvent } from 'vitest/browser';
+import { type Locator, page, userEvent } from 'vitest/browser';
 import { RootComponent } from './root.component';
 import { RootHarness } from '../../testing';
 
@@ -19,6 +19,18 @@ describe('RootComponent', () => {
     class RoutedPage {}
 
     const githubUrl = 'https://github.com/critsource/critsource';
+    const navLinks = [
+        { name: 'Features', href: '/#features' },
+        { name: 'Roadmap', href: 'https://github.com/critsource/critsource/blob/main/ROADMAP.md' },
+        { name: 'FAQ', href: '/#faq' },
+    ];
+
+    /** The name and target of each link in a navigation, in order. */
+    const linksOf = (navigation: Locator) =>
+        navigation
+            .getByRole('link')
+            .elements()
+            .map((link) => ({ name: link.textContent.trim(), href: link.getAttribute('href') }));
 
     async function setupTest() {
         const { fixture, harness } = await setupTestEnvironment({
@@ -100,6 +112,32 @@ describe('RootComponent', () => {
 
             expect(await (await harness.getHeader()).isShown('theme')).toBe(true);
         });
+
+        it('should link to Features, Roadmap, and FAQ from its nav, in order', async () => {
+            const { harness } = await setupTest();
+            await page.viewport(1440, 900);
+
+            expect(await (await harness.getHeader()).getNavLinks()).toHaveLength(3);
+            expect(linksOf(page.getByRole('banner').getByRole('navigation', { name: 'Main', exact: true }))).toEqual(
+                navLinks,
+            );
+        });
+
+        it.each(['/', '/#features', '/#faq', '/privacy'])(
+            'should mark no nav link as the current page at %s',
+            async (url) => {
+                const { fixture, harness } = await setupTest();
+                await page.viewport(1440, 900);
+
+                await TestBed.inject(Router).navigateByUrl(url);
+                await fixture.whenStable();
+
+                const links = await (await harness.getHeader()).getNavLinks();
+
+                expect(await Promise.all(links.map((link) => link.isCurrent()))).toEqual([false, false, false]);
+                expect(document.querySelectorAll('header [aria-current], dialog [aria-current]')).toHaveLength(0);
+            },
+        );
     });
 
     describe('main', () => {
@@ -202,6 +240,28 @@ describe('RootComponent', () => {
             await expect
                 .element(page.getByRole('dialog').getByRole('link', { name: 'GitHub', exact: true }))
                 .toHaveAttribute('href', githubUrl);
+        });
+
+        it('should link to Features, Roadmap, and FAQ as rows of its nav, in order', async () => {
+            const { harness } = await setupTest();
+            await (await harness.getHeader()).pressMenu();
+
+            const links = await (await harness.getMobileMenu()).getNavLinks();
+
+            expect(await Promise.all(links.map((link) => link.getText()))).toEqual(navLinks.map(({ name }) => name));
+            expect(linksOf(page.getByRole('dialog').getByRole('navigation', { name: 'Main', exact: true }))).toEqual(
+                navLinks,
+            );
+        });
+
+        // Roadmap leaves the site, so following it here would unload the test page.
+        it.each(['Features', 'FAQ'])('should close when the reader follows %s', async (name) => {
+            const { harness } = await setupTest();
+            await (await harness.getHeader()).pressMenu();
+
+            await userEvent.click(page.getByRole('dialog').getByRole('link', { name, exact: true }));
+
+            expect(await (await harness.getMobileMenu()).isOpen()).toBe(false);
         });
 
         it('should close when the reader follows the link home', async () => {
