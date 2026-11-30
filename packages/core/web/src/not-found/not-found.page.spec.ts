@@ -6,6 +6,12 @@ import { NotFoundPage } from './not-found.page';
 import { type NotFoundPageButtonBox, NotFoundPageHarness } from '../../testing';
 
 describe('NotFoundPage', () => {
+    const originalUrl = window.location.href;
+
+    afterEach(() => {
+        history.replaceState(null, '', originalUrl);
+    });
+
     @Component({
         template: `<dma-not-found-page />`,
         imports: [NotFoundPage],
@@ -72,15 +78,48 @@ describe('NotFoundPage', () => {
         expect(await Promise.all(buttons.map(async (button) => (await button.getIcons()).length))).toEqual([0, 1]);
     });
 
-    it('should link the actions to the home page and the empty Bug form', async () => {
+    it('should link the first action to the home page', async () => {
         await setupTest();
 
         await expect
             .element(page.getByRole('link', { name: 'Go to the home page', exact: true }))
             .toHaveAttribute('href', '/');
-        await expect
-            .element(page.getByRole('link', { name: 'Report a broken link (opens GitHub)', exact: true }))
-            .toHaveAttribute('href', 'https://github.com/critsource/critsource/issues/new?template=1-bug.yml');
+    });
+
+    /** The Bug form that the broken link report opens, as its address and the fields that the link fills in. */
+    function readReport() {
+        const link = page.getByRole('link', { name: 'Report a broken link (opens GitHub)', exact: true });
+        const url = new URL(link.element().getAttribute('href') ?? '');
+
+        return {
+            form: url.origin + url.pathname,
+            template: url.searchParams.get('template'),
+            title: url.searchParams.get('title'),
+            description: url.searchParams.get('description'),
+        };
+    }
+
+    it('should open the Bug form with the missing URL in its title and description', async () => {
+        history.replaceState(null, '', '/does-not-exist');
+        await setupTest();
+
+        const missingUrl = `${window.location.origin}/does-not-exist`;
+
+        await expect.poll(readReport).toEqual({
+            form: 'https://github.com/critsource/critsource/issues/new',
+            template: '1-bug.yml',
+            title: `Broken link: ${missingUrl}`,
+            description: `The link ${missingUrl} opens the Not found page.`,
+        });
+    });
+
+    it('should leave the query and the fragment out of the missing URL', async () => {
+        history.replaceState(null, '', '/does-not-exist?token=secret#top');
+        await setupTest();
+
+        await expect.poll(readReport).toMatchObject({
+            title: `Broken link: ${window.location.origin}/does-not-exist`,
+        });
     });
 
     it('should suggest Features, Roadmap, and FAQ in a navigation named Suggestions', async () => {

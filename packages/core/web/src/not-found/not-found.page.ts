@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { afterNextRender, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { newBugUrl, roadmapUrl } from '@critsource/core-domain';
 import { ButtonComponent, IconExternalComponent, LinkComponent, SectionComponent } from '@critsource/ui-web';
@@ -11,6 +12,10 @@ import { ButtonComponent, IconExternalComponent, LinkComponent, SectionComponent
  *
  * It draws the Message page layout of Penpot in a Section: a decorative roll, the eyebrow, title, and intro, the two
  * actions, and the suggestions.
+ *
+ * The prerendered page serves every unknown path, so it knows none of them and links the empty Bug form. Once the app
+ * boots, the Report a broken link action opens the form with the missing URL in its title and description. The URL
+ * leaves out the query and the fragment, which can hold data that the reader never meant to post in a public issue.
  */
 @Component({
     selector: 'dma-not-found-page',
@@ -19,6 +24,21 @@ import { ButtonComponent, IconExternalComponent, LinkComponent, SectionComponent
     imports: [ButtonComponent, IconExternalComponent, LinkComponent, RouterLink, SectionComponent],
 })
 export class NotFoundPage {
-    protected readonly newBugUrl = newBugUrl;
+    private readonly document = inject(DOCUMENT);
+
+    protected readonly reportUrl = signal(newBugUrl);
     protected readonly roadmapUrl = roadmapUrl;
+
+    public constructor() {
+        afterNextRender(() => {
+            const { origin, pathname } = this.document.location;
+            const missingUrl = `${origin}${pathname}`;
+
+            const url = new URL(newBugUrl);
+            url.searchParams.set('title', `Broken link: ${missingUrl}`);
+            url.searchParams.set('description', `The link ${missingUrl} opens the Not found page.`);
+
+            this.reportUrl.set(url.href);
+        });
+    }
 }
