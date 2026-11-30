@@ -117,8 +117,11 @@ describe('NotFoundPage', () => {
         history.replaceState(null, '', '/does-not-exist?token=secret#top');
         await setupTest();
 
+        const missingUrl = `${window.location.origin}/does-not-exist`;
+
         await expect.poll(readReport).toMatchObject({
-            title: `Broken link: ${window.location.origin}/does-not-exist`,
+            title: `Broken link: ${missingUrl}`,
+            description: `The link ${missingUrl} opens the Not found page.`,
         });
     });
 

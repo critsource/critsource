@@ -130,6 +130,11 @@ test.describe('not found', () => {
 
         const missingUrl = `${new URL(page.url()).origin}/a/deeper/path`;
 
-        await expect.poll(() => readReport(page)).toMatchObject({ title: `Broken link: ${missingUrl}` });
+        await expect
+            .poll(() => readReport(page))
+            .toMatchObject({
+                title: `Broken link: ${missingUrl}`,
+                description: `The link ${missingUrl} opens the Not found page.`,
+            });
     });
 });
