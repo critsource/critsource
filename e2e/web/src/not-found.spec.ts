@@ -6,6 +6,14 @@ const heading = 'This page isn’t on the map';
 // nginx marks not-found/ as internal, so a request for the page itself gets the same answer as any unknown path.
 const unknownPaths = ['/does-not-exist', '/a/deeper/path', '/not-found', '/not-found/', '/not-found/index.html'];
 
+/** The title and description that the broken link report fills in for `missingUrl`. */
+function reportOf(missingUrl: string) {
+    return {
+        title: `${missingUrl} opens the Not found page`,
+        description: `The link ${missingUrl} opens the Not found page.\n\nI found the link on: `,
+    };
+}
+
 /** The fields that the broken link report fills in on the Bug form, read from its link once the app has booted. */
 async function readReport(page: Page) {
     const href = await page.getByRole('link', { name: 'Report a broken link' }).getAttribute('href');
@@ -120,8 +128,7 @@ test.describe('not found', () => {
             .toEqual({
                 form: 'https://github.com/critsource/critsource/issues/new',
                 template: '1-bug.yml',
-                title: `Broken link: ${missingUrl}`,
-                description: `The link ${missingUrl} opens the Not found page.`,
+                ...reportOf(missingUrl),
             });
     });
 
@@ -130,11 +137,6 @@ test.describe('not found', () => {
 
         const missingUrl = `${new URL(page.url()).origin}/a/deeper/path`;
 
-        await expect
-            .poll(() => readReport(page))
-            .toMatchObject({
-                title: `Broken link: ${missingUrl}`,
-                description: `The link ${missingUrl} opens the Not found page.`,
-            });
+        await expect.poll(() => readReport(page)).toMatchObject(reportOf(missingUrl));
     });
 });

@@ -35,8 +35,11 @@ export class NotFoundPage {
             const missingUrl = `${origin}${pathname}`;
 
             const url = new URL(newBugUrl);
-            url.searchParams.set('title', `Broken link: ${missingUrl}`);
-            url.searchParams.set('description', `The link ${missingUrl} opens the Not found page.`);
+            url.searchParams.set('title', `${missingUrl} opens the Not found page`);
+            url.searchParams.set(
+                'description',
+                `The link ${missingUrl} opens the Not found page.\n\nI found the link on: `,
+            );
 
             this.reportUrl.set(url.href);
         });

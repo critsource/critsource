@@ -99,17 +99,24 @@ describe('NotFoundPage', () => {
         };
     }
 
+    /** The title and description that the report fills in for the missing URL at `path`. */
+    function reportOf(path: string) {
+        const missingUrl = `${window.location.origin}${path}`;
+
+        return {
+            title: `${missingUrl} opens the Not found page`,
+            description: `The link ${missingUrl} opens the Not found page.\n\nI found the link on: `,
+        };
+    }
+
     it('should open the Bug form with the missing URL in its title and description', async () => {
         history.replaceState(null, '', '/does-not-exist');
         await setupTest();
 
-        const missingUrl = `${window.location.origin}/does-not-exist`;
-
         await expect.poll(readReport).toEqual({
             form: 'https://github.com/critsource/critsource/issues/new',
             template: '1-bug.yml',
-            title: `Broken link: ${missingUrl}`,
-            description: `The link ${missingUrl} opens the Not found page.`,
+            ...reportOf('/does-not-exist'),
         });
     });
 
@@ -117,12 +124,7 @@ describe('NotFoundPage', () => {
         history.replaceState(null, '', '/does-not-exist?token=secret#top');
         await setupTest();
 
-        const missingUrl = `${window.location.origin}/does-not-exist`;
-
-        await expect.poll(readReport).toMatchObject({
-            title: `Broken link: ${missingUrl}`,
-            description: `The link ${missingUrl} opens the Not found page.`,
-        });
+        await expect.poll(readReport).toMatchObject(reportOf('/does-not-exist'));
     });
 
     it('should suggest Features, Roadmap, and FAQ in a navigation named Suggestions', async () => {
