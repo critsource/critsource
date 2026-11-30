@@ -8,7 +8,7 @@ import { ButtonComponent, IconExternalComponent, LinkComponent, SectionComponent
  * The page for every path that no route matches. nginx serves its prerendered copy, `not-found/index.html`, with status
  * 404 for each unknown path under the base path, and the router renders the same component at `**` once the app boots,
  * so the page hydrates without a mismatch. It follows the rules of ADR 0013 for a prerendered page: the roll is fixed
- * text, and the page reads nothing from the path.
+ * text, and the page reads the path only in `afterNextRender`, so the prerendered markup is the same for every path.
  *
  * It draws the Message page layout of Penpot in a Section: a decorative roll, the eyebrow, title, and intro, the two
  * actions, and the suggestions.
