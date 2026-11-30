@@ -84,6 +84,12 @@ describe('FaqComponent', () => {
         expect(await harness.getId()).toBe('faq');
     });
 
+    it('should take its name from its heading, so focus on it announces the FAQ', async () => {
+        await setupTest();
+
+        await expect.element(page.getByRole('region', { name: 'Questions people ask' })).toBeInTheDocument();
+    });
+
     it('should fill the section with the surface background', async () => {
         const { harness } = await setupTest();
 
