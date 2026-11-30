@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 
-/** The pages that the header shows on, each with the shell around it. */
+/** The pages that the header and the footer show on, each with the shell around it. */
 const paths = ['/', '/privacy', '/accessibility', '/a-page-that-does-not-exist'];
 
 /** The nav links of the header that lead to a section of the landing page, and the id of that section. */
@@ -8,6 +8,28 @@ const sectionLinks = [
     { name: 'Features', id: 'features' },
     { name: 'FAQ', id: 'faq' },
 ];
+
+const githubUrl = 'https://github.com/critsource/critsource';
+
+/** The link groups of the footer, each with the name and target of its links, in order. */
+const footerGroups = {
+    Project: [
+        { name: 'Roadmap', href: `${githubUrl}/blob/main/ROADMAP.md` },
+        { name: 'Changelog', href: `${githubUrl}/releases` },
+        { name: 'Source on GitHub', href: githubUrl },
+    ],
+    Community: [
+        { name: 'Discussions', href: `${githubUrl}/discussions` },
+        { name: 'Contributing', href: `${githubUrl}/blob/main/CONTRIBUTING.md` },
+        { name: 'Code of conduct', href: `${githubUrl}/blob/main/CODE_OF_CONDUCT.md` },
+        { name: 'support@critsource.com', href: 'mailto:support@critsource.com' },
+    ],
+    Legal: [
+        { name: 'MIT License', href: `${githubUrl}/blob/main/LICENSE` },
+        { name: 'Privacy', href: '/privacy' },
+        { name: 'Accessibility', href: '/accessibility' },
+    ],
+};
 
 /**
  * Waits until hydration removes the ngh attribute that prerendering adds to the root element, then counts the page
@@ -104,6 +126,25 @@ test.describe('header nav', () => {
             await expect(page.locator(`section#${id}`)).toBeInViewport();
             await expect(page.locator(`section#${id}`)).toBeFocused();
             expect(loads.count).toBe(0);
+        });
+    }
+});
+
+test.describe('footer links', () => {
+    test.use({ javaScriptEnabled: false });
+
+    for (const path of paths) {
+        test(`lists the project, community, and legal links at ${path}`, async ({ page }) => {
+            await page.goto(path);
+
+            for (const [group, links] of Object.entries(footerGroups)) {
+                const nav = page.getByRole('contentinfo').getByRole('navigation', { name: group, exact: true });
+
+                await expect(nav.getByRole('link')).toHaveText(links.map(({ name }) => name));
+                for (const { name, href } of links) {
+                    await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+                }
+            }
         });
     }
 });

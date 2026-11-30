@@ -163,31 +163,41 @@ describe('RootComponent', () => {
         ];
         const legalLink = (name: string) =>
             page.getByRole('navigation', { name: 'Legal', exact: true }).getByRole('link', { name, exact: true });
+        const groupLinks = {
+            Project: [
+                { name: 'Roadmap', href: `${githubUrl}/blob/main/ROADMAP.md` },
+                { name: 'Changelog', href: `${githubUrl}/releases` },
+                { name: 'Source on GitHub', href: githubUrl },
+            ],
+            Community: [
+                { name: 'Discussions', href: `${githubUrl}/discussions` },
+                { name: 'Contributing', href: `${githubUrl}/blob/main/CONTRIBUTING.md` },
+                { name: 'Code of conduct', href: `${githubUrl}/blob/main/CODE_OF_CONDUCT.md` },
+                { name: 'support@critsource.com', href: 'mailto:support@critsource.com' },
+            ],
+            Legal: [
+                { name: 'MIT License', href: `${githubUrl}/blob/main/LICENSE` },
+                ...legalLinks.map(({ name, path }) => ({ name, href: path })),
+            ],
+        };
 
-        it('should hold the project group, then the legal group', async () => {
+        it('should hold the project group, then the community group, then the legal group', async () => {
             const { harness } = await setupTest();
 
             const groups = await harness.getLinkGroups();
 
-            expect(await Promise.all(groups.map((group) => group.getHeadingText()))).toEqual(['Project', 'Legal']);
+            expect(await Promise.all(groups.map((group) => group.getHeadingText()))).toEqual(Object.keys(groupLinks));
         });
 
-        it('should link to GitHub from the project group', async () => {
+        it.each(Object.entries(groupLinks))('should list the links of the %s group, in order', async (group, links) => {
             await setupTest();
 
-            await expect
-                .element(page.getByRole('navigation', { name: 'Project', exact: true }).getByRole('link'))
-                .toHaveAttribute('href', githubUrl);
+            expect(linksOf(page.getByRole('navigation', { name: group, exact: true }))).toEqual(links);
         });
 
-        it('should link to the Privacy page, then the Accessibility page, from the legal group', async () => {
+        it('should mark no link as the current page on the landing page', async () => {
             await setupTest();
 
-            const links = page.getByRole('navigation', { name: 'Legal', exact: true }).getByRole('link').elements();
-
-            expect(links.map((link) => [link.textContent.trim(), link.getAttribute('href')])).toEqual(
-                legalLinks.map(({ name, path }) => [name, path]),
-            );
             expect(document.querySelectorAll('footer [aria-current]')).toHaveLength(0);
         });
 

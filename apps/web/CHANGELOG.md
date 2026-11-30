@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The footer now lists the links of the project in three groups: Project, with the roadmap, the changelog, and the source on GitHub; Community, with Discussions, the contributing guide, the code of conduct, and the support address; and Legal, with the MIT license and the Privacy and Accessibility pages. Its GitHub link now reads Source on GitHub.
 - On narrow screens, the columns of links in the footer sit side by side where they fit, instead of each on a row of its own.
 - On screens wider than 1440 px, the header and the footer line up with the content of the page in its centered column, instead of running out toward the edges of the screen. Their backgrounds and the header's bottom line still fill the width, while the footer's divider line spans the column.
 - From 600 px up to desktop widths, such as on a tablet, pages keep a 48 px margin at the sides instead of 20 px, so the header, the sections, and the footer no longer run along the edge of the screen.

@@ -25,16 +25,32 @@
     <router-outlet />
 </main>
 
+<!-- Changelog shows the Releases of GitHub, which only the web app publishes today; filter it on the web@ tags once
+     another project releases. -->
 <footer dma-footer>
     <nav aria-labelledby="footer-project">
         <dma-link-group>
             <h2 id="footer-project">Project</h2>
-            <li><a dma-link kind="quiet" [href]="githubUrl">GitHub</a></li>
+            <li><a dma-link kind="quiet" [href]="roadmapUrl">Roadmap</a></li>
+            <li><a dma-link kind="quiet" [href]="changelogUrl">Changelog</a></li>
+            <li><a dma-link kind="quiet" [href]="githubUrl">Source on GitHub</a></li>
+        </dma-link-group>
+    </nav>
+    <nav aria-labelledby="footer-community">
+        <dma-link-group>
+            <h2 id="footer-community">Community</h2>
+            <li><a dma-link kind="quiet" [href]="discussionsUrl">Discussions</a></li>
+            <li><a dma-link kind="quiet" [href]="contributingUrl">Contributing</a></li>
+            <li><a dma-link kind="quiet" [href]="codeOfConductUrl">Code of conduct</a></li>
+            <li>
+                <a dma-link kind="quiet" [href]="supportMailto">{{ supportEmail }}</a>
+            </li>
         </dma-link-group>
     </nav>
     <nav aria-labelledby="footer-legal">
         <dma-link-group>
             <h2 id="footer-legal">Legal</h2>
+            <li><a dma-link kind="quiet" [href]="licenseUrl">MIT License</a></li>
             <li>
                 <a dma-link kind="quiet" routerLink="/privacy" routerLinkActive ariaCurrentWhenActive="page">Privacy</a>
             </li>
