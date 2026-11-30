@@ -1,8 +1,10 @@
 import { DOCUMENT } from '@angular/common';
-import { afterNextRender, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { newBugUrl, roadmapUrl } from '@critsource/core-domain';
 import { ButtonComponent, IconExternalComponent, LinkComponent, SectionComponent } from '@critsource/ui-web';
+import { filter } from 'rxjs';
 
 /**
  * The page for every path that no route matches. nginx serves its prerendered copy, `not-found/index.html`, with status
@@ -16,6 +18,7 @@ import { ButtonComponent, IconExternalComponent, LinkComponent, SectionComponent
  * The prerendered page serves every unknown path, so it knows none of them and links the empty Bug form. Once the app
  * boots, the Report a broken link action opens the form with the missing URL in its title and description. The URL
  * leaves out the query and the fragment, which can hold data that the reader never meant to post in a public issue.
+ * The router reuses the page when it moves from one unknown path to another, so the link follows each navigation.
  */
 @Component({
     selector: 'dma-not-found-page',
@@ -30,18 +33,34 @@ export class NotFoundPage {
     protected readonly roadmapUrl = roadmapUrl;
 
     public constructor() {
+        const router = inject(Router);
+        const destroyRef = inject(DestroyRef);
+
         afterNextRender(() => {
-            const { origin, pathname } = this.document.location;
-            const missingUrl = `${origin}${pathname}`;
-
-            const url = new URL(newBugUrl);
-            url.searchParams.set('title', `${missingUrl} opens the Not found page`);
-            url.searchParams.set(
-                'description',
-                `The link ${missingUrl} opens the Not found page.\n\nI found the link on: `,
-            );
-
-            this.reportUrl.set(url.href);
+            this.fillReport();
+            router.events
+                .pipe(
+                    filter((event) => event instanceof NavigationEnd),
+                    takeUntilDestroyed(destroyRef),
+                )
+                .subscribe(() => {
+                    this.fillReport();
+                });
         });
+    }
+
+    /** Points the report at the Bug form, with the current address, without its query and fragment, filled in. */
+    private fillReport(): void {
+        const { origin, pathname } = this.document.location;
+        const missingUrl = `${origin}${pathname}`;
+
+        const url = new URL(newBugUrl);
+        url.searchParams.set('title', `${missingUrl} opens the Not found page`);
+        url.searchParams.set(
+            'description',
+            `The link ${missingUrl} opens the Not found page.\n\nI found the link on: `,
+        );
+
+        this.reportUrl.set(url.href);
     }
 }

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { setupTestEnvironment } from '@critsource/ui-web/testing';
 import { page } from 'vitest/browser';
 import { NotFoundPage } from './not-found.page';
@@ -22,7 +23,7 @@ describe('NotFoundPage', () => {
         const { harness } = await setupTestEnvironment({
             host: TestComponent,
             harness: NotFoundPageHarness,
-            providers: [provideRouter([])],
+            providers: [provideRouter([{ path: '**', children: [] }])],
         });
 
         return { harness };
@@ -125,6 +126,19 @@ describe('NotFoundPage', () => {
         await setupTest();
 
         await expect.poll(readReport).toMatchObject(reportOf('/does-not-exist'));
+    });
+
+    it('should follow a navigation from one unknown path to another', async () => {
+        history.replaceState(null, '', '/first-path');
+        await setupTest();
+
+        await expect.poll(readReport).toMatchObject(reportOf('/first-path'));
+
+        // The router of a test changes a mock location, so the test moves the address of the browser itself.
+        history.replaceState(null, '', '/second-path');
+        await TestBed.inject(Router).navigateByUrl('/second-path');
+
+        await expect.poll(readReport).toMatchObject(reportOf('/second-path'));
     });
 
     it('should suggest Features, Roadmap, and FAQ in a navigation named Suggestions', async () => {
