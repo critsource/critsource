@@ -18,10 +18,11 @@ fileGroups:
         - "public/**/*"
         - "angular.json"
         - "scripts/**/*"
-    # The sources of the domain modules that the router of core-web lazy-loads, which the build compiles and
-    # prerenders. moon takes the file groups of direct dependencies only, and the app depends on core-web, so the
-    # group lists the files.
+    # The sources of core-domain and of the domain modules that the router of core-web lazy-loads, which the build
+    # compiles and prerenders. moon takes the file groups of direct dependencies only, and the app depends on core-web,
+    # so the group lists the files.
     domains:
+        - "/packages/core/domain/src/**/*"
         - "/packages/landing/web/src/**/*"
         - "/packages/legal/web/src/**/*"
 

@@ -1,0 +1,23 @@
+{
+  "name": "@critsource/core-domain",
+  "version": "0.0.0",
+  "description": "The plain TypeScript that every platform of Critsource shares, such as the links of the project.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/critsource/critsource.git",
+    "directory": "packages/core/domain"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@critsource/config-eslint": "workspace:*",
+    "@critsource/config-typescript": "workspace:*",
+    "@types/node": "catalog:node",
+    "eslint": "catalog:eslint",
+    "typescript": "catalog:angular"
+  }
+}

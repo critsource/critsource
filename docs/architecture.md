@@ -13,7 +13,7 @@ Every project has a folder that tells its kind:
 | `packages/<name>`          | A package for the whole workspace, such as tooling, configs, or helpers. | [`packages/common`](../packages/common/README.md)     |
 | `e2e/<platform>`           | The end-to-end tests of an app.                                          | [`e2e/web`](../e2e/web/README.md)                     |
 
-The slot of a module is the platform it runs on, such as `web`, or `domain` for the plain TypeScript that every platform of the domain shares, such as models, validation, and rules. The `core` domain holds the shell of each app that its domain modules build on, as `packages/core/web` does for the web client. The `ui` domain holds the presentational components of each platform, as `packages/ui/web` does for the web client.
+The slot of a module is the platform it runs on, such as `web`, or `domain` for the plain TypeScript that every platform of the domain shares, such as models, validation, and rules. The `core` domain holds the shell of each app that its domain modules build on, as `packages/core/web` does for the web client, and its `domain` package, `packages/core/domain`, holds what every platform shares, such as the links of the project. The `ui` domain holds the presentational components of each platform, as `packages/ui/web` does for the web client.
 
 Give a module a moon `id` that repeats its name without the scope, such as `core-web`. Set the `id` in `moon.yml` explicitly, since moon names a project after its folder and every app module of a platform shares the folder name of its slot.
 
@@ -75,6 +75,7 @@ The `typecheck` task of a project checks what its build or test runner leaves un
 
 - A package with Vitest tests checks its sources, its tests, and its config files, each with its own tsconfig: `tsconfig.lib.json`, `tsconfig.spec.json`, and `tsconfig.node.json`. Only the tests then see the Vitest globals that its `vitest.config.ts` turns on.
 - An Angular project checks its config files and scripts with `tsconfig.node.json`, since `ng build` and `ng test` leave them out, and ESLint, Vitest, and Node.js load them without checking.
+- A `domain` package, such as `core-domain`, checks its sources with `tsconfig.lib.json`, which leaves out the Node.js types so that a Node.js API in them fails the check, and its config files with `tsconfig.node.json`.
 - Any other project checks all of its files with its `tsconfig.json`, such as the Playwright tests of `e2e/web` and the presets of `@critsource/config-eslint`, which Playwright and ESLint load without checking.
 
 ## Tasks and file groups

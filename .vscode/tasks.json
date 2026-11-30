@@ -132,6 +132,18 @@
             "problemMatcher": "$tsc"
         },
         {
+            "label": "core-domain:lint",
+            "type": "shell",
+            "command": "pnpm moon run core-domain:lint",
+            "problemMatcher": "$eslint-stylish"
+        },
+        {
+            "label": "core-domain:typecheck",
+            "type": "shell",
+            "command": "pnpm moon run core-domain:typecheck",
+            "problemMatcher": "$tsc"
+        },
+        {
             "label": "landing-web:test",
             "type": "shell",
             "command": "pnpm moon run landing-web:test",

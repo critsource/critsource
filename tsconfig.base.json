@@ -2,6 +2,7 @@
     "compilerOptions": {
         "paths": {
             "@critsource/common": ["./packages/common/src/index.ts"],
+            "@critsource/core-domain": ["./packages/core/domain/src/index.ts"],
             "@critsource/core-web": ["./packages/core/web/src/index.ts"],
             "@critsource/core-web/server": ["./packages/core/web/server/index.ts"],
             "@critsource/core-web/testing": ["./packages/core/web/testing/index.ts"],

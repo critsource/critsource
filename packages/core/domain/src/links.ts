@@ -1,0 +1,26 @@
+/** The GitHub repository of Critsource, which the links below build on. */
+export const repositoryUrl = 'https://github.com/critsource/critsource';
+
+/** The roadmap of the project. */
+export const roadmapUrl = `${repositoryUrl}/blob/main/ROADMAP.md`;
+
+/** The releases of the project, which list what each version changes. */
+export const releasesUrl = `${repositoryUrl}/releases`;
+
+/** The discussions of the repository, where readers ask questions and propose ideas. */
+export const discussionsUrl = `${repositoryUrl}/discussions`;
+
+/** The guide for contributors. */
+export const contributingUrl = `${repositoryUrl}/blob/main/CONTRIBUTING.md`;
+
+/** The code of conduct of the community. */
+export const codeOfConductUrl = `${repositoryUrl}/blob/main/CODE_OF_CONDUCT.md`;
+
+/** The license of the project. */
+export const licenseUrl = `${repositoryUrl}/blob/main/LICENSE`;
+
+/** The address that readers write to for support, and that the pages name as the contact. */
+export const supportEmail = 'support@critsource.com';
+
+/** The `mailto:` link to the support address. */
+export const supportMailto = `mailto:${supportEmail}`;
