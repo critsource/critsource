@@ -87,6 +87,7 @@ test.describe('header nav', () => {
 
             await expect(page).toHaveURL(`/#${id}`);
             await expect(page.locator(`section#${id}`)).toBeInViewport();
+            await expect(page.locator(`section#${id}`)).not.toBeFocused();
             expect(loads.count).toBe(0);
         });
 

@@ -125,18 +125,20 @@ for (const legalPage of legalPages) {
             await page.goto(path);
             await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
             const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
-            const [first, last] = [links.nth(1), links.nth(-2)];
+            // The second link, since On this page marks the first before the reader scrolls, and the one before the
+            // last, which it marked wrong at this height.
+            const [earlier, later] = [links.nth(1), links.nth(-2)];
 
-            await first.click();
-            await last.click();
-            await expect(last).toHaveAttribute('aria-current', 'location');
+            await earlier.click();
+            await later.click();
+            await expect(later).toHaveAttribute('aria-current', 'location');
             await page.goBack();
-            await expect(page).toHaveURL(`${path}${(await first.getAttribute('href')) ?? ''}`);
-            await expect(first).toHaveAttribute('aria-current', 'location');
+            await expect(page).toHaveURL(`${path}${(await earlier.getAttribute('href')) ?? ''}`);
+            await expect(earlier).toHaveAttribute('aria-current', 'location');
             await page.goForward();
 
-            await expect(page).toHaveURL(`${path}${(await last.getAttribute('href')) ?? ''}`);
-            await expect(last).toHaveAttribute('aria-current', 'location');
+            await expect(page).toHaveURL(`${path}${(await later.getAttribute('href')) ?? ''}`);
+            await expect(later).toHaveAttribute('aria-current', 'location');
         });
 
         test('leaves the scroll within a section of On this page to the browser on Back and Forward', async ({
