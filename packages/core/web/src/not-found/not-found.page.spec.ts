@@ -1,11 +1,19 @@
+import { BrowserPlatformLocation, PlatformLocation } from '@angular/common';
 import { Component } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { setupTestEnvironment } from '@critsource/ui-web/testing';
 import { page } from 'vitest/browser';
 import { NotFoundPage } from './not-found.page';
 import { type NotFoundPageButtonBox, NotFoundPageHarness } from '../../testing';
 
 describe('NotFoundPage', () => {
+    const originalUrl = window.location.href;
+
+    afterEach(() => {
+        history.replaceState(null, '', originalUrl);
+    });
+
     @Component({
         template: `<dma-not-found-page />`,
         imports: [NotFoundPage],
@@ -72,15 +80,71 @@ describe('NotFoundPage', () => {
         expect(await Promise.all(buttons.map(async (button) => (await button.getIcons()).length))).toEqual([0, 1]);
     });
 
-    it('should link the actions to the home page and the empty Bug form', async () => {
+    it('should link the first action to the home page', async () => {
         await setupTest();
 
         await expect
             .element(page.getByRole('link', { name: 'Go to the home page', exact: true }))
             .toHaveAttribute('href', '/');
-        await expect
-            .element(page.getByRole('link', { name: 'Report a broken link (opens GitHub)', exact: true }))
-            .toHaveAttribute('href', 'https://github.com/critsource/critsource/issues/new?template=1-bug.yml');
+    });
+
+    /** The Bug form that the broken link report opens, as its address and the fields that the link fills in. */
+    function readReport() {
+        const link = page.getByRole('link', { name: 'Report a broken link (opens GitHub)', exact: true });
+        const url = new URL(link.element().getAttribute('href') ?? '');
+
+        return {
+            form: url.origin + url.pathname,
+            template: url.searchParams.get('template'),
+            title: url.searchParams.get('title'),
+            description: url.searchParams.get('description'),
+        };
+    }
+
+    /** The title and description that the report fills in for the missing URL at `path`. */
+    function reportOf(path: string) {
+        const missingUrl = `${window.location.origin}${path}`;
+
+        return {
+            title: `${missingUrl} opens the Not found page`,
+            description: `The link ${missingUrl} opens the Not found page.\n\nI found the link on: `,
+        };
+    }
+
+    it('should open the Bug form with the missing URL in its title and description', async () => {
+        history.replaceState(null, '', '/does-not-exist');
+        await setupTest();
+
+        await expect.poll(readReport).toEqual({
+            form: 'https://github.com/critsource/critsource/issues/new',
+            template: '1-bug.yml',
+            ...reportOf('/does-not-exist'),
+        });
+    });
+
+    it('should leave the query and the fragment out of the missing URL', async () => {
+        history.replaceState(null, '', '/does-not-exist?token=secret#top');
+        await setupTest();
+
+        await expect.poll(readReport).toMatchObject(reportOf('/does-not-exist'));
+    });
+
+    it('should follow the router from one unknown path to another on the same page', async () => {
+        // The testing module gives the router a fake location, so the test gives it the address of the browser.
+        setupTestEnvironment({
+            providers: [
+                provideRouter([{ path: '**', component: NotFoundPage }]),
+                { provide: PlatformLocation, useClass: BrowserPlatformLocation },
+            ],
+        });
+        const routerHarness = await RouterTestingHarness.create();
+
+        const first = await routerHarness.navigateByUrl('/first-path', NotFoundPage);
+        await expect.poll(readReport).toMatchObject(reportOf('/first-path'));
+
+        const second = await routerHarness.navigateByUrl('/second-path', NotFoundPage);
+        expect(second).toBe(first);
+        await expect.poll(readReport).toMatchObject(reportOf('/second-path'));
     });
 
     it('should suggest Features, Roadmap, and FAQ in a navigation named Suggestions', async () => {
