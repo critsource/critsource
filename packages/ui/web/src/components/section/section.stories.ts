@@ -62,6 +62,15 @@ export const Surface: Story = {
 };
 
 /**
+ * A section on the page background after a jump by keyboard moved focus to it, such as `provideSectionScrolling` of
+ * `core-web` does for a section that the header links to.
+ */
+export const PageFocus: Story = {
+    ...Page,
+    parameters: { pseudo: { focusVisible: true } },
+};
+
+/**
  * A section on the page background, with the smaller padding and gap below the desktop breakpoint. The docs page shows
  * the story in an iframe narrower than the breakpoint.
  */
