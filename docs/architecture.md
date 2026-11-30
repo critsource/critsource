@@ -75,7 +75,7 @@ The `typecheck` task of a project checks what its build or test runner leaves un
 
 - A package with Vitest tests checks its sources, its tests, and its config files, each with its own tsconfig: `tsconfig.lib.json`, `tsconfig.spec.json`, and `tsconfig.node.json`. Only the tests then see the Vitest globals that its `vitest.config.ts` turns on.
 - An Angular project checks its config files and scripts with `tsconfig.node.json`, since `ng build` and `ng test` leave them out, and ESLint, Vitest, and Node.js load them without checking.
-- A package that the modules of every platform import, such as `core-domain`, checks its sources with `tsconfig.lib.json`, which leaves out the Node.js types so that a Node.js API in them fails the check, and its config files with `tsconfig.node.json`.
+- A `domain` package, such as `core-domain`, checks its sources with `tsconfig.lib.json`, which leaves out the Node.js types so that a Node.js API in them fails the check, and its config files with `tsconfig.node.json`.
 - Any other project checks all of its files with its `tsconfig.json`, such as the Playwright tests of `e2e/web` and the presets of `@critsource/config-eslint`, which Playwright and ESLint load without checking.
 
 ## Tasks and file groups
