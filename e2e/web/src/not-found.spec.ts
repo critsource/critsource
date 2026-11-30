@@ -1,10 +1,23 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 const title = 'Page not found - Critsource';
 const heading = 'This page isn’t on the map';
 
 // nginx marks not-found/ as internal, so a request for the page itself gets the same answer as any unknown path.
 const unknownPaths = ['/does-not-exist', '/a/deeper/path', '/not-found', '/not-found/', '/not-found/index.html'];
+
+/** The fields that the broken link report fills in on the Bug form, read from its link once the app has booted. */
+async function readReport(page: Page) {
+    const href = await page.getByRole('link', { name: 'Report a broken link' }).getAttribute('href');
+    const url = new URL(href ?? '');
+
+    return {
+        form: url.origin + url.pathname,
+        template: url.searchParams.get('template'),
+        title: url.searchParams.get('title'),
+        description: url.searchParams.get('description'),
+    };
+}
 
 test.describe('not found', () => {
     for (const path of unknownPaths) {
@@ -95,5 +108,28 @@ test.describe('not found', () => {
         await expect(page).toHaveTitle(title);
         expect(new URL(page.url()).pathname).toBe(path);
         expect(errors).toEqual([]);
+    });
+
+    test('links the broken link report to the Bug form with the missing URL once the app boots', async ({ page }) => {
+        await page.goto('/does-not-exist');
+
+        const missingUrl = `${new URL(page.url()).origin}/does-not-exist`;
+
+        await expect
+            .poll(() => readReport(page))
+            .toEqual({
+                form: 'https://github.com/critsource/critsource/issues/new',
+                template: '1-bug.yml',
+                title: `Broken link: ${missingUrl}`,
+                description: `The link ${missingUrl} opens the Not found page.`,
+            });
+    });
+
+    test('leaves the query and the fragment out of the missing URL', async ({ page }) => {
+        await page.goto('/a/deeper/path?token=secret#top');
+
+        const missingUrl = `${new URL(page.url()).origin}/a/deeper/path`;
+
+        await expect.poll(() => readReport(page)).toMatchObject({ title: `Broken link: ${missingUrl}` });
     });
 });
