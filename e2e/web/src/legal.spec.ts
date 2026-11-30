@@ -176,16 +176,16 @@ for (const legalPage of legalPages) {
             await page.goto(path);
             await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
             const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
-            const [first, second, third] = [links.nth(1), links.nth(2), links.nth(3)];
-            const hash = await first.getAttribute('href');
+            // The second, third, and fourth links, since On this page marks the first before the reader scrolls.
+            const [a, b, c] = [links.nth(1), links.nth(2), links.nth(3)];
+            const hash = await a.getAttribute('href');
             const heading = page.locator(`[id="${hash?.slice(1) ?? ''}"]`);
 
-            // Back to the first link's entry makes it the address of the router, so the router skips the second Back
-            // to it.
-            await first.click();
-            await second.click();
+            // Back to the entry of `a` makes it the address of the router, so the router skips the second Back to it.
+            await a.click();
+            await b.click();
             await page.goBack();
-            await third.click();
+            await c.click();
             await page.goBack();
 
             await expect(page).toHaveURL(`${path}${hash ?? ''}`);
