@@ -25,6 +25,7 @@ The `exports` of [`package.json`](package.json) point at the TypeScript sources,
 | `contributingUrl`  | `CONTRIBUTING.md` on `main`.                                          |
 | `codeOfConductUrl` | `CODE_OF_CONDUCT.md` on `main`.                                       |
 | `licenseUrl`       | `LICENSE` on `main`.                                                  |
+| `newBugUrl`        | The Bug form of the repository, empty.                                |
 | `supportEmail`     | The support address.                                                  |
 | `supportMailto`    | The `mailto:` link to the support address.                            |
 

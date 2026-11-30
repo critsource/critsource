@@ -1,0 +1,120 @@
+@use '@critsource/design-tokens/breakpoints.scss' as breakpoints;
+@use '@angular/cdk' as cdk;
+@use '@critsource/design-tokens/typography.scss' as *;
+
+// The accessible name of the report button names GitHub, which the page of its link belongs to. Its icon is decorative.
+@include cdk.a11y-visually-hidden;
+
+// The Message block draws the Main board of Penpot: Section sets the page margins around it, and the block keeps the
+// board at its minimum height of 680 by filling it inside the padding of the section. It takes space.32 between its
+// parts, centers them and its text, and stays within size.measure, so it sits centered in both directions.
+.message {
+    display: flex;
+    align-self: center;
+    width: 100%;
+    max-width: var(--size-measure);
+    min-height: calc(680px - 2 * var(--space-section-block));
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-32);
+    text-align: center;
+}
+
+// The roll draws a line of the dice roller: the command, then its result, in a box on the sunken background. It
+// follows the text at 200% text size, and wraps rather than runs past the box at 320 px.
+.roll {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-12);
+    padding: var(--space-12) var(--space-16);
+    border: var(--border-width-default) solid var(--color-border-divider);
+    border-radius: var(--radius-md);
+    background: var(--color-background-sunken);
+}
+
+.command {
+    color: var(--color-foreground-default);
+    @include typography(mono);
+}
+
+.result {
+    color: var(--color-accent-text);
+    @include typography(mono-strong);
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+}
+
+.eyebrow {
+    color: var(--color-accent-text);
+    @include typography(eyebrow);
+}
+
+h1 {
+    color: var(--color-foreground-default);
+    @include typography(h1);
+}
+
+.text > p:last-child {
+    color: var(--color-foreground-muted);
+    @include typography(intro);
+}
+
+.text > * {
+    margin: 0;
+}
+
+// The primary button first, space.12 from the secondary one. Below the desktop breakpoint, they stack and fill the
+// width, each at least 44 px high as the buttons are; from it up, they sit side by side at the width of their labels.
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    align-self: stretch;
+}
+
+@media (min-width: breakpoints.$breakpoint-desktop) {
+    .actions {
+        flex-flow: row wrap;
+        justify-content: center;
+        align-self: auto;
+    }
+}
+
+// The Suggestions: space.24 of padding above and below, and a divider, the label, and the links, space.16 apart. The
+// three links sit on one line, space.32 apart, and wrap at 320 px and at 200% text size rather than scroll sideways.
+.suggestions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-16);
+    align-self: stretch;
+    padding-block: var(--space-24);
+}
+
+.suggestions::before {
+    content: '';
+    align-self: stretch;
+    border-top: var(--border-width-default) solid var(--color-border-divider);
+}
+
+.suggestions > p {
+    margin: 0;
+    color: var(--color-foreground-muted);
+    @include typography(body-sm);
+}
+
+.suggestions ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-16) var(--space-32);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
