@@ -8,8 +8,8 @@ export const appConfig: ApplicationConfig = {
     providers: [
         provideBrowserGlobalErrorListeners(),
         provideRouter(routes, withInMemoryScrolling()),
-        // Scrolls to the section of every fragment the router navigates to, on the landing page itself too, such as
-        // Features in the header from any page, and to it again on Back and Forward.
+        // Scrolls to the element with the id of the fragment that a link or the code navigates to, such as the section
+        // of Features in the header from any page. Its JSDoc says what it does on Back and Forward.
         provideSectionScrolling(),
         provideClientHydration(withEventReplay()),
     ],
