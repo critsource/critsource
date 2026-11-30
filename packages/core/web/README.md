@@ -46,7 +46,7 @@ The `testing` entry point holds the [component harnesses](https://angular.dev/gu
 
 ## Testing
 
-The tests load the [pointer setup file](../../../docs/testing.md#the-pointer-setup-file) of `ui-web` through the `setupFiles` of the `test` target in [`angular.json`](angular.json), which moves the pointer away before each test. That is why both test tasks list the sources of `ui-web` as an input.
+The tests load the [pointer setup file](../../../docs/testing.md#the-pointer-setup-file) of `ui-web` through the `setupFiles` of the `test` target in [`angular.json`](angular.json), which moves the pointer away before each test. They also load `tokens.css` through the `setupFiles` in [`vitest.config.ts`](vitest.config.ts), as [Design tokens](../../../docs/testing.md#design-tokens) describes. That is why both test tasks list the sources of `ui-web` and the `css` group of `design-tokens` as an input.
 
 ## Tasks
 
