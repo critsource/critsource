@@ -41,7 +41,7 @@ The package has no tests and no `test` or `test-ci` task yet, since it holds con
 | `typecheck` | `tsc --project tsconfig.lib.json && tsc --project tsconfig.node.json` |    yes     |  yes   |
 | `lint`      | `eslint . --max-warnings 0`                                           |    yes     |  yes   |
 
-Check the types of the sources and of the config file, each with its own tsconfig, as [Architecture](../../../docs/architecture.md#typescript-configs) describes:
+Check the types of the sources and of the config file, each with its own tsconfig. [`tsconfig.lib.json`](tsconfig.lib.json) leaves out the Node.js types, so a Node.js API in the sources fails the check, as [What belongs here](#what-belongs-here) requires:
 
 ```bash
 pnpm moon run core-domain:typecheck
