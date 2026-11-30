@@ -36,6 +36,40 @@ test.describe('not found', () => {
             await expect(page).toHaveTitle(title);
             await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
         });
+
+        test('shows the actions and the suggestions with their links', async ({ page }) => {
+            await page.goto('/does-not-exist');
+
+            await expect(page.getByText('Error 404', { exact: true })).toBeVisible();
+            await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
+            await expect(page.getByRole('link', { name: 'Report a broken link' })).toHaveAttribute(
+                'href',
+                'https://github.com/critsource/critsource/issues/new?template=1-bug.yml',
+            );
+
+            const suggestions = page.getByRole('navigation', { name: 'Suggestions' });
+            await expect(suggestions.getByRole('link')).toHaveText(['Features', 'Roadmap', 'FAQ']);
+            await expect(suggestions.getByRole('link', { name: 'Features' })).toHaveAttribute('href', '/#features');
+            await expect(suggestions.getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '/#faq');
+        });
+    });
+
+    test.describe('at 320 px', () => {
+        test.use({ viewport: { width: 320, height: 640 } });
+
+        test('scrolls sideways for nothing and keeps the buttons 44 px high', async ({ page }) => {
+            await page.goto('/does-not-exist');
+
+            const overflow = await page.evaluate<number>(
+                'document.documentElement.scrollWidth - document.documentElement.clientWidth',
+            );
+            expect(overflow).toBeLessThanOrEqual(0);
+
+            for (const name of ['Go to the home page', 'Report a broken link']) {
+                const box = await page.getByRole('link', { name }).boundingBox();
+                expect(box?.height, name).toBeGreaterThanOrEqual(44);
+            }
+        });
     });
 
     test('hydrates the page without errors, and keeps its address and title', async ({ page }) => {
