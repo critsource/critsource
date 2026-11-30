@@ -6,22 +6,22 @@
 @include cdk.a11y-visually-hidden;
 
 // The section draws the Main board of Penpot: the page margins around the Message block, and its minimum height of
-// 680, with the block centered in both directions.
+// 680. It keeps the block layout of Section, since its content would shrink to its own width as a flex item.
 section[dma-section] {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     box-sizing: border-box;
     min-height: 680px;
 }
 
-// The Message block, space.32 between its parts, centered with its text, and within size.measure.
+// The Message block, space.32 between its parts, centered with its text, and within size.measure. It fills the height
+// of the section inside its padding, and centers its parts in it, so it sits centered in both directions.
 .message {
     display: flex;
     align-self: center;
     width: 100%;
     max-width: var(--size-measure);
+    min-height: calc(680px - 2 * var(--space-section-block));
     flex-direction: column;
+    justify-content: center;
     align-items: center;
     gap: var(--space-32);
     text-align: center;
