@@ -19,6 +19,9 @@ export const codeOfConductUrl = `${repositoryUrl}/blob/main/CODE_OF_CONDUCT.md`;
 /** The license of the project. */
 export const licenseUrl = `${repositoryUrl}/blob/main/LICENSE`;
 
+/** The Bug form of the repository, empty. A page that knows what broke adds `title` and `description` to its query. */
+export const newBugUrl = `${repositoryUrl}/issues/new?template=1-bug.yml`;
+
 /** The address that readers write to for support, and that the pages name as the contact. */
 export const supportEmail = 'support@critsource.com';
 
