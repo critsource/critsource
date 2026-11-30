@@ -138,5 +138,57 @@ for (const legalPage of legalPages) {
             await expect(page).toHaveURL(`${path}${(await last.getAttribute('href')) ?? ''}`);
             await expect(last).toHaveAttribute('aria-current', 'location');
         });
+
+        test('leaves the scroll within a section of On this page to the browser on Back and Forward', async ({
+            page,
+        }) => {
+            await page.setViewportSize({ width: 1280, height: 751 });
+            await page.goto(path);
+            await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
+            const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
+            const [earlier, later] = [links.nth(1), links.nth(-2)];
+            await earlier.click();
+            await later.click();
+            await page.evaluate("window.scrollBy({ top: 300, behavior: 'instant' })");
+            const scrollY = await page.evaluate<number>('window.scrollY');
+
+            // The router stamps an entry the first time it returns to it, so the second round goes back to stamped
+            // entries.
+            for (const round of [1, 2]) {
+                await page.goBack();
+                await expect(page, `Back, round ${String(round)}`).toHaveURL(
+                    `${path}${(await earlier.getAttribute('href')) ?? ''}`,
+                );
+                await page.goForward();
+
+                await expect(page).toHaveURL(`${path}${(await later.getAttribute('href')) ?? ''}`);
+                await expect
+                    .poll(() => page.evaluate<number>('window.scrollY'), { message: `Forward, round ${String(round)}` })
+                    .toBe(scrollY);
+            }
+        });
+
+        test('leaves focus where it is on Back to the section of On this page that the router shows', async ({
+            page,
+        }) => {
+            await page.goto(path);
+            await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
+            const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
+            const [first, second, third] = [links.nth(1), links.nth(2), links.nth(3)];
+            const hash = await first.getAttribute('href');
+            const heading = page.locator(`[id="${hash?.slice(1) ?? ''}"]`);
+
+            // Back to the first link's entry makes it the address of the router, so the router skips the second Back
+            // to it.
+            await first.click();
+            await second.click();
+            await page.goBack();
+            await third.click();
+            await page.goBack();
+
+            await expect(page).toHaveURL(`${path}${hash ?? ''}`);
+            await expect(heading).not.toBeFocused();
+            await expect(heading).not.toHaveAttribute('tabindex');
+        });
     });
 }
