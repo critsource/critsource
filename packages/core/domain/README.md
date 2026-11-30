@@ -4,7 +4,7 @@ The plain TypeScript that every platform of Critsource shares, such as the links
 
 ## What belongs here
 
-Code that knows Critsource but no platform: no Angular, DOM, or Node.js APIs, since the modules of every platform import it. Today that is the links of the project and its support address, which the modules of the web client had each written out. A helper that knows nothing about Critsource goes in [`common`](../../common/README.md), and code that belongs to one platform goes in the module of that platform, such as [`core-web`](../web/README.md).
+Code that knows Critsource but no platform: no Angular, DOM, or Node.js APIs, since the modules of every platform import it. Today that is the links of the project and its support address: `core-web` reads them from here, and `landing-web` and `legal-web` still write out their own copies until they move here. A helper that knows nothing about Critsource goes in [`common`](../../common/README.md), and code that belongs to one platform goes in the module of that platform, such as [`core-web`](../web/README.md).
 
 ## Using the package
 
