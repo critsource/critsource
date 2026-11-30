@@ -1,0 +1,8 @@
+{
+    "extends": "@critsource/config-typescript/node.json",
+    "references": [{ "path": "./tsconfig.lib.json" }, { "path": "./tsconfig.node.json" }],
+    "files": [],
+    "compilerOptions": {
+        "noEmit": true
+    }
+}

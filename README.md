@@ -54,6 +54,7 @@ This repository is the monorepo of Critsource, holding all its packages and appl
 
 - [`apps/web`](apps/web/README.md): the Angular web client.
 - [`e2e/web`](e2e/web/README.md): the end-to-end tests of the web client.
+- [`packages/core/domain`](packages/core/domain/README.md): the plain TypeScript that every platform shares, such as the links of the project.
 - [`packages/core/web`](packages/core/web/README.md): the core of the web client, which the domain modules build on.
 - [`packages/landing/web`](packages/landing/web/README.md): the landing page of the web client.
 - [`packages/legal/web`](packages/legal/web/README.md): the Privacy and Accessibility pages of the web client.

@@ -13,7 +13,7 @@ Every project has a folder that tells its kind:
 | `packages/<name>`          | A package for the whole workspace, such as tooling, configs, or helpers. | [`packages/common`](../packages/common/README.md)     |
 | `e2e/<platform>`           | The end-to-end tests of an app.                                          | [`e2e/web`](../e2e/web/README.md)                     |
 
-The slot of a module is the platform it runs on, such as `web`, or `domain` for the plain TypeScript that every platform of the domain shares, such as models, validation, and rules. The `core` domain holds the shell of each app that its domain modules build on, as `packages/core/web` does for the web client. The `ui` domain holds the presentational components of each platform, as `packages/ui/web` does for the web client.
+The slot of a module is the platform it runs on, such as `web`, or `domain` for the plain TypeScript that every platform of the domain shares, such as models, validation, and rules. The `core` domain holds the shell of each app that its domain modules build on, as `packages/core/web` does for the web client, and its `domain` package, `packages/core/domain`, holds what every platform shares, such as the links of the project. The `ui` domain holds the presentational components of each platform, as `packages/ui/web` does for the web client.
 
 Give a module a moon `id` that repeats its name without the scope, such as `core-web`. Set the `id` in `moon.yml` explicitly, since moon names a project after its folder and every app module of a platform shares the folder name of its slot.
 

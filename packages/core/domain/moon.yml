@@ -1,0 +1,32 @@
+$schema: "../../../.moon/cache/schemas/project.json"
+
+# moon names a project after its folder, which every module of a slot shares, so the id follows the package name instead.
+id: "core-domain"
+layer: "library"
+# The tag lets the modules of every platform import the package, since a platform project may depend on a domain project.
+tags:
+    - "domain"
+
+project:
+    title: "Core domain"
+    description: "The plain TypeScript that every platform of Critsource shares, such as the links of the project."
+    owner: "@critsource/reviewers"
+    maintainers:
+        - "@NoNamer777"
+
+fileGroups:
+    sources:
+        - "src/**/*"
+
+tasks:
+    typecheck:
+        script: "tsc --project tsconfig.lib.json && tsc --project tsconfig.node.json"
+        # tsconfig.node.json includes the config of ESLint, so the inputs list it next to the sources. moon tracks the
+        # files of each project for its own tasks only, so the inputs also list the shared ESLint config that
+        # eslint.config.ts imports.
+        inputs:
+            - "@group(sources)"
+            - "@group(configs)"
+            - "*.config.ts"
+            - project: "config-eslint"
+              group: "sources"
