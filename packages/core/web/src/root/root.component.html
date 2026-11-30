@@ -10,13 +10,14 @@
     <a dma-button kind="quiet" [href]="githubUrl"><dma-icon-github />GitHub</a>
 </header>
 
-<!-- Each link closes the menu, so the section it leads to shows rather than the menu over it. -->
+<!-- Each link closes the menu: the link home, Features, and FAQ so the page or section they lead to shows, and Roadmap
+     and GitHub so the menu is closed when the reader comes back. -->
 <dialog dma-mobile-menu #mobileMenu>
     <a routerLink="/" (click)="mobileMenu.close()"><dma-logo size="small" /></a>
     <a dma-nav-link kind="row" routerLink="/" fragment="features" (click)="mobileMenu.close()">Features</a>
     <a dma-nav-link kind="row" [href]="roadmapUrl" (click)="mobileMenu.close()">Roadmap</a>
     <a dma-nav-link kind="row" routerLink="/" fragment="faq" (click)="mobileMenu.close()">FAQ</a>
-    <a dma-button kind="quiet" [href]="githubUrl"><dma-icon-github />GitHub</a>
+    <a dma-button kind="quiet" [href]="githubUrl" (click)="mobileMenu.close()"><dma-icon-github />GitHub</a>
 </dialog>
 
 <main id="main">

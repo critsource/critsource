@@ -254,8 +254,16 @@ describe('RootComponent', () => {
             );
         });
 
-        // Roadmap leaves the site, so following it here would unload the test page.
-        it.each(['Features', 'FAQ'])('should close when the reader follows %s', async (name) => {
+        // Roadmap and GitHub leave the site, so a listener on the document keeps the browser from following them, which
+        // would unload the test page.
+        it.each(['Features', 'Roadmap', 'FAQ', 'GitHub'])('should close when the reader follows %s', async (name) => {
+            const stayOnPage = (event: MouseEvent) => {
+                event.preventDefault();
+            };
+            document.addEventListener('click', stayOnPage);
+            onTestFinished(() => {
+                document.removeEventListener('click', stayOnPage);
+            });
             const { harness } = await setupTest();
             await (await harness.getHeader()).pressMenu();
 
