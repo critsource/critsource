@@ -20,10 +20,10 @@ import { NavigationEnd, NavigationSkipped, NavigationStart, Router, Scroll } fro
  *   Skip link does. An element that can't take focus by itself gets `tabindex="-1"` until it loses focus, so a click
  *   inside it later doesn't focus it.
  * - On Back and Forward to a fragment on another page, the element scrolls into view again, and focus stays where it
- *   is. The browser restores the position of the entry before the page of the entry renders, which caps it at the
- *   height of the page it leaves.
+ *   is. The reader returns to the top of the element rather than to where they were in it, since the browser restores
+ *   the position of the entry before the page of the entry renders, which caps it at the height of the page it leaves.
  * - On Back and Forward within the page, such as between the entries that On this page pushes with `location.go`, the
- *   browser restores the position itself. The handler tells this case by the path rather than by the state of the
+ *   handler leaves the position to the browser. It tells this case by the path rather than by the state of the
  *   entry, since the router stamps a `navigationId` on every entry it returns to.
  *
  * It does nothing on the server.
