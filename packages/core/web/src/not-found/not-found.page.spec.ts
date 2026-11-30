@@ -1,6 +1,7 @@
+import { BrowserPlatformLocation, PlatformLocation } from '@angular/common';
 import { Component } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { setupTestEnvironment } from '@critsource/ui-web/testing';
 import { page } from 'vitest/browser';
 import { NotFoundPage } from './not-found.page';
@@ -23,7 +24,7 @@ describe('NotFoundPage', () => {
         const { harness } = await setupTestEnvironment({
             host: TestComponent,
             harness: NotFoundPageHarness,
-            providers: [provideRouter([{ path: '**', children: [] }])],
+            providers: [provideRouter([])],
         });
 
         return { harness };
@@ -128,16 +129,21 @@ describe('NotFoundPage', () => {
         await expect.poll(readReport).toMatchObject(reportOf('/does-not-exist'));
     });
 
-    it('should follow a navigation from one unknown path to another', async () => {
-        history.replaceState(null, '', '/first-path');
-        await setupTest();
+    it('should follow the router from one unknown path to another on the same page', async () => {
+        // The testing module gives the router a fake location, so the test gives it the address of the browser.
+        setupTestEnvironment({
+            providers: [
+                provideRouter([{ path: '**', component: NotFoundPage }]),
+                { provide: PlatformLocation, useClass: BrowserPlatformLocation },
+            ],
+        });
+        const router = await RouterTestingHarness.create();
 
+        const first = await router.navigateByUrl('/first-path', NotFoundPage);
         await expect.poll(readReport).toMatchObject(reportOf('/first-path'));
 
-        // The router of a test changes a mock location, so the test moves the address of the browser itself.
-        history.replaceState(null, '', '/second-path');
-        await TestBed.inject(Router).navigateByUrl('/second-path');
-
+        const second = await router.navigateByUrl('/second-path', NotFoundPage);
+        expect(second).toBe(first);
         await expect.poll(readReport).toMatchObject(reportOf('/second-path'));
     });
 
