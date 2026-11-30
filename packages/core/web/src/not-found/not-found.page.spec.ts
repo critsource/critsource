@@ -137,12 +137,12 @@ describe('NotFoundPage', () => {
                 { provide: PlatformLocation, useClass: BrowserPlatformLocation },
             ],
         });
-        const router = await RouterTestingHarness.create();
+        const routerHarness = await RouterTestingHarness.create();
 
-        const first = await router.navigateByUrl('/first-path', NotFoundPage);
+        const first = await routerHarness.navigateByUrl('/first-path', NotFoundPage);
         await expect.poll(readReport).toMatchObject(reportOf('/first-path'));
 
-        const second = await router.navigateByUrl('/second-path', NotFoundPage);
+        const second = await routerHarness.navigateByUrl('/second-path', NotFoundPage);
         expect(second).toBe(first);
         await expect.poll(readReport).toMatchObject(reportOf('/second-path'));
     });
