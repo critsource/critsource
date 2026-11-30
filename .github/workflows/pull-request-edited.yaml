@@ -68,7 +68,8 @@ jobs:
 
             # Events that GITHUB_TOKEN causes trigger no workflows, so the app marks the pull request ready. No workflow
             # listens for its ready_for_review event yet; #299 names one as a way to rerun the checks. The app has
-            # write access to Pull requests.
+            # write access to Contents and Pull requests, and gh pr ready needs both: markPullRequestReadyForReview
+            # refuses a token that can write Pull requests alone.
             - name: Create a token of the critsource app
               id: app-token
               if: steps.old-base.outputs.deleted == 'true'
@@ -76,6 +77,7 @@ jobs:
               with:
                   client-id: ${{ vars.GH_APP_CLIENT_ID }}
                   private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+                  permission-contents: write
                   permission-pull-requests: write
 
             - name: Mark the pull request ready
