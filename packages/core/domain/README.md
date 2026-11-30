@@ -8,7 +8,7 @@ Code that knows Critsource but no platform: no Angular, DOM, or Node.js APIs, si
 
 ## Using the package
 
-Add `@critsource/core-domain` to the `dependencies` of the module, and add the `sources` group of the `core-domain` project to the inputs of each task that compiles it, as [Modules compile from source](../../../docs/architecture.md#modules-compile-from-source) describes. A module may depend on the `domain` package of `core`, as the [dependency rules](../../../docs/architecture.md#dependency-rules) allow.
+Add `@critsource/core-domain` to the `dependencies` of the module, and add the `sources` group of the `core-domain` project to the inputs of each task that compiles it, as [Modules compile from source](../../../docs/architecture.md#modules-compile-from-source) describes. Add it to the inputs of `lint` too, since its type-aware rules read the types of the package, as [`core-web`](../web/moon.yml) does. A module may depend on the `domain` package of `core`, as the [dependency rules](../../../docs/architecture.md#dependency-rules) allow.
 
 The `exports` of [`package.json`](package.json) point at the TypeScript sources, so each project compiles them in its own build. The sources import each other with the `.ts` extension, as the `node` preset of [`@critsource/config-typescript`](../../config-typescript/README.md) allows.
 
@@ -30,7 +30,7 @@ The `exports` of [`package.json`](package.json) point at the TypeScript sources,
 
 ## Testing
 
-The package has no tests and no `test` or `test-ci` task yet, since it holds constants and no logic. Add them, as [Testing](../../../docs/testing.md) describes for a package for the whole workspace, once the package holds logic.
+The package has no tests and no `test` or `test-ci` task yet, since it holds constants and no logic. Once it holds logic, add unit tests that run with Vitest in Node.js, as `common` does, and a row for a `domain` package to the table in [Testing](../../../docs/testing.md).
 
 ## Tasks
 
