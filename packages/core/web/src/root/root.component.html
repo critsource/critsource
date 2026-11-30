@@ -8,7 +8,7 @@
     <a dma-nav-link routerLink="/" fragment="features">Features</a>
     <a dma-nav-link [href]="roadmapUrl">Roadmap</a>
     <a dma-nav-link routerLink="/" fragment="faq">FAQ</a>
-    <a dma-button kind="quiet" [href]="githubUrl"><dma-icon-github />GitHub</a>
+    <a dma-button kind="quiet" [href]="repositoryUrl"><dma-icon-github />GitHub</a>
 </header>
 
 <!-- Each link closes the menu: the link home, Features, and FAQ so the page or section they lead to shows, and Roadmap
@@ -18,7 +18,7 @@
     <a dma-nav-link kind="row" routerLink="/" fragment="features" (click)="mobileMenu.close()">Features</a>
     <a dma-nav-link kind="row" [href]="roadmapUrl" (click)="mobileMenu.close()">Roadmap</a>
     <a dma-nav-link kind="row" routerLink="/" fragment="faq" (click)="mobileMenu.close()">FAQ</a>
-    <a dma-button kind="quiet" [href]="githubUrl" (click)="mobileMenu.close()"><dma-icon-github />GitHub</a>
+    <a dma-button kind="quiet" [href]="repositoryUrl" (click)="mobileMenu.close()"><dma-icon-github />GitHub</a>
 </dialog>
 
 <main id="main">
@@ -32,8 +32,8 @@
         <dma-link-group>
             <h2 id="footer-project">Project</h2>
             <li><a dma-link kind="quiet" [href]="roadmapUrl">Roadmap</a></li>
-            <li><a dma-link kind="quiet" [href]="changelogUrl">Changelog</a></li>
-            <li><a dma-link kind="quiet" [href]="githubUrl">Source on GitHub</a></li>
+            <li><a dma-link kind="quiet" [href]="releasesUrl">Changelog</a></li>
+            <li><a dma-link kind="quiet" [href]="repositoryUrl">Source on GitHub</a></li>
         </dma-link-group>
     </nav>
     <nav aria-labelledby="footer-community">

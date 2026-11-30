@@ -1,6 +1,17 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import {
+    codeOfConductUrl,
+    contributingUrl,
+    discussionsUrl,
+    licenseUrl,
+    releasesUrl,
+    repositoryUrl,
+    roadmapUrl,
+    supportEmail,
+    supportMailto,
+} from '@critsource/core-domain';
+import {
     ButtonComponent,
     FooterComponent,
     HeaderComponent,
@@ -42,13 +53,13 @@ import {
     ],
 })
 export class RootComponent {
-    protected readonly githubUrl = 'https://github.com/critsource/critsource';
-    protected readonly roadmapUrl = `${this.githubUrl}/blob/main/ROADMAP.md`;
-    protected readonly changelogUrl = `${this.githubUrl}/releases`;
-    protected readonly discussionsUrl = `${this.githubUrl}/discussions`;
-    protected readonly contributingUrl = `${this.githubUrl}/blob/main/CONTRIBUTING.md`;
-    protected readonly codeOfConductUrl = `${this.githubUrl}/blob/main/CODE_OF_CONDUCT.md`;
-    protected readonly licenseUrl = `${this.githubUrl}/blob/main/LICENSE`;
-    protected readonly supportEmail = 'support@critsource.com';
-    protected readonly supportMailto = `mailto:${this.supportEmail}`;
+    protected readonly repositoryUrl = repositoryUrl;
+    protected readonly roadmapUrl = roadmapUrl;
+    protected readonly releasesUrl = releasesUrl;
+    protected readonly discussionsUrl = discussionsUrl;
+    protected readonly contributingUrl = contributingUrl;
+    protected readonly codeOfConductUrl = codeOfConductUrl;
+    protected readonly licenseUrl = licenseUrl;
+    protected readonly supportEmail = supportEmail;
+    protected readonly supportMailto = supportMailto;
 }

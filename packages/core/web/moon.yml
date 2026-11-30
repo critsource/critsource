@@ -38,6 +38,9 @@ tasks:
               group: "sources"
             - project: "design-tokens"
               group: "css"
+            # The root component imports the links of the project.
+            - project: "core-domain"
+              group: "sources"
 
     test-ci:
         command: "ng test -c ci"
@@ -58,8 +61,10 @@ tasks:
 
     lint:
         # Extends the inherited task, since the type-aware rules read the types of the domain modules that the router
-        # lazy-loads.
+        # lazy-loads, and those of core-domain.
         inputs:
+            - project: "core-domain"
+              group: "sources"
             - project: "landing-web"
               group: "sources"
             - project: "legal-web"
