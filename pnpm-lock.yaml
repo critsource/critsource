@@ -579,7 +579,7 @@ importers:
         version: 26.6.11
       eslint:
         specifier: catalog:eslint
-        version: 10.15.0(jiti@2.7.0)(supports-color@8.1.1)
+        version: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
       typescript:
         specifier: catalog:angular
         version: 6.0.3
