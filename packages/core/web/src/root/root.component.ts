@@ -9,6 +9,7 @@ import {
     LinkGroupComponent,
     LogoComponent,
     MobileMenuComponent,
+    NavLinkComponent,
     SkipLinkComponent,
 } from '@critsource/ui-web';
 
@@ -33,6 +34,7 @@ import {
         LinkGroupComponent,
         LogoComponent,
         MobileMenuComponent,
+        NavLinkComponent,
         RouterLink,
         RouterLinkActive,
         RouterOutlet,
@@ -41,4 +43,5 @@ import {
 })
 export class RootComponent {
     protected readonly githubUrl = 'https://github.com/critsource/critsource';
+    protected readonly roadmapUrl = 'https://github.com/critsource/critsource/blob/main/ROADMAP.md';
 }

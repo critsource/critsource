@@ -20,6 +20,14 @@ export interface SectionSize {
     height: number;
 }
 
+/** The focus ring that a section draws, read from its outline. */
+export interface SectionFocusRing {
+    style: string;
+    color: string;
+    width: string;
+    offset: string;
+}
+
 export class SectionHarness extends ComponentHarness {
     public static readonly hostSelector = 'section[dma-section]';
 
@@ -59,6 +67,19 @@ export class SectionHarness extends ComponentHarness {
         const { width, height } = await (await this.host()).getDimensions();
 
         return { width, height };
+    }
+
+    /** The focus ring the section draws, whose style is `none` when it draws none. */
+    public async getFocusRing(): Promise<SectionFocusRing> {
+        const host = await this.host();
+        const [style, color, width, offset] = await Promise.all([
+            host.getCssValue('outline-style'),
+            host.getCssValue('outline-color'),
+            host.getCssValue('outline-width'),
+            host.getCssValue('outline-offset'),
+        ]);
+
+        return { style, color, width, offset };
     }
 
     private async toBox(element: TestElement): Promise<SectionBox> {

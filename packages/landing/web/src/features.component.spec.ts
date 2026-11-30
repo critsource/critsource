@@ -135,6 +135,14 @@ describe('FeaturesComponent', () => {
         expect(await harness.getId()).toBe('features');
     });
 
+    it('should take its name from its heading, so focus on it announces the features', async () => {
+        await setupTest();
+
+        await expect
+            .element(page.getByRole('region', { name: 'Everything for the game, from prep to the last session' }))
+            .toBeInTheDocument();
+    });
+
     it('should introduce the section with a level 2 heading', async () => {
         const { harness } = await setupTest();
 
