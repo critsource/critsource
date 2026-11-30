@@ -92,8 +92,8 @@ h1 {
     }
 }
 
-// The Suggestions: space.24 of padding around a divider, the label, and the three links on one line, space.16 apart.
-// The links wrap at 320 px and at 200% text size rather than scroll sideways.
+// The Suggestions: space.24 of padding above and below, and a divider, the label, and the links, space.16 apart. The
+// three links sit on one line, space.32 apart, and wrap at 320 px and at 200% text size rather than scroll sideways.
 .suggestions {
     display: flex;
     flex-direction: column;

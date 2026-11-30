@@ -83,7 +83,7 @@ export class NotFoundPageHarness extends ComponentHarness {
         return (await (await this.messageLocator()).getDimensions()).width;
     }
 
-    /** The text of the label of the suggestions, which also names their navigation. */
+    /** The text of the label above the links of the suggestions. */
     public async suggestionsLabelContents(): Promise<string> {
         return await (await this.suggestionsLabelLocator()).text();
     }
