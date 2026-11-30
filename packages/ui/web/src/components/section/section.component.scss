@@ -14,6 +14,15 @@ $host: 'section[dma-section]';
     background: var(--color-background-surface);
 }
 
+// The focused look of a section that a script moves focus to, such as a section that a link of the header leads to.
+// The ring lies inside its edge, as the ring of the target of Skip link does, since the section spans the width of
+// the viewport. It matches `:focus-visible`, so a jump by keyboard draws the ring and a click doesn't, as for the
+// headings that On this page moves focus to.
+#{$host}:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-focus-ring);
+    outline-offset: calc(-1 * var(--border-width-focus));
+}
+
 // The content sits in the page column, the same as that of Header and Footer, and stretches each child across it, as
 // Penpot does. A child with a width of its own, such as a Section intro, keeps it.
 #{$host} > .content {

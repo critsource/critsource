@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { SectionComponent } from './section.component';
 import { SectionBackground } from './section.types';
 import { SectionIntroComponent } from '../section-intro';
@@ -40,6 +40,25 @@ describe('SectionComponent', () => {
         imports: [SectionComponent],
     })
     class DefaultTestComponent {}
+
+    // A section takes no focus by itself, so the host gives it a tabindex and a button that moves focus to it, as a
+    // script of the app does.
+    @Component({
+        template: `
+            <button type="button" (click)="goToSection()">Go to the section</button>
+            <section dma-section tabindex="-1"><p>The content of the section.</p></section>
+        `,
+        imports: [SectionComponent],
+    })
+    class FocusTestComponent {
+        private readonly section = viewChild.required<SectionComponent, ElementRef<HTMLElement>>(SectionComponent, {
+            read: ElementRef,
+        });
+
+        protected goToSection(): void {
+            this.section().nativeElement.focus();
+        }
+    }
 
     async function setupTest(options: { width?: number; background?: SectionBackground } = {}) {
         const { fixture, harness } = await setupTestEnvironment({ host: TestComponent, harness: SectionHarness });
@@ -96,6 +115,36 @@ describe('SectionComponent', () => {
         const { harness } = await setupTest({ background: 'raised' as SectionBackground });
 
         expect((await harness.getLook()).background).toBe(readBackgrounds().page);
+    });
+
+    it('should draw no focus ring until it has focus', async () => {
+        const { harness } = await setupTestEnvironment({ host: FocusTestComponent, harness: SectionHarness });
+
+        expect((await harness.getFocusRing()).style).toBe('none');
+    });
+
+    it('should draw the focus ring inside itself when focus moves to it by keyboard', async () => {
+        const { harness } = await setupTestEnvironment({ host: FocusTestComponent, harness: SectionHarness });
+
+        await userEvent.tab();
+        await userEvent.keyboard('{Enter}');
+
+        expect(document.activeElement).toBe(document.querySelector('section[dma-section]'));
+        expect(await harness.getFocusRing()).toEqual({
+            style: 'solid',
+            color: readColorToken('--color-focus-ring'),
+            width: '2px',
+            offset: '-2px',
+        });
+    });
+
+    it('should draw no focus ring when focus moves to it by a click', async () => {
+        const { harness } = await setupTestEnvironment({ host: FocusTestComponent, harness: SectionHarness });
+
+        await userEvent.click(page.getByRole('button', { name: 'Go to the section' }));
+
+        expect(document.activeElement).toBe(document.querySelector('section[dma-section]'));
+        expect((await harness.getFocusRing()).style).toBe('none');
     });
 
     describe('on narrow screens', () => {

@@ -58,7 +58,7 @@ The padding and the gap follow the Viewport tokens, so the section needs no inpu
 
 ## Focus
 
-A section takes no focus, and Penpot draws no hover or focus state for it, since it is not interactive.
+A section takes no focus by itself, and Penpot draws no hover or focus state for it, since it is not interactive. When a script moves focus to a section, as the links of the header do to the Features and FAQ sections of the landing page, the section draws the focus ring 2 px inside its edge, as the target of Skip link does, since the section spans the width of the viewport. The ring matches `:focus-visible`, so a jump by keyboard draws it and a click draws none, as for the headings that On this page moves focus to.
 
 ## Accessibility
 
@@ -66,4 +66,4 @@ A `<section>` is a region landmark only once it has a name. Give a section that 
 
 ## Testing
 
-`SectionHarness` from `@critsource/ui-web/testing` reads a section in a test: the text of its content, the look of its box, the place of its content and of each child, and its size.
+`SectionHarness` from `@critsource/ui-web/testing` reads a section in a test: the text of its content, the look of its box, the place of its content and of each child, its size, and its focus ring.
