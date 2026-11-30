@@ -1,10 +1,21 @@
 import { ComponentHarness } from '@angular/cdk/testing';
 import { ButtonHarness, LinkHarness } from '@critsource/ui-web/testing';
 
+/** The box of an action, in pixels from the top left corner of the actions. */
+export interface NotFoundPageButtonBox {
+    top: number;
+    left: number;
+    width: number;
+    height: number;
+}
+
 /** Reads the Not found page: the roll, the eyebrow, title, and intro, the two actions, and the suggestions. */
 export class NotFoundPageHarness extends ComponentHarness {
     public static readonly hostSelector = 'dma-not-found-page';
 
+    private readonly messageLocator = this.locatorFor('.message');
+    private readonly actionsLocator = this.locatorFor('.actions');
+    private readonly buttonElementsLocator = this.locatorForAll(ButtonHarness.hostSelector);
     private readonly rollLocator = this.locatorFor('.roll');
     private readonly rollPartsLocator = this.locatorForAll('.roll > span');
     private readonly eyebrowLocator = this.locatorFor('.eyebrow');
@@ -44,6 +55,32 @@ export class NotFoundPageHarness extends ComponentHarness {
     /** The two actions, in order: the home page, then the broken link report. */
     public async getButtons(): Promise<ButtonHarness[]> {
         return await this.buttonsLocator();
+    }
+
+    /** The boxes of the two actions, in order, from the top left corner of the actions. */
+    public async getButtonBoxes(): Promise<NotFoundPageButtonBox[]> {
+        const [actions, buttons] = await Promise.all([
+            (await this.actionsLocator()).getDimensions(),
+            this.buttonElementsLocator(),
+        ]);
+
+        return await Promise.all(
+            buttons.map(async (button) => {
+                const { top, left, width, height } = await button.getDimensions();
+
+                return { top: top - actions.top, left: left - actions.left, width, height };
+            }),
+        );
+    }
+
+    /** The width of the actions in pixels. */
+    public async getActionsWidth(): Promise<number> {
+        return (await (await this.actionsLocator()).getDimensions()).width;
+    }
+
+    /** The width of the Message block in pixels. */
+    public async getMessageWidth(): Promise<number> {
+        return (await (await this.messageLocator()).getDimensions()).width;
     }
 
     /** The text of the label of the suggestions, which also names their navigation. */

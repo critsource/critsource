@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { setupTestEnvironment } from '@critsource/ui-web/testing';
 import { page } from 'vitest/browser';
 import { NotFoundPage } from './not-found.page';
-import { NotFoundPageHarness } from '../../testing';
+import { type NotFoundPageButtonBox, NotFoundPageHarness } from '../../testing';
 
 describe('NotFoundPage', () => {
     @Component({
@@ -21,6 +21,22 @@ describe('NotFoundPage', () => {
 
         return { harness };
     }
+
+    /** The boxes of the home and report buttons, in that order. */
+    async function getButtonBoxes(
+        harness: NotFoundPageHarness,
+    ): Promise<[NotFoundPageButtonBox, NotFoundPageButtonBox]> {
+        const boxes = await harness.getButtonBoxes();
+
+        expect(boxes).toHaveLength(2);
+        return boxes as [NotFoundPageButtonBox, NotFoundPageButtonBox];
+    }
+
+    const { innerWidth, innerHeight } = window;
+
+    afterEach(async () => {
+        await page.viewport(innerWidth, innerHeight);
+    });
 
     it('should render its heading', async () => {
         const { harness } = await setupTest();
@@ -95,5 +111,33 @@ describe('NotFoundPage', () => {
             .element(nav.getByRole('link', { name: 'Roadmap', exact: true }))
             .toHaveAttribute('href', 'https://github.com/critsource/critsource/blob/main/ROADMAP.md');
         await expect.element(nav.getByRole('link', { name: 'FAQ', exact: true })).toHaveAttribute('href', '/#faq');
+    });
+
+    it('should stack the actions 12 px apart at full width on narrow screens, the home page first', async () => {
+        await page.viewport(390, 844);
+        const { harness } = await setupTest();
+
+        const [width, [home, report]] = await Promise.all([harness.getActionsWidth(), getButtonBoxes(harness)]);
+
+        expect(home).toMatchObject({ top: 0, left: 0, width });
+        expect(report).toMatchObject({ left: 0, width });
+        expect(report.top - (home.top + home.height)).toBeCloseTo(12);
+    });
+
+    it('should set the actions side by side 12 px apart on wide screens, the home page first', async () => {
+        await page.viewport(1440, 900);
+        const { harness } = await setupTest();
+
+        const [home, report] = await getButtonBoxes(harness);
+
+        expect(report.top).toBe(home.top);
+        expect(report.left - (home.left + home.width)).toBeCloseTo(12);
+    });
+
+    it('should keep the Message block within the measure on wide screens', async () => {
+        await page.viewport(1440, 900);
+        const { harness } = await setupTest();
+
+        expect(await harness.getMessageWidth()).toBe(720);
     });
 });
