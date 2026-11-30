@@ -42,7 +42,9 @@
             <li><a dma-link kind="quiet" [href]="discussionsUrl">Discussions</a></li>
             <li><a dma-link kind="quiet" [href]="contributingUrl">Contributing</a></li>
             <li><a dma-link kind="quiet" [href]="codeOfConductUrl">Code of conduct</a></li>
-            <li><a dma-link kind="quiet" href="mailto:support@critsource.com">support&#64;critsource.com</a></li>
+            <li>
+                <a dma-link kind="quiet" [href]="supportMailto">{{ supportEmail }}</a>
+            </li>
         </dma-link-group>
     </nav>
     <nav aria-labelledby="footer-legal">

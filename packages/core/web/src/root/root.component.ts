@@ -49,4 +49,6 @@ export class RootComponent {
     protected readonly contributingUrl = `${this.githubUrl}/blob/main/CONTRIBUTING.md`;
     protected readonly codeOfConductUrl = `${this.githubUrl}/blob/main/CODE_OF_CONDUCT.md`;
     protected readonly licenseUrl = `${this.githubUrl}/blob/main/LICENSE`;
+    protected readonly supportEmail = 'support@critsource.com';
+    protected readonly supportMailto = `mailto:${this.supportEmail}`;
 }
