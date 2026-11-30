@@ -117,5 +117,26 @@ for (const legalPage of legalPages) {
             await expect(link).toHaveAttribute('aria-current', 'location');
             expect(pageLoads).toBe(0);
         });
+
+        test('keeps the section of On this page on Back and Forward', async ({ page }) => {
+            // At this height, a heading scrolled flush to the top, past its scroll margin, made On this page of Privacy
+            // mark the last section rather than the one before it.
+            await page.setViewportSize({ width: 1280, height: 751 });
+            await page.goto(path);
+            await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
+            const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
+            const [first, last] = [links.nth(1), links.nth(-2)];
+
+            await first.click();
+            await last.click();
+            await expect(last).toHaveAttribute('aria-current', 'location');
+            await page.goBack();
+            await expect(page).toHaveURL(`${path}${(await first.getAttribute('href')) ?? ''}`);
+            await expect(first).toHaveAttribute('aria-current', 'location');
+            await page.goForward();
+
+            await expect(page).toHaveURL(`${path}${(await last.getAttribute('href')) ?? ''}`);
+            await expect(last).toHaveAttribute('aria-current', 'location');
+        });
     });
 }
