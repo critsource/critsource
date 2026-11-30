@@ -117,7 +117,7 @@ describe('NotFoundPage', () => {
         await page.viewport(390, 844);
         const { harness } = await setupTest();
 
-        const [width, [home, report]] = await Promise.all([harness.getActionsWidth(), getButtonBoxes(harness)]);
+        const [width, [home, report]] = await Promise.all([harness.getMessageWidth(), getButtonBoxes(harness)]);
 
         expect(home).toMatchObject({ top: 0, left: 0, width });
         expect(report).toMatchObject({ left: 0, width });

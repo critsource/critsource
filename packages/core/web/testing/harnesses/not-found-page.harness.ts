@@ -73,11 +73,6 @@ export class NotFoundPageHarness extends ComponentHarness {
         );
     }
 
-    /** The width of the actions in pixels. */
-    public async getActionsWidth(): Promise<number> {
-        return (await (await this.actionsLocator()).getDimensions()).width;
-    }
-
     /** The width of the Message block in pixels. */
     public async getMessageWidth(): Promise<number> {
         return (await (await this.messageLocator()).getDimensions()).width;
