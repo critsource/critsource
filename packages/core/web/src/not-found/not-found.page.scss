@@ -5,15 +5,9 @@
 // The accessible name of the report button names GitHub, which the page of its link belongs to. Its icon is decorative.
 @include cdk.a11y-visually-hidden;
 
-// The section draws the Main board of Penpot: the page margins around the Message block, and its minimum height of
-// 680. It keeps the block layout of Section, since its content would shrink to its own width as a flex item.
-section[dma-section] {
-    box-sizing: border-box;
-    min-height: 680px;
-}
-
-// The Message block, space.32 between its parts, centered with its text, and within size.measure. It fills the height
-// of the section inside its padding, and centers its parts in it, so it sits centered in both directions.
+// The Message block draws the Main board of Penpot: Section sets the page margins around it, and the block keeps the
+// board at its minimum height of 680 by filling it inside the padding of the section. It takes space.32 between its
+// parts, centers them and its text, and stays within size.measure, so it sits centered in both directions.
 .message {
     display: flex;
     align-self: center;
