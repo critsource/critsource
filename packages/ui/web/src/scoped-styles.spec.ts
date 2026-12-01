@@ -28,7 +28,8 @@ function selectorOf(component: Type<unknown>) {
 
 /**
  * A component and every component that its template uses, however deep, so a component that the package uses but
- * doesn't export, such as Theme option inside Theme picker, is checked as well.
+ * doesn't export, such as Theme option inside Theme picker, is checked as well. A component that a template uses only
+ * inside a `@defer` block is left out, since the compiled definition doesn't list it among its dependencies.
  */
 function withDependencies(component: Type<unknown>, found = new Set<Type<unknown>>()) {
     const definition = getComponentDef(component);
@@ -49,7 +50,7 @@ function withDependencies(component: Type<unknown>, found = new Set<Type<unknown
     return found;
 }
 
-/** Every component that the package exports or that one of those uses. */
+/** Every component that the package exports or that one of those uses outside a `@defer` block. */
 const COMPONENTS = new Set(
     Object.values(entryPoint).flatMap((value) =>
         typeof value === 'function' ? [...withDependencies(value as Type<unknown>)] : [],
