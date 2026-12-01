@@ -2,7 +2,8 @@
 @use '@critsource/design-tokens/typography.scss' as *;
 
 // The component turns encapsulation off to style the summary and the panel of its Disclosure, so every rule starts with
-// its selector, which also outranks the rules of the Disclosure it overrides.
+// its selector, which also outranks the rules of the Disclosure it overrides. The focus ring of the heading that a link
+// moved focus to is the one exception.
 $host: 'nav[dma-on-this-page]';
 
 // The nav fills the column the page gives it. Below the desktop breakpoint, it is the Disclosure that Penpot draws for
