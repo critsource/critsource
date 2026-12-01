@@ -2,7 +2,7 @@
 @use '@critsource/design-tokens/typography.scss' as *;
 
 // The component turns encapsulation off to style its projected children and the options of its Theme picker, so every
-// rule starts with its selector.
+// rule starts with its selector, apart from the scroll lock of the page on `:root`.
 $host: 'dialog[dma-mobile-menu]';
 
 // The menu covers the viewport, so it drops the margin, border, padding, and maximum sizes that the browser gives a
