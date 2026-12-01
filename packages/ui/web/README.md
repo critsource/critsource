@@ -94,6 +94,22 @@ section[dma-section] > .content {
 }
 ```
 
+### Encapsulation
+
+A component keeps the emulated encapsulation of Angular, unless it styles elements that its own template does not create, such as projected content or the parts of a component it nests. Only then does it set `ViewEncapsulation.None`.
+
+Its rules then reach the whole page, so the component scopes them itself. Every selector starts with the host selector, which the stylesheet keeps in `$host`, and prefers the child combinator, so a rule reaches no deeper than the element it styles:
+
+```scss
+$host: 'hgroup[dma-section-intro]';
+
+#{$host} > p {
+    margin: 0;
+}
+```
+
+[`scoped-styles.spec.ts`](src/scoped-styles.spec.ts) reads the compiled styles of every component that the package exports and that turns encapsulation off, and fails on a selector that doesn't start with its host selector. A rule that must leave its host, such as the scroll lock of Mobile menu on `:root`, goes on the list of exceptions in that spec, with the reason it must.
+
 ## Theme
 
 `ThemeService` owns the color scheme that the reader picks, the one piece of state in this package that [ADR 0001](../../../docs/adr/0001-ui-and-token-packages.md) allows. [ADR 0008](../../../docs/adr/0008-theme-mapping.md) records how the choice maps to the themes of `tokens.css`. Inject the service where the reader picks a theme, such as the Theme picker:
