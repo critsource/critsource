@@ -108,7 +108,7 @@ $host: 'hgroup[dma-section-intro]';
 }
 ```
 
-[`scoped-styles.spec.ts`](src/scoped-styles.spec.ts) reads the compiled styles of every component that the package exports and that turns encapsulation off. It fails on a selector that doesn't start with its host selector, or that reaches a sibling of the host with `+` or `~`. A rule that must leave its host, such as the scroll lock of Mobile menu on `:root`, goes on the list of exceptions in that spec, with the reason it must.
+[`scoped-styles.spec.ts`](src/scoped-styles.spec.ts) reads the compiled styles of every component of the package that turns encapsulation off, exported or not. It fails on a selector that doesn't start with its host selector, or that reaches a sibling of the host with `+` or `~`. A rule that must leave its host, such as the scroll lock of Mobile menu on `:root`, goes on the list of exceptions in that spec, with the reason it must.
 
 ## Theme
 

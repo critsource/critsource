@@ -1,4 +1,5 @@
 import { reflectComponentType, type Type, ViewEncapsulation, ɵgetComponentDef as getComponentDef } from '@angular/core';
+import { ThemeOptionComponent } from './components/theme-picker/theme-option.component';
 import * as entryPoint from './index';
 
 /**
@@ -26,16 +27,41 @@ function selectorOf(component: Type<unknown>) {
 }
 
 /**
- * Every component that the package exports and that turns encapsulation off. The compiled definition of a component
- * holds its encapsulation and styles, which no public API exposes. The compiler also turns encapsulation off for a
- * component without styles, which has no rules to check.
+ * A component and every component that its template uses, however deep, so a component that the package uses but
+ * doesn't export, such as Theme option inside Theme picker, is checked as well.
  */
-const UNENCAPSULATED = Object.values(entryPoint).flatMap((value) => {
-    if (typeof value !== 'function') {
-        return [];
+function withDependencies(component: Type<unknown>, found = new Set<Type<unknown>>()) {
+    const definition = getComponentDef(component);
+
+    if (definition === null || found.has(component)) {
+        return found;
     }
 
-    const component = value as Type<unknown>;
+    found.add(component);
+
+    const dependencies =
+        typeof definition.dependencies === 'function' ? definition.dependencies() : (definition.dependencies ?? []);
+
+    for (const dependency of dependencies) {
+        withDependencies(dependency as Type<unknown>, found);
+    }
+
+    return found;
+}
+
+/** Every component that the package exports or that one of those uses. */
+const COMPONENTS = new Set(
+    Object.values(entryPoint).flatMap((value) =>
+        typeof value === 'function' ? [...withDependencies(value as Type<unknown>)] : [],
+    ),
+);
+
+/**
+ * Every component of the package that turns encapsulation off. The compiled definition of a component holds its
+ * encapsulation, styles, and dependencies, which no public API exposes. The compiler also turns encapsulation off for a
+ * component without styles, which has no rules to check.
+ */
+const UNENCAPSULATED = [...COMPONENTS].flatMap((component) => {
     const definition = getComponentDef(component);
 
     return definition?.encapsulation === ViewEncapsulation.None && definition.styles.length > 0
@@ -119,6 +145,10 @@ describe('the styles of an unencapsulated component', () => {
         expect(UNENCAPSULATED.map(({ component }) => component)).toEqual(
             expect.arrayContaining([entryPoint.SectionIntroComponent, ...EXCEPTIONS.keys()]),
         );
+    });
+
+    it('should reach the components that the exported ones use', () => {
+        expect(COMPONENTS).toContain(ThemeOptionComponent);
     });
 
     it.each(UNENCAPSULATED)(
