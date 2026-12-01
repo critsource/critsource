@@ -21,6 +21,8 @@ The page is prerendered during `web:build`, so every component on it follows the
 - `GlowComponent`, in [`src/glow.component.ts`](src/glow.component.ts), is the decorative accent glow behind a section. The section that places it sets where the glow is brightest and how far it reaches.
 - [`src/raised-surface.scss`](src/raised-surface.scss) holds the `raised-surface` mixin, the box of the feature groups and the get-involved cards: the surface background, radius.lg, and shadow.raised, padded space.24 by space.20 below the desktop breakpoint and space.28 from it up. Each section sets the gaps between its own parts. The Card of `ui-web` draws a different box, with a border, no shadow, and the same padding at every width, so the two sections draw their own.
 
+The links to the repository and its discussions come from [`core-domain`](../../core/domain/README.md), so no component writes them out.
+
 A component that a route renders as a page takes the `Page` suffix, in its class and its file name, as `LandingPage` does. Every other component takes the `Component` suffix.
 
 ## Using the package
