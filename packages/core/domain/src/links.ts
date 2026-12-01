@@ -1,6 +1,9 @@
 /** The GitHub repository of Critsource, which the links below build on. */
 export const repositoryUrl = 'https://github.com/critsource/critsource';
 
+/** The Features section of the README. */
+export const featuresUrl = `${repositoryUrl}#features`;
+
 /** The roadmap of the project. */
 export const roadmapUrl = `${repositoryUrl}/blob/main/ROADMAP.md`;
 
@@ -9,6 +12,9 @@ export const releasesUrl = `${repositoryUrl}/releases`;
 
 /** The discussions of the repository, where readers ask questions and propose ideas. */
 export const discussionsUrl = `${repositoryUrl}/discussions`;
+
+/** The Ideas category of the discussions, where readers propose ideas. */
+export const ideasUrl = `${discussionsUrl}/categories/ideas`;
 
 /** The guide for contributors. */
 export const contributingUrl = `${repositoryUrl}/blob/main/CONTRIBUTING.md`;

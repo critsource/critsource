@@ -4,7 +4,7 @@ The plain TypeScript that every platform of Critsource shares, such as the links
 
 ## What belongs here
 
-Code that knows Critsource but no platform: no Angular, DOM, or Node.js APIs, since the modules of every platform import it. Today that is the links of the project and its support address: `core-web` reads them from here, and `landing-web` and `legal-web` still write out their own copies until they move here. A helper that knows nothing about Critsource goes in [`common`](../../common/README.md), and code that belongs to one platform goes in the module of that platform, such as [`core-web`](../web/README.md).
+Code that knows Critsource but no platform: no Angular, DOM, or Node.js APIs, since the modules of every platform import it. Today that is the links of the project and its support address: `core-web` and `landing-web` read them from here, and `legal-web` still writes out its own copies until it moves here. A helper that knows nothing about Critsource goes in [`common`](../../common/README.md), and code that belongs to one platform goes in the module of that platform, such as [`core-web`](../web/README.md).
 
 ## Using the package
 
@@ -19,9 +19,11 @@ The `exports` of [`package.json`](package.json) point at the TypeScript sources,
 | Export             | Value                                                                 |
 |:-------------------|:----------------------------------------------------------------------|
 | `repositoryUrl`    | The GitHub repository of Critsource, which the other links build on.  |
+| `featuresUrl`      | The Features section of the README.                                   |
 | `roadmapUrl`       | `ROADMAP.md` on `main`.                                               |
 | `releasesUrl`      | The releases of the repository, which list what each version changes. |
 | `discussionsUrl`   | The discussions of the repository.                                    |
+| `ideasUrl`         | The Ideas category of the discussions.                                |
 | `contributingUrl`  | `CONTRIBUTING.md` on `main`.                                          |
 | `codeOfConductUrl` | `CODE_OF_CONDUCT.md` on `main`.                                       |
 | `licenseUrl`       | `LICENSE` on `main`.                                                  |

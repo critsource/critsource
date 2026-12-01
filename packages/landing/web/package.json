@@ -15,6 +15,7 @@
     "./testing": "./testing/index.ts"
   },
   "dependencies": {
+    "@critsource/core-domain": "workspace:*",
     "@critsource/design-tokens": "workspace:*",
     "@critsource/ui-web": "workspace:*"
   },
