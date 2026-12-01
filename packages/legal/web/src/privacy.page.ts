@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { commitsUrl, supportEmail, supportMailto } from '@critsource/core-domain';
 import {
     DataTableComponent,
     LinkComponent,
@@ -30,11 +31,10 @@ import {
     ],
 })
 export class PrivacyPage {
-    protected readonly supportEmail = 'support@critsource.com';
-    protected readonly supportMailto = `mailto:${this.supportEmail}`;
+    protected readonly supportEmail = supportEmail;
+    protected readonly supportMailto = supportMailto;
     protected readonly githubPrivacyUrl =
         'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
     protected readonly authorityUrl = 'https://www.autoriteitpersoonsgegevens.nl/en';
-    protected readonly historyUrl =
-        'https://github.com/critsource/critsource/commits/main/packages/legal/web/src/privacy.page.html';
+    protected readonly historyUrl = `${commitsUrl}/packages/legal/web/src/privacy.page.html`;
 }

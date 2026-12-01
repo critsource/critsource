@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { accessibilityLabelUrl, commitsUrl, newAccessibilityIssueUrl, supportMailto } from '@critsource/core-domain';
 import {
     ButtonComponent,
     FactsListComponent,
@@ -35,9 +36,8 @@ import {
     ],
 })
 export class AccessibilityPage {
-    protected readonly supportMailto = 'mailto:support@critsource.com';
-    protected readonly newIssueUrl = 'https://github.com/critsource/critsource/issues/new?template=6-accessibility.yml';
-    protected readonly labelUrl = 'https://github.com/critsource/critsource/labels/accessibility';
-    protected readonly historyUrl =
-        'https://github.com/critsource/critsource/commits/main/packages/legal/web/src/accessibility.page.html';
+    protected readonly supportMailto = supportMailto;
+    protected readonly newIssueUrl = newAccessibilityIssueUrl;
+    protected readonly labelUrl = accessibilityLabelUrl;
+    protected readonly historyUrl = `${commitsUrl}/packages/legal/web/src/accessibility.page.html`;
 }
