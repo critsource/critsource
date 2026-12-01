@@ -70,7 +70,10 @@ const UNENCAPSULATED = [...COMPONENTS].flatMap((component) => {
         : [];
 });
 
-/** Parses CSS in the browser, which writes each selector in the same form whatever the source looks like. */
+/**
+ * Parses CSS in the browser, which writes each selector in the same form whatever the source looks like. It drops a rule
+ * whose selector this browser can't parse, such as one on `::-moz-range-thumb`, so the spec doesn't check that rule.
+ */
 function parse(css: string) {
     const sheet = new CSSStyleSheet();
 
