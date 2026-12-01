@@ -16,20 +16,20 @@ The `exports` of [`package.json`](package.json) point at the TypeScript sources,
 
 [`src/links.ts`](src/links.ts) exports each link as a `const`, and [`src/index.ts`](src/index.ts) re-exports them:
 
-| Export               | Value                                                                  |
-|:---------------------|:-----------------------------------------------------------------------|
-| `repositoryUrl`      | The GitHub repository of Critsource, which the other links build on.   |
-| `plannedFeaturesUrl` | The Features section of the README, which lists every planned feature. |
-| `roadmapUrl`         | `ROADMAP.md` on `main`.                                                |
-| `releasesUrl`        | The releases of the repository, which list what each version changes.  |
-| `discussionsUrl`     | The discussions of the repository.                                     |
-| `ideasUrl`           | The Ideas category of the discussions.                                 |
-| `contributingUrl`    | `CONTRIBUTING.md` on `main`.                                           |
-| `codeOfConductUrl`   | `CODE_OF_CONDUCT.md` on `main`.                                        |
-| `licenseUrl`         | `LICENSE` on `main`.                                                   |
-| `newBugUrl`          | The Bug form of the repository, empty.                                 |
-| `supportEmail`       | The support address.                                                   |
-| `supportMailto`      | The `mailto:` link to the support address.                             |
+| Export             | Value                                                                 |
+|:-------------------|:----------------------------------------------------------------------|
+| `repositoryUrl`    | The GitHub repository of Critsource, which the other links build on.  |
+| `featuresUrl`      | The Features section of the README.                                   |
+| `roadmapUrl`       | `ROADMAP.md` on `main`.                                               |
+| `releasesUrl`      | The releases of the repository, which list what each version changes. |
+| `discussionsUrl`   | The discussions of the repository.                                    |
+| `ideasUrl`         | The Ideas category of the discussions.                                |
+| `contributingUrl`  | `CONTRIBUTING.md` on `main`.                                          |
+| `codeOfConductUrl` | `CODE_OF_CONDUCT.md` on `main`.                                       |
+| `licenseUrl`       | `LICENSE` on `main`.                                                  |
+| `newBugUrl`        | The Bug form of the repository, empty.                                |
+| `supportEmail`     | The support address.                                                  |
+| `supportMailto`    | The `mailto:` link to the support address.                            |
 
 ## Testing
 

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { plannedFeaturesUrl } from '@critsource/core-domain';
+import { featuresUrl } from '@critsource/core-domain';
 import { ChipComponent, LinkComponent, SectionComponent, SectionIntroComponent } from '@critsource/ui-web';
 
 /**
@@ -16,5 +16,5 @@ import { ChipComponent, LinkComponent, SectionComponent, SectionIntroComponent }
     imports: [ChipComponent, LinkComponent, SectionComponent, SectionIntroComponent],
 })
 export class FeaturesComponent {
-    protected readonly plannedFeaturesUrl = plannedFeaturesUrl;
+    protected readonly plannedFeaturesUrl = featuresUrl;
 }

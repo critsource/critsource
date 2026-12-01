@@ -1,8 +1,8 @@
 /** The GitHub repository of Critsource, which the links below build on. */
 export const repositoryUrl = 'https://github.com/critsource/critsource';
 
-/** The Features section of the README, which lists every planned feature. */
-export const plannedFeaturesUrl = `${repositoryUrl}#features`;
+/** The Features section of the README. */
+export const featuresUrl = `${repositoryUrl}#features`;
 
 /** The roadmap of the project. */
 export const roadmapUrl = `${repositoryUrl}/blob/main/ROADMAP.md`;
