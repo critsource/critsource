@@ -39,7 +39,7 @@ export const newBugUrl = `${repositoryUrl}/issues/new?template=1-bug.yml`;
 /** The Accessibility form of the repository, empty. */
 export const newAccessibilityIssueUrl = `${repositoryUrl}/issues/new?template=6-accessibility.yml`;
 
-/** The issues with the `accessibility` label, which lists the known barriers. */
+/** The issues with the `accessibility` label, which list the known barriers. */
 export const accessibilityLabelUrl = `${repositoryUrl}/labels/accessibility`;
 
 /** The address that readers write to for support, and that the pages name as the contact. */
