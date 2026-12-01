@@ -12,6 +12,8 @@ The pages are prerendered during `web:build`, so every component on them follows
 - `PrivacyPage`, in [`src/privacy.page.ts`](src/privacy.page.ts), is the Privacy page.
 - `AccessibilityPage`, in [`src/accessibility.page.ts`](src/accessibility.page.ts), is the Accessibility page. Its status, Last checked date, and Known issues hold sample values until the WCAG check ([#303](https://github.com/critsource/critsource/issues/303)) sets them.
 
+The links to the repository and the support address come from [`core-domain`](../../core/domain/README.md), so neither page writes them out.
+
 A component that a route renders as a page takes the `Page` suffix, in its class and its file name, as `PrivacyPage` does. Every other component takes the `Component` suffix.
 
 ## Using the package

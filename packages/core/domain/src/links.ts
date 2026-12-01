@@ -20,9 +20,21 @@ export const codeOfConductUrl = `${repositoryUrl}/blob/main/CODE_OF_CONDUCT.md`;
 export const licenseUrl = `${repositoryUrl}/blob/main/LICENSE`;
 
 /**
+ * The commits on `main`. A page adds the path of a file from the root of the repository to link to the history of
+ * that file.
+ */
+export const commitsUrl = `${repositoryUrl}/commits/main`;
+
+/**
  * The Bug form of the repository, empty. A page that knows what broke can add `title` and `description` to its query.
  */
 export const newBugUrl = `${repositoryUrl}/issues/new?template=1-bug.yml`;
+
+/** The Accessibility form of the repository, empty. */
+export const newAccessibilityIssueUrl = `${repositoryUrl}/issues/new?template=6-accessibility.yml`;
+
+/** The issues with the `accessibility` label, which lists the known barriers. */
+export const accessibilityLabelUrl = `${repositoryUrl}/labels/accessibility`;
 
 /** The address that readers write to for support, and that the pages name as the contact. */
 export const supportEmail = 'support@critsource.com';

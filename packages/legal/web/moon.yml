@@ -38,6 +38,9 @@ tasks:
               group: "sources"
             - project: "design-tokens"
               group: "css"
+            # The pages import the links of the project and the support address.
+            - project: "core-domain"
+              group: "sources"
 
     test-ci:
         command: "ng test -c ci"
@@ -54,4 +57,10 @@ tasks:
             - "@group(configs)"
             - "*.config.ts"
             - project: "config-eslint"
+              group: "sources"
+
+    lint:
+        # Extends the inherited task, since the type-aware rules read the types of core-domain.
+        inputs:
+            - project: "core-domain"
               group: "sources"
