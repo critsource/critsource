@@ -414,7 +414,7 @@
         --color-border-control: var(--color-neutral-52);
         --color-border-strong: var(--color-foreground-default);
         --color-focus-ring: var(--color-blue-52);
-        --opacity-glow: 0.15;
+        --opacity-glow: 0.3;
         --shadow-raised: 0px 1px 3px 0px #0f172a12;
     }
 }
@@ -443,7 +443,7 @@
     --color-border-control: var(--color-neutral-52);
     --color-border-strong: var(--color-foreground-default);
     --color-focus-ring: var(--color-blue-52);
-    --opacity-glow: 0.15;
+    --opacity-glow: 0.3;
     --shadow-raised: 0px 1px 3px 0px #0f172a12;
 }
 
