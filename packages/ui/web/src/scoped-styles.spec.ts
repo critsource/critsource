@@ -162,7 +162,10 @@ describe('the styles of an unencapsulated component', () => {
             expect(
                 styles
                     .flatMap(selectorsOf)
-                    .filter((rule) => !startsWithHost(rule, hostSelectors) && !exceptions.includes(rule)),
+                    .filter(
+                        (complexSelector) =>
+                            !startsWithHost(complexSelector, hostSelectors) && !exceptions.includes(complexSelector),
+                    ),
             ).toEqual([]);
         },
     );
