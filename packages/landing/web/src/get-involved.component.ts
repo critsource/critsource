@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { codeOfConductUrl, contributingUrl, discussionsUrl, repositoryUrl } from '@critsource/core-domain';
 import { ButtonComponent, LinkComponent, SectionComponent, SectionIntroComponent } from '@critsource/ui-web';
 
 /**
@@ -14,8 +15,8 @@ import { ButtonComponent, LinkComponent, SectionComponent, SectionIntroComponent
     imports: [ButtonComponent, LinkComponent, SectionComponent, SectionIntroComponent],
 })
 export class GetInvolvedComponent {
-    protected readonly repositoryUrl = 'https://github.com/critsource/critsource';
-    protected readonly discussionsUrl = 'https://github.com/critsource/critsource/discussions';
-    protected readonly contributingUrl = 'https://github.com/critsource/critsource/blob/main/CONTRIBUTING.md';
-    protected readonly codeOfConductUrl = 'https://github.com/critsource/critsource/blob/main/CODE_OF_CONDUCT.md';
+    protected readonly repositoryUrl = repositoryUrl;
+    protected readonly discussionsUrl = discussionsUrl;
+    protected readonly contributingUrl = contributingUrl;
+    protected readonly codeOfConductUrl = codeOfConductUrl;
 }

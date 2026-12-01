@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { roadmapUrl } from '@critsource/core-domain';
 import {
     CardComponent,
     ChipComponent,
@@ -19,5 +20,5 @@ import {
     imports: [CardComponent, ChipComponent, LinkComponent, SectionComponent, SectionIntroComponent],
 })
 export class OpenByDefaultComponent {
-    protected readonly roadmapUrl = 'https://github.com/critsource/critsource/blob/main/ROADMAP.md';
+    protected readonly roadmapUrl = roadmapUrl;
 }

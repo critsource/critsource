@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ideasUrl, repositoryUrl } from '@critsource/core-domain';
 import { ButtonComponent } from '@critsource/ui-web';
 
 /**
@@ -13,6 +14,6 @@ import { ButtonComponent } from '@critsource/ui-web';
     imports: [ButtonComponent],
 })
 export class CallsToActionComponent {
-    protected readonly repositoryUrl = 'https://github.com/critsource/critsource';
-    protected readonly ideasUrl = 'https://github.com/critsource/critsource/discussions/categories/ideas';
+    protected readonly repositoryUrl = repositoryUrl;
+    protected readonly ideasUrl = ideasUrl;
 }
