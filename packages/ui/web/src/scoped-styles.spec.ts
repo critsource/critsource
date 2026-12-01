@@ -63,26 +63,32 @@ function styleRules(rules: CSSRuleList): CSSStyleRule[] {
     });
 }
 
-/** Splits a selector list at its top-level commas, so `a, b:is(c, d)` gives `a` and `b:is(c, d)`. */
-function splitSelectorList(selectorList: string) {
-    const selectors: string[] = [];
+/** The indexes of a character in a selector outside parentheses and brackets, so `,` skips the comma in `:is(c, d)`. */
+function topLevelIndexesOf(selector: string, target: string) {
+    const indexes: number[] = [];
     let depth = 0;
-    let start = 0;
 
-    for (let index = 0; index < selectorList.length; index++) {
-        const character = selectorList.charAt(index);
+    for (let index = 0; index < selector.length; index++) {
+        const character = selector.charAt(index);
 
         if (character === '(' || character === '[') {
             depth++;
         } else if (character === ')' || character === ']') {
             depth--;
-        } else if (character === ',' && depth === 0) {
-            selectors.push(selectorList.slice(start, index).trim());
-            start = index + 1;
+        } else if (character === target && depth === 0) {
+            indexes.push(index);
         }
     }
 
-    return [...selectors, selectorList.slice(start).trim()];
+    return indexes;
+}
+
+/** Splits a selector list at its top-level commas, so `a, b:is(c, d)` gives `a` and `b:is(c, d)`. */
+function splitSelectorList(selectorList: string) {
+    const commas = topLevelIndexesOf(selectorList, ',');
+
+    // Each selector runs from after a comma, or the start, to the next comma, or the end.
+    return [-1, ...commas].map((comma, index) => selectorList.slice(comma + 1, commas[index]).trim());
 }
 
 /** Every selector of some CSS, one per complex selector. */
@@ -92,10 +98,20 @@ function selectorsOf(css: string) {
 
 /**
  * Whether a selector starts with one of the host selectors, so its rules reach nothing outside the host. The host
- * selector has to end where a name ends, so `dma-card` does not cover `dma-cards`.
+ * selector has to end where a name ends, so `dma-card` does not cover `dma-cards`. The browser writes a space around
+ * each combinator, and the first one after the host can't be `+` or `~`, which reach the siblings of the host.
  */
 function startsWithHost(selector: string, hostSelectors: readonly string[]) {
-    return hostSelectors.some((host) => selector.startsWith(host) && !/[\w-]/.test(selector.charAt(host.length)));
+    return hostSelectors.some((host) => {
+        if (!selector.startsWith(host) || /[\w-]/.test(selector.charAt(host.length))) {
+            return false;
+        }
+
+        const rest = selector.slice(host.length);
+        const [space] = topLevelIndexesOf(rest, ' ');
+
+        return space === undefined || !['+', '~'].includes(rest.charAt(space + 1));
+    });
 }
 
 describe('the styles of an unencapsulated component', () => {
