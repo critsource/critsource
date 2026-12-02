@@ -22,6 +22,9 @@ tmp/
 .env.*
 !.env.example
 
+# Personal lessons, kept next to docs/agents/lessons.md
+docs/agents/lessons.local.md
+
 # Editor
 .idea/*
 !.idea/markdown.xml
