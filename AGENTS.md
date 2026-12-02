@@ -6,6 +6,7 @@
 
 Read the guide that matches the change before you make it:
 
+- **Any change, or a review of one:** [Lessons](docs/agents/lessons.md), what the reviews of past pull requests taught.
 - **Setup, tasks, or git hooks:** [Development](docs/development.md).
 - **A new project, or an import from another project:** [Architecture](docs/architecture.md), whose dependency rules moon and ESLint enforce.
 - **A test, or the test setup of a project:** [Testing](docs/testing.md).
