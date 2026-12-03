@@ -17,47 +17,49 @@ The primitive colors of the palette, some of which the semantic tokens on Colors
         <h2>
             <code>{group}</code>
         </h2>
-        <table>
-            <thead>
-                <tr>
-                    <th scope="col">Token</th>
-                    <th scope="col">Swatch</th>
-                    <th scope="col">Value</th>
-                </tr>
-            </thead>
-            <tbody>
-                {tokens.map(({ property, description, values }) => (
-                    <tr key={property}>
-                        <th scope="row" style={{ textAlign: 'start' }}>
-                            <code>{property}</code>
-                            {description && <p style={{ fontWeight: 'normal' }}>{description}</p>}
-                        </th>
-                        <td>
-                            <div
-                                style={{
-                                    inlineSize: '3rem',
-                                    blockSize: '2rem',
-                                    background: `var(${property})`,
-                                    border: '1px solid var(--color-border-control)',
-                                }}
-                            />
-                        </td>
-                        <td>
-                            {values.map(({ contexts, value, alias }) => (
-                                <p key={contexts.join()}>
-                                    {contexts.join(', ')} <code>{value}</code>
-                                    {alias && (
-                                        <>
-                                            <br />
-                                            <code>{alias}</code>
-                                        </>
-                                    )}
-                                </p>
-                            ))}
-                        </td>
+        <div role="region" aria-label={group} tabIndex={0} style={{ overflowX: 'auto' }}>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Token</th>
+                        <th scope="col">Swatch</th>
+                        <th scope="col">Value</th>
                     </tr>
-                ))}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    {tokens.map(({ property, description, values }) => (
+                        <tr key={property}>
+                            <th scope="row" style={{ textAlign: 'start' }}>
+                                <code>{property}</code>
+                                {description && <p style={{ fontWeight: 'normal' }}>{description}</p>}
+                            </th>
+                            <td>
+                                <div
+                                    style={{
+                                        inlineSize: '3rem',
+                                        blockSize: '2rem',
+                                        background: `var(${property})`,
+                                        border: '1px solid var(--color-border-control)',
+                                    }}
+                                />
+                            </td>
+                            <td>
+                                {values.map(({ contexts, value, alias }) => (
+                                    <p key={contexts.join()}>
+                                        {contexts.join(', ')} <code>{value}</code>
+                                        {alias && (
+                                            <>
+                                                <br />
+                                                <code>{alias}</code>
+                                            </>
+                                        )}
+                                    </p>
+                                ))}
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
     </section>
 ))}
