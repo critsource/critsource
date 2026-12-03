@@ -32,6 +32,7 @@ const exported = {
             raised: {
                 $value: [
                     { offsetX: '0px', offsetY: '2px', blur: '4px', spread: '0px', color: '#0F172A12', inset: true },
+                    { offsetX: '0px', offsetY: '1px', blur: '2px', spread: '0px', color: '#0F172A0D', inset: false },
                 ],
                 $type: 'shadow',
             },
@@ -331,10 +332,14 @@ describe('buildCatalog', () => {
         ]);
     });
 
-    it('writes a shadow as one value, with its color in lowercase in the CSS only', () => {
+    it('writes a shadow as one value, with its layers joined by commas and its color in lowercase in the CSS only', () => {
         expect(findEntry(entries, 'shadow.raised').values).toEqual([
             { contexts: ['Dark'], value: '0px 1px 3px 0px #00000047', css: '0px 1px 3px 0px #00000047' },
-            { contexts: ['Light'], value: 'inset 0px 2px 4px 0px #0F172A12', css: 'inset 0px 2px 4px 0px #0f172a12' },
+            {
+                contexts: ['Light'],
+                value: 'inset 0px 2px 4px 0px #0F172A12, 0px 1px 2px 0px #0F172A0D',
+                css: 'inset 0px 2px 4px 0px #0f172a12, 0px 1px 2px 0px #0f172a0d',
+            },
         ]);
     });
 });
