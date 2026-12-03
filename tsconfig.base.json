@@ -7,6 +7,7 @@
             "@critsource/core-web/server": ["./packages/core/web/server/index.ts"],
             "@critsource/core-web/testing": ["./packages/core/web/testing/index.ts"],
             "@critsource/design-tokens/breakpoints": ["./packages/design-tokens/src/breakpoints.ts"],
+            "@critsource/design-tokens/catalog": ["./packages/design-tokens/src/catalog.ts"],
             "@critsource/landing-web": ["./packages/landing/web/src/index.ts"],
             "@critsource/landing-web/testing": ["./packages/landing/web/testing/index.ts"],
             "@critsource/legal-web": ["./packages/legal/web/src/index.ts"],
