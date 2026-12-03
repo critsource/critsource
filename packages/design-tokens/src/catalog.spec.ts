@@ -230,7 +230,7 @@ describe('buildCatalog', () => {
         ]);
     });
 
-    it('gives Tablet and Desktop the value of viewport/tablet where viewport/desktop keeps that of Mobile', () => {
+    it('gives Tablet and Desktop the value of viewport/tablet when viewport/desktop leaves the token out', () => {
         expect(findEntry(entries, 'space.page-inline').values).toEqual([
             { contexts: ['Mobile'], value: '16px', alias: 'space.16', rem: '1rem', css: 'var(--space-16)' },
             { contexts: ['Tablet', 'Desktop'], value: '48px', rem: '3rem', css: '3rem' },
