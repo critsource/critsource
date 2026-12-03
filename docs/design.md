@@ -27,7 +27,7 @@ Penpot decides how the app looks: its tokens, its layouts, and the variants and 
 
 ### Forced colors
 
-In forced colors mode, such as a Windows contrast theme, the browser swaps the colors of the app for a few system colors and draws every border, the transparent ones included. Penpot can't show that mode, so each component, or each variant of one, that looks different in it describes that look in its component annotation, starting with `Forced colors:`. The annotation shows on the main component and in the Inspect tab of each copy, so whoever changes the component sees it. Button and Theme picker follow this. Update the annotation in the pull request that changes the forced colors look of a component.
+In forced colors mode, such as a Windows contrast theme, the browser swaps the colors of the app for a few system colors and draws every border, the transparent ones included. Penpot can't show that mode, so each component, or each variant of one, that looks different in it describes that look in its component annotation, starting with `Forced colors:`. The annotation shows on the main component and in the Inspect tab of each copy, so whoever changes the component sees it. Button and Theme picker follow this. Before a pull request changes the forced colors look of a component, update its annotation in Penpot.
 
 ## From design to code
 
