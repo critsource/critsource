@@ -111,6 +111,8 @@ dialog[dma-mobile-menu] > .bar {
 
 A token added in Penpot reaches the catalog with the next export, without a change to the module, as long as its group has a page. The spec of the catalog fails when the catalog and the committed `tokens.css` disagree on a property or a value in any theme and viewport, and when a token has no page. Add a new group to `pageOfGroup` then.
 
+The pages of `Foundations` in Storybook read the catalog, as [Storybook](../ui/web/README.md#storybook) in the `ui-web` README describes.
+
 ## Tasks
 
 [`moon.yml`](moon.yml) defines the tasks below, and the project inherits `lint` from [`.moon/tasks/eslint.yml`](../../.moon/tasks/eslint.yml). Run each task from the repository root.
