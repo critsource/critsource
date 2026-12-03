@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@axe-core/playwright": "catalog:axe",
     "@critsource/config-eslint": "workspace:*",
     "@critsource/config-typescript": "workspace:*",
     "@critsource/web": "workspace:*",
