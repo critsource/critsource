@@ -56,7 +56,10 @@ const layers: Readonly<Record<Context, readonly string[]>> = {
     Desktop: ['viewport/desktop', 'viewport/tablet', 'viewport/mobile'],
 };
 
-/** The order in which the catalog lists the tokens: the sets that apply everywhere first, then the themes. */
+/**
+ * The order in which the catalog lists the tokens: the sets that apply everywhere first, then the themes, then the
+ * viewports.
+ */
 const setOrder = [
     'primitives',
     'base',
