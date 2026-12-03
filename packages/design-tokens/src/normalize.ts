@@ -39,13 +39,27 @@ export function normalizeTokens(tree: TokenGroup): void {
     }
 }
 
-function unwrap(value: unknown) {
+/**
+ * Unwraps a list of one value, as Penpot exports each font family.
+ * @param value - The value, which may be a list.
+ * @returns The single item of a list of one, or the value as it is.
+ */
+export function unwrap(value: unknown): unknown {
     return Array.isArray(value) && value.length === 1 ? (value[0] as unknown) : value;
+}
+
+/**
+ * Lowercases a hex color, as sd-transforms writes a color token.
+ * @param color - The color, such as `#0F172A12`.
+ * @returns The color in lowercase when it is a hex color, or the color as it is.
+ */
+export function lowercaseHex(color: string): string {
+    return color.startsWith('#') ? color.toLowerCase() : color;
 }
 
 function lowercaseColor(shadow: unknown) {
     if (typeof shadow !== 'object' || shadow === null || !('color' in shadow) || typeof shadow.color !== 'string') {
         return shadow;
     }
-    return shadow.color.startsWith('#') ? { ...shadow, color: shadow.color.toLowerCase() } : shadow;
+    return { ...shadow, color: lowercaseHex(shadow.color) };
 }

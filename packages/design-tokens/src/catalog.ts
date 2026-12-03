@@ -1,6 +1,6 @@
 import exported from '../tokens.json' with { type: 'json' };
 import { fontStack } from './fonts.ts';
-import { propertyNames } from './normalize.ts';
+import { lowercaseHex, propertyNames, unwrap } from './normalize.ts';
 import { pxToRem } from './rem.ts';
 import { findSource, isToken, splitSets, type Token, type TokenGroup, type TokenSets } from './sets.ts';
 
@@ -279,7 +279,7 @@ function valueOf(token: Token | undefined, lookUp: LookUp): Resolved | undefined
  */
 function resolve(value: unknown, type: string, lookUp: LookUp): Resolved | undefined {
     // Penpot exports each font family as a list, which may hold one alias.
-    const single: unknown = Array.isArray(value) && value.length === 1 ? value[0] : value;
+    const single = unwrap(value);
     const reference = typeof single === 'string' ? /^\{([^{}]+)\}$/.exec(single)?.[1] : undefined;
 
     if (reference !== undefined) {
@@ -318,10 +318,6 @@ function formatShadow(
     formatColor = (text: string) => text,
 ) {
     return `${inset === true ? 'inset ' : ''}${[offsetX, offsetY, blur, spread].map(String).join(' ')} ${formatColor(String(color))}`;
-}
-
-function lowercaseHex(color: string) {
-    return color.startsWith('#') ? color.toLowerCase() : color;
 }
 
 function kebab(segment: string) {
