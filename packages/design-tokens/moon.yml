@@ -17,12 +17,19 @@ fileGroups:
     sources:
         - "src/**/*"
 
-    # The files that the package exports: the generated CSS, the Sass partials, and the breakpoint for scripts. The apps
-    # and the UI packages load them, so their tasks can list them as inputs.
+    # The files that the package exports: the generated CSS, the Sass partials, the breakpoint for scripts, and the
+    # catalog with the modules and the export it reads. The apps and the UI packages load them, so their tasks can list
+    # them as inputs.
     css:
         - "css/**/*"
         - "scss/**/*"
         - "src/breakpoints.ts"
+        - "src/catalog.ts"
+        - "src/fonts.ts"
+        - "src/normalize.ts"
+        - "src/rem.ts"
+        - "src/sets.ts"
+        - "tokens.json"
 
     tests:
         - "vitest.config.ts"
@@ -81,20 +88,22 @@ tasks:
 
     typecheck:
         script: "tsc --project tsconfig.lib.json && tsc --project tsconfig.spec.json && tsc --project tsconfig.node.json"
-        # tsconfig.node.json includes the configs of ESLint and Vitest, so the inputs list them next to the sources.
-        # moon tracks the files of each project for its own tasks only, so the inputs also list the shared ESLint
-        # config that eslint.config.ts imports.
+        # tsconfig.node.json includes the configs of ESLint and Vitest, so the inputs list them next to the sources. The
+        # catalog imports tokens.json, whose contents give its type. moon tracks the files of each project for its own
+        # tasks only, so the inputs also list the shared ESLint config that eslint.config.ts imports.
         inputs:
             - "@group(sources)"
             - "@group(configs)"
             - "*.config.ts"
+            - "tokens.json"
             - project: "common"
               group: "sources"
             - project: "config-eslint"
               group: "sources"
 
     lint:
-        # Extends the inherited task, since the type-aware rules read the types of the helpers.
+        # Extends the inherited task, since the type-aware rules read the types of the helpers and of tokens.json.
         inputs:
+            - "tokens.json"
             - project: "common"
               group: "sources"

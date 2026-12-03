@@ -1,7 +1,7 @@
 import { isToken, type TokenGroup } from './sets.ts';
 
 /** The DTCG name of each typography property that Penpot exports under its Tokens Studio name. */
-const propertyNames: Readonly<Record<string, string>> = {
+export const propertyNames: Readonly<Record<string, string>> = {
     fontFamilies: 'fontFamily',
     fontSizes: 'fontSize',
     fontWeights: 'fontWeight',
