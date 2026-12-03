@@ -43,12 +43,15 @@ const exported = {
     'base': {
         'space': { 16: { $value: '16px', $type: 'spacing', $description: 'A step of the scale' } },
         'size': { half: { $value: '50%', $type: 'sizing' } },
+        'radius': { sm: { $value: '8px', $type: 'borderRadius' } },
         'border-width': { default: { $value: '1px', $type: 'borderWidth' } },
+        'focus': { offset: { $value: '2px', $type: 'dimension' } },
         'font': {
             family: { heading: { $value: ['Manrope'], $type: 'fontFamilies' } },
             weight: { extrabold: { $value: '800', $type: 'fontWeights' } },
         },
         'letter-spacing': { none: { $value: '0px', $type: 'letterSpacing' } },
+        'text-case': { upper: { $value: 'uppercase', $type: 'textCase' } },
         'typography': {
             h1: {
                 $value: {
@@ -184,7 +187,8 @@ describe('buildCatalog', () => {
 
     it('lists the sets that apply everywhere first, then the themes, then the viewports', () => {
         expect(entries.map(({ name }) => name.split('.')[0])).toEqual([
-            ...['color', 'color', 'space', 'size', 'border-width', 'font', 'font', 'letter-spacing'],
+            ...['color', 'color', 'space', 'size', 'radius', 'border-width', 'focus', 'font', 'font', 'letter-spacing'],
+            ...['text-case'],
             ...['typography', 'typography', 'typography', 'typography', 'typography', 'z-index'],
             ...['color', 'color', 'shadow', 'gap', 'opacity', 'font', 'space', 'space', 'space'],
         ]);
@@ -199,8 +203,15 @@ describe('buildCatalog', () => {
         expect(findEntry(entries, 'color.neutral.19').page).toBe('Palette');
         expect(findEntry(entries, 'color.border.strong').page).toBe('Colors');
         expect(findEntry(entries, 'typography.h1.font-size').page).toBe('Typography');
+        expect(findEntry(entries, 'font.family.heading').page).toBe('Typography');
+        expect(findEntry(entries, 'letter-spacing.none').page).toBe('Typography');
+        expect(findEntry(entries, 'text-case.upper').page).toBe('Typography');
         expect(findEntry(entries, 'space.page-inline').page).toBe('Spacing');
+        expect(findEntry(entries, 'radius.sm').page).toBe('Radius');
         expect(findEntry(entries, 'size.half').page).toBe('Sizes');
+        expect(findEntry(entries, 'border-width.default').page).toBe('Borders and effects');
+        expect(findEntry(entries, 'focus.offset').page).toBe('Borders and effects');
+        expect(findEntry(entries, 'opacity.glow').page).toBe('Borders and effects');
         expect(findEntry(entries, 'shadow.raised').page).toBe('Borders and effects');
     });
 
