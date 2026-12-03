@@ -327,8 +327,8 @@ catalogs:
       version: 3.10.1
   storybook:
     '@analogjs/vite-plugin-angular':
-      specifier: ~3.0.0
-      version: 3.0.0
+      specifier: ~3.0.1
+      version: 3.0.1
     '@storybook/addon-docs':
       specifier: ~10.6.9
       version: 10.6.9
@@ -975,7 +975,7 @@ importers:
     devDependencies:
       '@analogjs/vite-plugin-angular':
         specifier: catalog:storybook
-        version: 3.0.0(@angular/build@22.3.0(1c165f661bafc8533a1062db1e49cc05))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.108.2))
+        version: 3.0.1(@angular/build@22.3.0(1c165f661bafc8533a1062db1e49cc05))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.108.2))
       '@angular-devkit/architect':
         specifier: catalog:angular
         version: 0.2203.0(chokidar@6.0.0)
@@ -1011,7 +1011,7 @@ importers:
         version: 10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
       '@storybook/angular-vite':
         specifier: catalog:storybook
-        version: 10.6.9(35d193861ee9d605d11f03404d892644)
+        version: 10.6.9(0cd20598c10e0af5beebf476ad1b0657)
       '@types/node':
         specifier: catalog:node
         version: 26.6.11
@@ -1061,8 +1061,8 @@ packages:
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
     engines: {node: '>=6.0.0'}
 
-  '@analogjs/vite-plugin-angular@3.0.0':
-    resolution: {integrity: sha512-C1IjtXZL5tZdlxtKiCNP8RljrrYUltg8HadSDsCBrMtkML79NX28lznS5fMAqBZfjGUyqRvJZmzJwUxcROTRjA==}
+  '@analogjs/vite-plugin-angular@3.0.1':
+    resolution: {integrity: sha512-1UzuPJYXxcOeENljFMzDnLHFuzZQL26BTfD674sNMqggZIxr9YZQjM4oJ3KxcGDj21h2DnitPFXIPlgqMvfBUQ==}
     peerDependencies:
       '@angular/build': ^20.0.0 || ^21.0.0 || ^22.0.0
       vite: '*'
@@ -6361,7 +6361,7 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
 
-  '@analogjs/vite-plugin-angular@3.0.0(@angular/build@22.3.0(1c165f661bafc8533a1062db1e49cc05))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.108.2))':
+  '@analogjs/vite-plugin-angular@3.0.1(@angular/build@22.3.0(1c165f661bafc8533a1062db1e49cc05))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.108.2))':
     dependencies:
       es-toolkit: 1.53.2
       magic-string: 0.30.21
@@ -8264,9 +8264,9 @@ snapshots:
       storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
       ts-dedent: 2.3.0
 
-  '@storybook/angular-vite@10.6.9(35d193861ee9d605d11f03404d892644)':
+  '@storybook/angular-vite@10.6.9(0cd20598c10e0af5beebf476ad1b0657)':
     dependencies:
-      '@analogjs/vite-plugin-angular': 3.0.0(@angular/build@22.3.0(1c165f661bafc8533a1062db1e49cc05))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.108.2))
+      '@analogjs/vite-plugin-angular': 3.0.1(@angular/build@22.3.0(1c165f661bafc8533a1062db1e49cc05))(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.108.2))
       '@angular-devkit/architect': 0.2203.0(chokidar@6.0.0)
       '@angular-devkit/core': 22.3.0(chokidar@6.0.0)
       '@angular/animations': 22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))
