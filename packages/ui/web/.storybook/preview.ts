@@ -30,8 +30,17 @@ export default {
     ],
     parameters: {
         options: {
-            // Lists the categories of the Penpot Component inventory in its order, from the smallest pieces up.
-            storySort: { order: ['Elements', 'Patterns', 'Regions'] },
+            // Lists the token pages of Foundations first, then the categories of the Penpot Component inventory in its
+            // order, from the smallest pieces up.
+            storySort: {
+                order: [
+                    'Foundations',
+                    ['Colors', 'Typography', 'Spacing', 'Radius', 'Sizes', 'Borders and effects', 'Palette'],
+                    'Elements',
+                    'Patterns',
+                    'Regions',
+                ],
+            },
         },
     },
 } satisfies Preview;
