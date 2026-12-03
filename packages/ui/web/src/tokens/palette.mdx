@@ -10,7 +10,7 @@ export const groups = Map.groupBy(
 
 # Palette
 
-The primitive colors, which the semantic tokens on Colors reference. Components use the semantic tokens only, never a primitive, as the Design tokens section of `docs/design.md` explains. Each table lists the colors of one group of the palette, and each row shows the custom property with its description from Penpot, a swatch, and the value as Penpot holds it.
+The primitive colors of the palette, some of which the semantic tokens on Colors reference. Components use the semantic tokens only, never a primitive, as the Design tokens section of `docs/design.md` explains. Each table lists the colors of one group of the palette, and each row shows the custom property with its description from Penpot, a swatch, and the value as Penpot holds it.
 
 {[...groups].map(([group, tokens]) => (
     <section key={group}>
