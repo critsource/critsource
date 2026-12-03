@@ -6,7 +6,7 @@ The design tokens of Critsource, which the [design system](../../docs/design.md)
 
 ## Using the package
 
-Add the package to the `dependencies` of a project. It exports the six files below. `build` generates the CSS files and `breakpoints.scss`, and the repository commits them, so a project reads them without running the task. `typography.scss` and `narrow-bar.scss` are written by hand:
+Add the package to the `dependencies` of a project. It exports the seven files below. `build` generates the CSS files and `breakpoints.scss`, and the repository commits them, so a project reads them without running the task. `typography.scss`, `narrow-bar.scss`, and the catalog are written by hand:
 
 | Export                                       | Holds                                                                                       |
 |:---------------------------------------------|:--------------------------------------------------------------------------------------------|
@@ -16,6 +16,7 @@ Add the package to the `dependencies` of a project. It exports the six files bel
 | `@critsource/design-tokens/breakpoints`      | The breakpoints, as the constants `tabletBreakpoint` and `desktopBreakpoint`, for a script. |
 | `@critsource/design-tokens/typography.scss`  | The `typography($name)` mixin, as [The Sass](#the-sass) describes.                          |
 | `@critsource/design-tokens/narrow-bar.scss`  | The `narrow-bar-button()` mixin, as [The Sass](#the-sass) describes.                        |
+| `@critsource/design-tokens/catalog`          | Every token with its custom property and values, as [The catalog](#the-catalog) describes.  |
 
 An Angular project loads both CSS files for the whole page through the `styles` option of each builder in `angular.json` that renders it, as [`apps/web/angular.json`](../../apps/web/angular.json) does for `build` and [`packages/ui/web/angular.json`](../ui/web/angular.json) for Storybook:
 
@@ -47,7 +48,7 @@ import { desktopBreakpoint } from '@critsource/design-tokens/breakpoints';
 const desktop = matchMedia(`(min-width: ${desktopBreakpoint})`);
 ```
 
-moon hashes the inputs of a project's own tasks only, so a change to the tokens would rerun none of the tasks that read them. The `css` file group of the `design-tokens` project holds the files that the package exports. Add it to the inputs of each task that builds, serves, tests, or checks the styles or scripts that read them, as [`apps/web/moon.yml`](../../apps/web/moon.yml) and [`packages/ui/web/moon.yml`](../ui/web/moon.yml) do:
+moon hashes the inputs of a project's own tasks only, so a change to the tokens would rerun none of the tasks that read them. The `css` file group of the `design-tokens` project holds the files that the package exports, and the modules and the export that the catalog reads. Add it to the inputs of each task that builds, serves, tests, or checks the styles or scripts that read them, as [`apps/web/moon.yml`](../../apps/web/moon.yml) and [`packages/ui/web/moon.yml`](../ui/web/moon.yml) do:
 
 ```yaml
 inputs:
@@ -98,6 +99,17 @@ dialog[dma-mobile-menu] > .bar {
 - **Faces.** Each subset and style of a family gets an `@font-face` rule, with the subsets, weight ranges, and `unicode-range` values that the `wght.css` and `wght-italic.css` of its package declare. Each rule names the family as its token does, such as `Source Sans 3`, uses `font-display: swap`, and points at the variable WOFF2 file through a relative path into `node_modules`. The Angular build and Storybook emit each file with a hashed name.
 - **Fallbacks.** Each family gets a fallback face on `local('Arial')` or `local('Courier New')`, such as `Source Sans 3 Fallback`, whose `size-adjust`, `ascent-override`, `descent-override`, and `line-gap-override` the build computes from the font files with [Capsize](https://github.com/seek-oss/capsize).
 - **Format.** Prettier formats the file with the config of the repository, so `format-check` passes on what the build writes.
+
+## The catalog
+
+`@critsource/design-tokens/catalog` exports `catalog`, which lists each custom property of `tokens.css` with the token it comes from, so a page that documents the tokens can read them in the browser. Style Dictionary runs in Node.js only, so [`src/catalog.ts`](src/catalog.ts) reads `tokens.json` itself and repeats the rules of [The CSS](#the-css) in plain TypeScript. Each entry holds:
+
+- **`name` and `property`**, such as `color.accent.default` and `--color-accent-default`. A typography token gives one entry per property, such as `typography.h1.font-size`, each with the description of the typography token.
+- **`description`**, from Penpot, or an empty string when Penpot has none.
+- **`page`**, the page of the token docs that the token belongs on: `Palette` for the tokens of `primitives`, and for the other sets the page of the first segment of the path, such as `Spacing` for `space`. A token of a group that `pageOfGroup` in `src/catalog.ts` lacks gets `undefined`.
+- **`values`**, one for each set of themes and viewports where the value differs, resolved as the rules of `tokens.css` cascade: Light over Dark, and Tablet, then Desktop, over Mobile. A value applies in each pair of a theme and a viewport that its `contexts` list. It lists no theme when only the viewport changes the value, no viewport when only the theme does, and neither when nothing does. It holds the `value` as Penpot holds it, with its aliases resolved, such as `#BE222A`, the `alias` it references, such as `color.red.52`, its size in `rem` when `tokens.css` writes it in rem, and the `css` value that `tokens.css` declares.
+
+A token added in Penpot reaches the catalog with the next export, without a change to the module, as long as its group has a page. The spec of the catalog fails when the catalog and the committed `tokens.css` disagree on a property or a value in any theme and viewport, and when a token has no page. Add a new group to `pageOfGroup` then.
 
 ## Tasks
 

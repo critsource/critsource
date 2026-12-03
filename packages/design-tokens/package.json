@@ -13,6 +13,7 @@
   "exports": {
     "./breakpoints": "./src/breakpoints.ts",
     "./breakpoints.scss": "./scss/breakpoints.scss",
+    "./catalog": "./src/catalog.ts",
     "./fonts.css": "./css/fonts.css",
     "./narrow-bar.scss": "./scss/narrow-bar.scss",
     "./tokens.css": "./css/tokens.css",
