@@ -75,10 +75,13 @@ tasks:
     test:
         command: "vitest"
         preset: "server"
+        # The catalog reads tokens.json, and its spec checks it against the committed tokens.css.
         inputs: &test-inputs
             - "@group(sources)"
             - "@group(configs)"
             - "@group(tests)"
+            - "tokens.json"
+            - "css/tokens.css"
 
     test-ci:
         command: "vitest run --reporter dot --reporter github-actions"
