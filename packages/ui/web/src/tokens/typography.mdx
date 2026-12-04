@@ -7,7 +7,15 @@ export const groups = Map.groupBy(
 );
 
 export const desktopFontSize = (tokens) =>
-    parseFloat(tokens.find(({ name }) => name.endsWith('.font-size')).values.at(-1).value);
+    parseFloat(
+        tokens
+            .find(({ name }) => name.endsWith('.font-size'))
+            .values.find(
+                ({ contexts }) =>
+                    contexts.includes('Desktop') ||
+                    !contexts.some((context) => context === 'Mobile' || context === 'Tablet'),
+            ).value,
+    );
 
 export const styles = [...groups]
     .filter(([group]) => group.startsWith('typography.'))
