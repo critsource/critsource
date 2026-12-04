@@ -25,7 +25,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 ## Tests
 
 - Check that each new test fails without the code it covers, by removing or mutating that code once: a test that passes either way guards nothing. Sources: `critsource/critsource#738`, `critsource/critsource#751`, `critsource/critsource#749`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#768`, `critsource/critsource#783`.
-- Give each branch and edge case of new logic a test, and run a claim about both themes or both viewports in both: a branch, theme, or viewport no test runs is where the next regression lands. Sources: `critsource/critsource#738`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#784`.
+- Give each branch and edge case of new logic a test, and run a claim about both themes or both viewports in both: a branch, theme, or viewport no test runs is where the next regression lands. Sources: `critsource/critsource#738`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#784`, `critsource/critsource#787`.
 - Set up specs through `setupTestEnvironment`, as [Testing a component](../testing.md#testing-a-component) describes, and `providePlatformId` from `@critsource/ui-web/testing`. Capture the viewport size in the describe body before restoring it, so the restore returns to the size the file started with. Sources: `critsource/critsource#738`, `critsource/critsource#721`.
 
 ## Layout
