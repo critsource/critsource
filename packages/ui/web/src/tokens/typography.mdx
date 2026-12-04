@@ -67,28 +67,31 @@ The text styles that components set with the `typography($name)` mixin of `@crit
                     lineHeight: `var(${prefix}-line-height)`,
                     textDecoration: `var(${prefix}-text-decoration)`,
                     textTransform: `var(${prefix}-text-case)`,
+                    overflowWrap: 'anywhere',
                 }}
             >
                 The quick brown fox jumps over the lazy dog, 2d20 + 5
             </p>
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">Token</th>
-                        <th scope="col">Value</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {tokens.map(({ property, values }) => (
-                        <tr key={property}>
-                            <Token property={property} />
-                            <td>
-                                <Values values={values} />
-                            </td>
+            <div role="region" aria-label={group} tabIndex={0} style={{ overflowX: 'auto' }}>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Token</th>
+                            <th scope="col">Value</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {tokens.map(({ property, values }) => (
+                            <tr key={property}>
+                                <Token property={property} />
+                                <td>
+                                    <Values values={values} />
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
         </section>
     );
 })}
@@ -98,33 +101,35 @@ The text styles that components set with the `typography($name)` mixin of `@crit
         <h2>
             <code>{group}</code>
         </h2>
-        <table>
-            <thead>
-                <tr>
-                    <th scope="col">Token</th>
-                    <th scope="col">Value</th>
-                    {group === 'font.family' && <th scope="col">Font stack</th>}
-                </tr>
-            </thead>
-            <tbody>
-                {tokens.map(({ property, description, values }) => (
-                    <tr key={property}>
-                        <Token property={property} description={description} />
-                        <td>
-                            <Values values={values} />
-                        </td>
-                        {group === 'font.family' && (
-                            <td>
-                                {values.map(({ contexts, css }) => (
-                                    <p key={contexts.join()}>
-                                        <code>{css}</code>
-                                    </p>
-                                ))}
-                            </td>
-                        )}
+        <div role="region" aria-label={group} tabIndex={0} style={{ overflowX: 'auto' }}>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Token</th>
+                        <th scope="col">Value</th>
+                        {group === 'font.family' && <th scope="col">Font stack</th>}
                     </tr>
-                ))}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    {tokens.map(({ property, description, values }) => (
+                        <tr key={property}>
+                            <Token property={property} description={description} />
+                            <td>
+                                <Values values={values} />
+                            </td>
+                            {group === 'font.family' && (
+                                <td>
+                                    {values.map(({ contexts, css }) => (
+                                        <p key={contexts.join()}>
+                                            <code>{css}</code>
+                                        </p>
+                                    ))}
+                                </td>
+                            )}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
     </section>
 ))}

@@ -7,42 +7,44 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 The corner radii of components. Each row shows the custom property with its description from Penpot, and the value in each viewport where it differs, as Penpot holds it, with its rem beside it and the token it references beneath.
 
-<table>
-    <thead>
-        <tr>
-            <th scope="col">Token</th>
-            <th scope="col">Value</th>
-        </tr>
-    </thead>
-    <tbody>
-        {catalog
-            .filter(({ page }) => page === 'Radius')
-            .map(({ property, description, values }) => (
-                <tr key={property}>
-                    <th scope="row" style={{ textAlign: 'start' }}>
-                        <code>{property}</code>
-                        {description && <p style={{ fontWeight: 'normal' }}>{description}</p>}
-                    </th>
-                    <td>
-                        {values.map(({ contexts, value, rem, alias }) => (
-                            <p key={contexts.join()}>
-                                {contexts.join(', ')} <code>{value}</code>
-                                {rem && (
-                                    <>
-                                        {' '}
-                                        (<code>{rem}</code>)
-                                    </>
-                                )}
-                                {alias && (
-                                    <>
-                                        <br />
-                                        <code>{alias}</code>
-                                    </>
-                                )}
-                            </p>
-                        ))}
-                    </td>
-                </tr>
-            ))}
-    </tbody>
-</table>
+<div role="region" aria-label="Radius tokens" tabIndex={0} style={{ overflowX: 'auto' }}>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            {catalog
+                .filter(({ page }) => page === 'Radius')
+                .map(({ property, description, values }) => (
+                    <tr key={property}>
+                        <th scope="row" style={{ textAlign: 'start' }}>
+                            <code>{property}</code>
+                            {description && <p style={{ fontWeight: 'normal' }}>{description}</p>}
+                        </th>
+                        <td>
+                            {values.map(({ contexts, value, rem, alias }) => (
+                                <p key={contexts.join()}>
+                                    {contexts.join(', ')} <code>{value}</code>
+                                    {rem && (
+                                        <>
+                                            {' '}
+                                            (<code>{rem}</code>)
+                                        </>
+                                    )}
+                                    {alias && (
+                                        <>
+                                            <br />
+                                            <code>{alias}</code>
+                                        </>
+                                    )}
+                                </p>
+                            ))}
+                        </td>
+                    </tr>
+                ))}
+        </tbody>
+    </table>
+</div>
