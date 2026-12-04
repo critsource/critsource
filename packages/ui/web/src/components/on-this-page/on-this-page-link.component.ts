@@ -1,6 +1,7 @@
 import { Location } from '@angular/common';
 import { Component, DOCUMENT, inject, input } from '@angular/core';
 import { injectPageHref } from '../page-href';
+import { isPlainClick } from '../plain-click';
 
 /** The attribute that marks the heading while it has focus, so the styles of the nav draw its focus ring. */
 const targetAttribute = 'data-dma-on-this-page-target';
@@ -38,7 +39,7 @@ export class OnThisPageLinkComponent {
     protected goToSection(event: MouseEvent): void {
         const href = this.href();
 
-        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        if (!isPlainClick(event)) {
             return;
         }
         if (!href.startsWith('#')) {

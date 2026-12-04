@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, inject, input, ViewEncapsulation } from '@angular/core';
 import { injectPageHref } from '../page-href';
+import { isPlainClick } from '../plain-click';
 
 /** The attribute that marks the target while it has focus, so the styles of the skip link draw its focus ring. */
 const targetAttribute = 'data-dma-skip-target';
@@ -41,7 +42,7 @@ export class SkipLinkComponent {
     protected skipToTarget(event: MouseEvent): void {
         const href = this.href();
 
-        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        if (!isPlainClick(event)) {
             return;
         }
         if (!href.startsWith('#')) {
