@@ -51,6 +51,12 @@ describe('injectPageHref', () => {
         expect(pageHref()).toBe('/privacy?lang=en#main');
     });
 
+    it('should leave out the fragment of the page', () => {
+        const { pageHref } = setupTest('#main', { path: '/privacy#scope' });
+
+        expect(pageHref()).toBe('/privacy#main');
+    });
+
     it('should keep the base of an app that runs below the root', () => {
         const { pageHref } = setupTest('#main', { path: '/pr-42/privacy', baseHref: '/pr-42/' });
 
