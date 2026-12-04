@@ -34,7 +34,7 @@ export class OnThisPageLinkComponent {
      * address becomes the path of the page with the hash, so the section stays linkable. When the heading can't take
      * focus by itself, it gets `tabindex="-1"` and the mark that draws its focus ring until it loses focus. A heading
      * with a `tabindex` of its own keeps its own focus style. A click with a modifier key or another button stays with
-     * the browser, such as Ctrl+click for a new tab.
+     * the browser, such as Ctrl+click (Cmd+click on macOS) for a new tab.
      */
     protected goToSection(event: MouseEvent): void {
         const href = this.href();
