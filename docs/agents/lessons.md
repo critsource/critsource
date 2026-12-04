@@ -13,7 +13,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 
 ## Issues
 
-- Keep the linked issue in step: update a criterion the change reshapes, and record declared gaps before it closes, so the closed issue matches what shipped. Sources: `critsource/critsource#768`, `critsource/critsource#728`, `critsource/critsource#610`, `critsource/critsource#783`.
+- Keep the linked issue in step: update a criterion the change reshapes, and record declared gaps before it closes, so the closed issue matches what shipped. Sources: `critsource/critsource#768`, `critsource/critsource#728`, `critsource/critsource#610`, `critsource/critsource#783`, `critsource/critsource#788`.
 
 ## Code
 
