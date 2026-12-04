@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The theme picker in the footer and the menu on narrow screens now shows only its icons when its labels no longer fit, so its options no longer run past its border.
 - The Close button of the menu on narrow screens no longer runs into the logo. Below 304 px it shows only its icon.
 - The Menu button in the header no longer runs into the logo on narrow screens. Below 304 px it shows only its icon, as Close does.
+- The skip link, and the On this page links of the Privacy and Accessibility pages, now lead to the main content or the section of the page you are on, instead of the landing page, when you follow them before the page has finished loading, open them in a new tab, or copy them.
 
 ## [0.5.0] - 2026-11-22
 

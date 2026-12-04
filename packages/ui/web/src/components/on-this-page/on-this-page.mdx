@@ -64,7 +64,7 @@ A link to one section of the page.
 
 ### Placing a link
 
-On this page link is an attribute on `<a>`, so the element keeps the semantics and keyboard behavior of a native link. Point its `href` at the id of the heading of its section, and use the text of that heading as its label:
+On this page link is an attribute on `<a>`, so the element keeps the semantics and keyboard behavior of a native link. Point its `href` at the id of the heading of its section, and use the text of that heading as its label. The link renders the `href` as the path of the page plus the hash, such as `/privacy#your-rights`, since the `<base href>` of the app would resolve a bare `#your-rights` against the root page, so the link also leads to its section before the app boots, in a new tab, and when copied:
 
 ```html
 <a dma-on-this-page-link href="#your-rights">Your rights</a>
@@ -76,7 +76,7 @@ The link fills its container. Stacked, the indicators at their starts draw a tra
 
 ### Clicking a link
 
-A click scrolls the heading into view, moves focus to it, and adds the hash to the path of the page, such as `/privacy#your-rights`, rather than following the link. The `<base href="/">` of the app would resolve the `href` against the root, which leaves the page. A heading that can't take focus by itself gets `tabindex="-1"` until it loses focus. When no element has the id that the `href` names, or the `href` leads to another page, the link behaves as a native link.
+A click scrolls the heading into view, moves focus to it, and adds the hash to the path of the page, such as `/privacy#your-rights`, rather than following the link. A heading that can't take focus by itself gets `tabindex="-1"` until it loses focus. When no element has the id that the `href` names, or the `href` leads to another page, the link behaves as a native link. A click with a modifier key or another button stays with the browser, such as Ctrl+click (Cmd+click on macOS) for a new tab.
 
 Until it loses focus, the link also marks the heading with `data-dma-on-this-page-target`, and the nav ships the rule that draws the focus ring 2 px inside the heading, since the heading spans the width of the prose. The rule matches `:focus-visible`, so a jump by keyboard draws the ring and a click draws none. A heading with a `tabindex` of its own stays unmarked and keeps its own focus style. In a Text page, the heading stops 24 px below the top of the viewport.
 

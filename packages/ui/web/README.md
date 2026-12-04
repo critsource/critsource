@@ -16,6 +16,8 @@ Every component renders in Node when `web:build` prerenders a public route, so i
 - Tabs holds one component per part, Tab list, Tab, and Tab panel, which share a spec, stories, and docs page.
 - Theme picker also holds the Theme option, the component of each choice, which the package doesn't export.
 
+Code that several components share, and the package doesn't export, sits in `src/components` beside the folders. [`page-href.ts`](src/components/page-href.ts) renders the `href` of Skip link and On this page link, such as `#main`, as the path of the current page plus that hash, since the `<base href>` of the app would resolve the bare hash against the root page. [`plain-click.ts`](src/components/plain-click.ts) tells their click handlers whether a click is a plain click of the main button, so any other click, such as Ctrl+click (Cmd+click on macOS), stays with the browser.
+
 ## Using the package
 
 Add the package to the `dependencies` of an app or module of the web platform, and import each component from `@critsource/ui-web`. The components read the [design tokens](../../design-tokens/README.md), so the app loads `fonts.css` and `tokens.css` through the `styles` of its `angular.json`, as [`apps/web/angular.json`](../../../apps/web/angular.json) does.

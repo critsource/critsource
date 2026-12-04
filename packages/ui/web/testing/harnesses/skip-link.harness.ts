@@ -68,10 +68,13 @@ export class SkipLinkHarness extends ComponentHarness {
         return await readFocusRing(await this.host());
     }
 
-    /** The focus ring of the target, the element whose id `href` names, whose style is `none` when it draws none. */
+    /**
+     * The focus ring of the target, the element whose id the hash of `href` names, whose style is `none` when it draws
+     * none.
+     */
     public async getTargetFocusRing(): Promise<SkipLinkFocusRing> {
-        const href = (await (await this.host()).getAttribute('href')) ?? '';
-        const id = decodeURIComponent(href.slice(1));
+        const hash = await (await this.host()).getProperty<string>('hash');
+        const id = decodeURIComponent(hash.slice(1));
         const target = await this.documentRootLocatorFactory().locatorFor(`#${CSS.escape(id)}`)();
 
         return await readFocusRing(target);

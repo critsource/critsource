@@ -4,8 +4,8 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 
 ## Docs
 
-- Make every comment, JSDoc, README line, and changelog entry claim only what the code does, scoped to the case it holds for: reviewers read each claim against the code. Sources: `critsource/critsource#738`, `critsource/critsource#749`, `critsource/critsource#734`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#768`, `critsource/critsource#721`, `critsource/critsource#751`, `critsource/critsource#783`, `critsource/critsource#784`.
-- Search for docs the change makes false, outside the diff too: README bullets, class comments, sibling docs, and the twin of a rewritten comment. A stale statement outside the diff is still Blocking. Sources: `critsource/critsource#610`, `critsource/critsource#751`, `critsource/critsource#748`, `critsource/critsource#738`, `critsource/critsource#721`.
+- Make every comment, JSDoc, README line, and changelog entry claim only what the code does, scoped to the case it holds for: reviewers read each claim against the code. Sources: `critsource/critsource#738`, `critsource/critsource#749`, `critsource/critsource#734`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#768`, `critsource/critsource#721`, `critsource/critsource#751`, `critsource/critsource#783`, `critsource/critsource#784`, `critsource/critsource#793`.
+- Search for docs the change makes false, outside the diff too: README bullets, class comments, sibling docs, and the twin of a rewritten comment. A stale statement outside the diff is still Blocking. Sources: `critsource/critsource#610`, `critsource/critsource#751`, `critsource/critsource#748`, `critsource/critsource#738`, `critsource/critsource#721`, `critsource/critsource#793`.
 
 ## Pull requests
 
@@ -21,11 +21,12 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 - Name variables after what they hold, so a reader need not trace them. Sources: `critsource/critsource#738`, `critsource/critsource#751`, `critsource/critsource#768`.
 - When a package imports another, add the imported package's sources to the `lint` inputs in its `moon.yml` too: the type-aware rules read the imported types, so a change to them reruns lint rather than hitting the cache. Source: `critsource/critsource#748`.
 - When a module, or a package for the whole workspace in the `library` layer, gains a TypeScript export, add its `paths` entry to `tsconfig.base.json`, as step 4 of [Adding a project](../architecture.md#adding-a-project) says: the file maps every such export whether or not a project imports it yet. Source: `critsource/critsource#783`.
+- Put a check that several components repeat, such as a click guard, in one helper they share, as `injectPageHref` does for their `href`: copies drift apart. Source: `critsource/critsource#793`.
 
 ## Tests
 
-- Check that each new test fails without the code it covers, by removing or mutating that code once: a test that passes either way guards nothing. Sources: `critsource/critsource#738`, `critsource/critsource#751`, `critsource/critsource#749`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#768`, `critsource/critsource#783`.
-- Give each branch and edge case of new logic a test, and run a claim about both themes or both viewports in both: a branch, theme, or viewport no test runs is where the next regression lands. Sources: `critsource/critsource#738`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#784`, `critsource/critsource#787`.
+- Check that each new test fails without the code it covers, by removing or mutating that code once: a test that passes either way guards nothing. Read a `computed` once before changing what it follows, so its test fails when it stops tracking that source. Sources: `critsource/critsource#738`, `critsource/critsource#751`, `critsource/critsource#749`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#768`, `critsource/critsource#783`, `critsource/critsource#793`.
+- Give each branch and edge case of new logic a test, and run a claim about both themes or both viewports in both: a branch, theme, or viewport no test runs is where the next regression lands. Sources: `critsource/critsource#738`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#784`, `critsource/critsource#787`, `critsource/critsource#793`.
 - Set up specs through `setupTestEnvironment`, as [Testing a component](../testing.md#testing-a-component) describes, and `providePlatformId` from `@critsource/ui-web/testing`. Capture the viewport size in the describe body before restoring it, so the restore returns to the size the file started with. Sources: `critsource/critsource#738`, `critsource/critsource#721`.
 
 ## Layout
@@ -37,6 +38,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 
 - Give a list that drops its markers `role="list"`, and build a Card grid as a `ul` of `li`s: Safari drops the list role of an unmarked list, and the list tells assistive technology how many cards there are, as [`card.mdx`](../../packages/ui/web/src/components/card/card.mdx) describes. Sources: `critsource/critsource#749`, `critsource/critsource#728`.
 - When moving focus to a target, add `tabindex` only until it blurs, draw the inset ring on `:focus-visible`, and name the target with `aria-labelledby`. A lasting `tabindex` lets a later click inside the target focus it, a full-width target clips a ring drawn outside its edge, and assistive technology announces the name when focus arrives. Source: `critsource/critsource#738`.
+- Return from a link's click handler before `preventDefault()` on a button other than the main one or with Ctrl, Meta, Shift, or Alt held: those clicks open the link in a new tab or window, or download it. Source: `critsource/critsource#793`.
 
 ## Stories
 
