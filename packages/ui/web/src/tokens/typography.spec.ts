@@ -45,6 +45,15 @@ describe('typographyGroups', () => {
         expect(paths(styles)).toEqual(['typography.h1', 'typography.h2', 'typography.h3']);
     });
 
+    it('should take the size on desktop when a size on tablet comes before it', () => {
+        const { styles } = typographyGroups([
+            token('typography.h3.font-size', [value('30px')]),
+            token('typography.h2.font-size', [value('20px', ['Tablet']), value('40px', ['Desktop'])]),
+        ]);
+
+        expect(paths(styles)).toEqual(['typography.h2', 'typography.h3']);
+    });
+
     it('should take a size that names no viewport as the size on desktop', () => {
         const { styles } = typographyGroups([
             token('typography.h2.font-size', [value('40px', ['Mobile', 'Desktop']), value('20px', ['Tablet'])]),
