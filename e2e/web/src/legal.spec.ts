@@ -148,7 +148,10 @@ for (const legalPage of legalPages) {
             expect(pageLoads).toBe(0);
         });
 
-        test('opens a section of On this page in a new tab on Ctrl+click', async ({ context, page }) => {
+        test('opens a section of On this page in a new tab on Ctrl+click (Cmd+click on macOS)', async ({
+            context,
+            page,
+        }) => {
             await page.goto(path);
             await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
             const link = page.getByRole('navigation', { name: 'On this page' }).getByRole('link').nth(1);
