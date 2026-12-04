@@ -136,7 +136,7 @@ test.describe('skip link', () => {
     test.describe('without JavaScript', () => {
         test.use({ javaScriptEnabled: false });
 
-        // The Not found page is prerendered once, at /not-found, so before the app boots its skip link points there.
+        // The Not found page is prerendered once, at /not-found, so the test after this loop covers its skip link.
         for (const path of paths.filter((path) => path !== '/a-page-that-does-not-exist')) {
             test(`skips to the main content of ${path}`, async ({ page }) => {
                 await page.goto(path);
@@ -150,6 +150,18 @@ test.describe('skip link', () => {
                 await expect(page.getByRole('main')).toBeVisible();
             });
         }
+
+        test('skips to the main content of the prerendered Not found page on an unknown path', async ({ page }) => {
+            await page.goto('/a-page-that-does-not-exist');
+
+            await expect(skipLink(page)).toHaveAttribute('href', '/not-found#main');
+            await page.keyboard.press('Tab');
+            await expect(skipLink(page)).toBeFocused();
+            await page.keyboard.press('Enter');
+
+            await expect(page).toHaveURL('/not-found#main');
+            await expect(page.getByRole('main')).toBeVisible();
+        });
     });
 
     for (const path of paths) {
