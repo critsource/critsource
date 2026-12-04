@@ -73,7 +73,7 @@ describe('injectPageHref', () => {
         const { location, pageHref } = setupTest('#main');
 
         expect(pageHref()).toBe('/privacy#main');
-        location.go('/accessibility');
+        location.go('/accessibility#scope');
 
         expect(pageHref()).toBe('/accessibility#main');
     });
