@@ -13,7 +13,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 
 ## Issues
 
-- Keep the linked issue in step: update a criterion the change reshapes, and record declared gaps before it closes, so the closed issue matches what shipped. Sources: `critsource/critsource#768`, `critsource/critsource#728`, `critsource/critsource#610`, `critsource/critsource#783`.
+- Keep the linked issue in step: update a criterion the change reshapes, and record declared gaps before it closes, so the closed issue matches what shipped. Sources: `critsource/critsource#768`, `critsource/critsource#728`, `critsource/critsource#610`, `critsource/critsource#783`, `critsource/critsource#788`.
 
 ## Code
 
@@ -41,6 +41,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 ## Stories
 
 - Size an iframe docs Canvas to its story's viewport yourself, give full-width bands `layout: 'fullscreen'`, and give a focus or hover state its own story. The viewport of a story sizes only its own view, not the iframes of the docs page, as [Storybook](../../packages/ui/web/README.md#storybook) in the `ui-web` README describes, and a reviewer can check only the states a story shows. Sources: `critsource/critsource#734`, `critsource/critsource#721`, `critsource/critsource#738`.
+- Share markup that several docs pages repeat from an `.mdx` file in `.storybook/`, rather than copying it into each page: the stories glob reads `src/` only, so the file compiles as an import without becoming a page. Source: `critsource/critsource#788`.
 
 ## Landing page
 

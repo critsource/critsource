@@ -1,0 +1,33 @@
+import { catalog } from '@critsource/design-tokens/catalog';
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { Token, Values } from '../../.storybook/token-rows.mdx';
+
+<Meta title="Foundations/Sizes" />
+
+# Sizes
+
+The fixed widths and heights of the page layout and of components, such as the maximum width of the page content and the minimum height of a button. Each row shows the custom property with its description from Penpot, and the value in each viewport where it differs, as Penpot holds it, with its rem beside it and the token it references beneath.
+
+<div role="region" aria-label="Size tokens" tabIndex={0} style={{ overflowX: 'auto' }}>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            {catalog
+                .filter(({ page }) => page === 'Sizes')
+                .map(({ property, description, values }) => (
+                    <tr key={property}>
+                        <Token property={property} description={description} />
+                        <td>
+                            <Values values={values} />
+                        </td>
+                    </tr>
+                ))}
+        </tbody>
+    </table>
+</div>

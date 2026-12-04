@@ -1,0 +1,25 @@
+export const Values = ({ values }) =>
+    values.map(({ contexts, value, rem, alias }) => (
+        <p key={contexts.join()}>
+            {contexts.join(', ')} <code>{value}</code>
+            {rem && (
+                <>
+                    {' '}
+                    (<code>{rem}</code>)
+                </>
+            )}
+            {alias && (
+                <>
+                    <br />
+                    <code>{alias}</code>
+                </>
+            )}
+        </p>
+    ));
+
+export const Token = ({ property, description }) => (
+    <th scope="row" style={{ textAlign: 'start' }}>
+        <code>{property}</code>
+        {description && <p style={{ fontWeight: 'normal' }}>{description}</p>}
+    </th>
+);
