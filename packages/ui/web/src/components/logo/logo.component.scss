@@ -1,3 +1,5 @@
+@use '@critsource/design-tokens/typography.scss' as *;
+
 :host {
     display: inline-flex;
     align-items: center;
@@ -40,22 +42,10 @@
 
 .wordmark {
     color: var(--color-foreground-default);
-    font-family: var(--typography-title-font-family);
-    font-size: var(--typography-title-font-size);
-    font-weight: var(--typography-title-font-weight);
-    letter-spacing: var(--typography-title-letter-spacing);
-    line-height: var(--typography-title-line-height);
-    text-decoration: var(--typography-title-text-decoration);
-    text-transform: var(--typography-title-text-case);
+    @include typography(title);
     white-space: nowrap;
 
     :host(.small) & {
-        font-family: var(--typography-title-sm-font-family);
-        font-size: var(--typography-title-sm-font-size);
-        font-weight: var(--typography-title-sm-font-weight);
-        letter-spacing: var(--typography-title-sm-letter-spacing);
-        line-height: var(--typography-title-sm-line-height);
-        text-decoration: var(--typography-title-sm-text-decoration);
-        text-transform: var(--typography-title-sm-text-case);
+        @include typography(title-sm);
     }
 }
