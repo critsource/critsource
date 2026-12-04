@@ -1,6 +1,8 @@
 import { catalog } from '@critsource/design-tokens/catalog';
 import { Meta } from '@storybook/addon-docs/blocks';
 
+import { Token, Values } from '../../.storybook/token-rows.mdx';
+
 export const groups = Map.groupBy(
     catalog.filter(({ page }) => page === 'Borders and effects'),
     ({ name }) => name.split('.').slice(0, -1).join('.'),
@@ -28,28 +30,9 @@ The border widths, the offset of the focus ring, and the opacities and shadows o
                 <tbody>
                     {tokens.map(({ property, description, values }) => (
                         <tr key={property}>
-                            <th scope="row" style={{ textAlign: 'start' }}>
-                                <code>{property}</code>
-                                {description && <p style={{ fontWeight: 'normal' }}>{description}</p>}
-                            </th>
+                            <Token property={property} description={description} />
                             <td>
-                                {values.map(({ contexts, value, rem, alias }) => (
-                                    <p key={contexts.join()}>
-                                        {contexts.join(', ')} <code>{value}</code>
-                                        {rem && (
-                                            <>
-                                                {' '}
-                                                (<code>{rem}</code>)
-                                            </>
-                                        )}
-                                        {alias && (
-                                            <>
-                                                <br />
-                                                <code>{alias}</code>
-                                            </>
-                                        )}
-                                    </p>
-                                ))}
+                                <Values values={values} />
                             </td>
                         </tr>
                     ))}
