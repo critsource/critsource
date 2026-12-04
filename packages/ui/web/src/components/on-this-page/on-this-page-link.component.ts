@@ -29,7 +29,7 @@ export class OnThisPageLinkComponent {
     protected readonly pageHref = injectPageHref(this.href);
 
     /**
-     * Scrolls the heading that `href` names into view and moves focus to it, rather than loading the page again. The
+     * Scrolls the heading that `href` names into view and moves focus to it, rather than following the link. The
      * address becomes the path of the page with the hash, so the section stays linkable. When the heading can't take
      * focus by itself, it gets `tabindex="-1"` and the mark that draws its focus ring until it loses focus. A heading
      * with a `tabindex` of its own keeps its own focus style.
