@@ -84,8 +84,8 @@ catalogs:
   node:
     "@types/node": ~26.6.11
   playwright:
-    "@playwright/test": ~1.65.1
-    playwright: ~1.65.1
+    "@playwright/test": ~1.65.2
+    playwright: ~1.65.2
   prettier:
     prettier: ~3.10.1
   storybook:
