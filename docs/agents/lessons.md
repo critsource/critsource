@@ -4,7 +4,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 
 ## Docs
 
-- Make every comment, JSDoc, README line, and changelog entry claim only what the code does, scoped to the case it holds for: reviewers read each claim against the code. Sources: `critsource/critsource#738`, `critsource/critsource#749`, `critsource/critsource#734`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#768`, `critsource/critsource#721`, `critsource/critsource#751`, `critsource/critsource#783`, `critsource/critsource#784`, `critsource/critsource#793`.
+- Make every comment, JSDoc, README line, and changelog entry claim only what the code does, scoped to the case it holds for: reviewers read each claim against the code. Sources: `critsource/critsource#738`, `critsource/critsource#749`, `critsource/critsource#734`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#768`, `critsource/critsource#721`, `critsource/critsource#751`, `critsource/critsource#783`, `critsource/critsource#784`, `critsource/critsource#793`, `critsource/critsource#795`.
 - Search for docs the change makes false, outside the diff too: README bullets, class comments, sibling docs, and the twin of a rewritten comment. A stale statement outside the diff is still Blocking. Sources: `critsource/critsource#610`, `critsource/critsource#751`, `critsource/critsource#748`, `critsource/critsource#738`, `critsource/critsource#721`, `critsource/critsource#793`.
 
 ## Pull requests
