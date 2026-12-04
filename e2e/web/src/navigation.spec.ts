@@ -130,6 +130,49 @@ test.describe('header nav', () => {
     }
 });
 
+test.describe('skip link', () => {
+    const skipLink = (page: Page) => page.getByRole('link', { name: 'Skip to main content' });
+
+    test.describe('without JavaScript', () => {
+        test.use({ javaScriptEnabled: false });
+
+        // The Not found page is prerendered once, at /not-found, so before the app boots its skip link points there.
+        for (const path of paths.filter((path) => path !== '/a-page-that-does-not-exist')) {
+            test(`skips to the main content of ${path}`, async ({ page }) => {
+                await page.goto(path);
+
+                await expect(skipLink(page)).toHaveAttribute('href', `${path}#main`);
+                await page.keyboard.press('Tab');
+                await expect(skipLink(page)).toBeFocused();
+                await page.keyboard.press('Enter');
+
+                await expect(page).toHaveURL(`${path}#main`);
+                await expect(page.getByRole('main')).toBeVisible();
+            });
+        }
+    });
+
+    for (const path of paths) {
+        test(`points at the main content of ${path} once the app hydrates`, async ({ page }) => {
+            await page.goto(path);
+            await waitForHydration(page);
+
+            await expect(skipLink(page)).toHaveAttribute('href', `${path}#main`);
+        });
+    }
+
+    test('follows the page that the reader navigates to', async ({ page }) => {
+        await page.goto('/');
+        const loads = await waitForHydration(page);
+
+        await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy', exact: true }).click();
+
+        await expect(page).toHaveURL('/privacy');
+        await expect(skipLink(page)).toHaveAttribute('href', '/privacy#main');
+        expect(loads.count).toBe(0);
+    });
+});
+
 test.describe('footer links', () => {
     test.use({ javaScriptEnabled: false });
 

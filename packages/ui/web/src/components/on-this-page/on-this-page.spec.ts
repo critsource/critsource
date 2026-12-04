@@ -57,10 +57,16 @@ describe('OnThisPageLinkComponent', () => {
         public readonly current = signal(false);
     }
 
+    /** The address of the page comes from a mock, so the test can read it without the address of the test runner. */
     async function setupTest(current = false) {
         const { fixture, harness } = await setupTestEnvironment({
             host: TestComponent,
             harness: OnThisPageLinkHarness,
+            providers: [
+                { provide: APP_BASE_HREF, useValue: '/' },
+                { provide: PlatformLocation, useClass: MockPlatformLocation },
+                { provide: MOCK_PLATFORM_LOCATION_CONFIG, useValue: { startUrl: 'http://localhost/privacy' } },
+            ],
         });
 
         fixture.componentInstance.current.set(current);
@@ -81,10 +87,10 @@ describe('OnThisPageLinkComponent', () => {
         });
     }
 
-    it('should be a link to its section, named by its label alone', async () => {
+    it('should be a link to its section on the page, named by its label alone', async () => {
         const { harness, link } = await setupTest();
 
-        await expect.element(link).toHaveAttribute('href', '#your-rights');
+        await expect.element(link).toHaveAttribute('href', '/privacy#your-rights');
         expect(await harness.getText()).toBe('Your rights');
     });
 
@@ -201,8 +207,8 @@ describe('OnThisPageLinkComponent', () => {
 
     /**
      * Links to the sections of a long article on `/privacy`. The article is taller than the viewport, so a heading
-     * starts out of view. The address of the page comes from a mock, as the `<base href="/">` of the app sets its base,
-     * so the test can read it without changing the address of the test runner.
+     * starts out of view. The address of the page comes from a mock, so the test can read it without changing the address
+     * of the test runner.
      */
     describe('when clicked', () => {
         @Component({
@@ -330,6 +336,9 @@ describe('OnThisPageLinkComponent', () => {
         it('should follow a link to another page', async () => {
             await setupArticle();
 
+            await expect
+                .element(page.getByRole('link', { name: 'Rules', exact: true }))
+                .toHaveAttribute('href', '/rules');
             expect(clickAndCheckFollowed('Rules')).toBe(true);
         });
     });

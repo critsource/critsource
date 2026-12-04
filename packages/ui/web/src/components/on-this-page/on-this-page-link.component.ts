@@ -1,38 +1,43 @@
 import { Location } from '@angular/common';
-import { Component, DOCUMENT, ElementRef, inject } from '@angular/core';
+import { Component, DOCUMENT, inject, input } from '@angular/core';
+import { injectPageHref } from '../page-href';
 
 /** The attribute that marks the heading while it has focus, so the styles of the nav draw its focus ring. */
 const targetAttribute = 'data-dma-on-this-page-target';
 
 /**
- * A link to a section of the page in On this page, drawn on the `<a>` it is placed on. Whoever places it adds the
- * `href` of the heading of the section, such as `#your-rights`. The nav sets `aria-current="location"` on the link of
- * the section in view.
+ * A link to a section of the page in On this page, drawn on the `<a>` it is placed on. Whoever places it sets `href` to
+ * the id of the heading of the section, such as `#your-rights`, and the link renders it as the path of the page plus
+ * that hash, such as `/privacy#your-rights`, so the link works without JavaScript and when opened in a new tab. The nav
+ * sets `aria-current="location"` on the link of the section in view.
  */
 @Component({
     selector: 'a[dma-on-this-page-link]',
     templateUrl: './on-this-page-link.component.html',
     styleUrl: './on-this-page-link.component.scss',
     host: {
+        '[attr.href]': 'pageHref()',
         '(click)': 'goToSection($event)',
     },
 })
 export class OnThisPageLinkComponent {
+    public readonly href = input.required<string>();
+
     private readonly document = inject(DOCUMENT);
     private readonly location = inject(Location);
-    private readonly host = inject<ElementRef<HTMLAnchorElement>>(ElementRef);
+
+    protected readonly pageHref = injectPageHref(this.href);
 
     /**
-     * Scrolls the heading that `href` names into view and moves focus to it, rather than following the link. The
-     * `<base href="/">` of the app would resolve `#your-rights` against the root, which leaves the page. The address
-     * becomes the path of the page with the hash, so the section stays linkable. When the heading can't take focus by
-     * itself, it gets `tabindex="-1"` and the mark that draws its focus ring until it loses focus. A heading with a
-     * `tabindex` of its own keeps its own focus style.
+     * Scrolls the heading that `href` names into view and moves focus to it, rather than loading the page again. The
+     * address becomes the path of the page with the hash, so the section stays linkable. When the heading can't take
+     * focus by itself, it gets `tabindex="-1"` and the mark that draws its focus ring until it loses focus. A heading
+     * with a `tabindex` of its own keeps its own focus style.
      */
     protected goToSection(event: MouseEvent): void {
-        const href = this.host.nativeElement.getAttribute('href');
+        const href = this.href();
 
-        if (!href?.startsWith('#')) {
+        if (!href.startsWith('#')) {
             return;
         }
         const heading = this.document.getElementById(decodeURIComponent(href.slice(1)));

@@ -7,7 +7,7 @@ async function expectShell(page: Page) {
     await expect(root.getByRole('banner')).toBeVisible();
     await expect(root.getByRole('main')).toBeVisible();
     await expect(root.getByRole('contentinfo')).toBeVisible();
-    await expect(root.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '#main');
+    await expect(root.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '/#main');
 }
 
 /**

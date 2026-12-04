@@ -1,3 +1,5 @@
+import { APP_BASE_HREF, Location, PlatformLocation } from '@angular/common';
+import { MOCK_PLATFORM_LOCATION_CONFIG, MockPlatformLocation } from '@angular/common/testing';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { page, userEvent } from 'vitest/browser';
@@ -7,7 +9,7 @@ import { readColorToken, setupTestEnvironment, SkipLinkHarness } from '@critsour
 describe('SkipLinkComponent', () => {
     @Component({
         template: `
-            <a dma-skip-link [attr.href]="href()">Skip to main content</a>
+            <a dma-skip-link [href]="href()">Skip to main content</a>
             <button type="button">Menu</button>
             <main id="main" [attr.tabindex]="mainTabIndex()"><h1>Main content</h1></main>
         `,
@@ -18,8 +20,20 @@ describe('SkipLinkComponent', () => {
         public readonly mainTabIndex = signal<number | null>(null);
     }
 
+    /**
+     * The address of the page, `/privacy`, comes from a mock, so the test can read and change it without changing the
+     * address of the test runner.
+     */
     async function setupTest(options: { href?: string; mainTabIndex?: number } = {}) {
-        const { fixture, harness } = await setupTestEnvironment({ host: TestComponent, harness: SkipLinkHarness });
+        const { fixture, harness } = await setupTestEnvironment({
+            host: TestComponent,
+            harness: SkipLinkHarness,
+            providers: [
+                { provide: APP_BASE_HREF, useValue: '/' },
+                { provide: PlatformLocation, useClass: MockPlatformLocation },
+                { provide: MOCK_PLATFORM_LOCATION_CONFIG, useValue: { startUrl: 'http://localhost/privacy' } },
+            ],
+        });
 
         if (options.href) {
             fixture.componentInstance.href.set(options.href);
@@ -31,6 +45,7 @@ describe('SkipLinkComponent', () => {
 
         return {
             harness,
+            location: TestBed.inject(Location),
             link: page.getByRole('link', { name: 'Skip to main content', exact: true }),
             main: page.getByRole('main'),
         };
@@ -60,6 +75,21 @@ describe('SkipLinkComponent', () => {
 
         await expect.element(link).toBeInTheDocument();
         expect(await harness.getText()).toBe('Skip to main content');
+    });
+
+    it('should link to its target on the current page', async () => {
+        const { link } = await setupTest();
+
+        await expect.element(link).toHaveAttribute('href', '/privacy#main');
+    });
+
+    it('should follow the current page as the app navigates', async () => {
+        const { link, location } = await setupTest();
+
+        location.go('/accessibility');
+        TestBed.tick();
+
+        await expect.element(link).toHaveAttribute('href', '/accessibility#main');
     });
 
     it('should stay hidden until it has focus', async () => {
@@ -218,6 +248,7 @@ describe('SkipLinkComponent', () => {
     it('should follow a link to another page', async () => {
         const { link } = await setupTest({ href: '/rules' });
 
+        await expect.element(link).toHaveAttribute('href', '/rules');
         expect(clickAndCheckFollowed(link)).toBe(true);
     });
 });

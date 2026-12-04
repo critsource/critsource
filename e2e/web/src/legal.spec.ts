@@ -33,6 +33,23 @@ async function expectLegalPage(page: Page, { name, host, content }: LegalPage) {
     await expect(content(article)).toBeVisible();
 }
 
+/** The heading that a link of On this page points at, by the id in the hash of its `href`, such as `/privacy#scope`. */
+async function headingOf(page: Page, link: Locator) {
+    const href = (await link.getAttribute('href')) ?? '';
+
+    return page.locator(`[id="${decodeURIComponent(href.slice(href.indexOf('#') + 1))}"]`);
+}
+
+/** Expects each link of On this page to point at a section of the page at `path`, as its path plus a hash. */
+async function expectOnThisPageLinks(page: Page, path: string) {
+    const links = await page.getByRole('navigation', { name: 'On this page' }).getByRole('link').all();
+
+    expect(links.length).toBeGreaterThan(1);
+    for (const link of links) {
+        await expect(link).toHaveAttribute('href', new RegExp(`^${path}#[a-z0-9-]+$`));
+    }
+}
+
 for (const legalPage of legalPages) {
     const { name, path } = legalPage;
 
@@ -47,6 +64,19 @@ for (const legalPage of legalPages) {
                 // Hydration removes the ngh attribute that prerendering adds to the root element, so the app never
                 // booted.
                 await expect(page.locator('dma-root')).toHaveAttribute('ngh');
+            });
+
+            test('jumps to a section from On this page without leaving the page', async ({ page }) => {
+                await page.goto(path);
+                await expectOnThisPageLinks(page, path);
+                const link = page.getByRole('navigation', { name: 'On this page' }).getByRole('link').nth(1);
+                const heading = await headingOf(page, link);
+
+                await link.click();
+
+                await expect(page).toHaveURL((await link.getAttribute('href')) ?? '');
+                await expect(heading).toBeInViewport();
+                await expectLegalPage(page, legalPage);
             });
         });
 
@@ -73,6 +103,7 @@ for (const legalPage of legalPages) {
             await expect(root).toHaveAttribute('ng-server-context', 'ssg');
             await expect(root).not.toHaveAttribute('ngh');
             await expectLegalPage(page, legalPage);
+            await expectOnThisPageLinks(page, path);
             expect(errors).toEqual([]);
         });
 
@@ -106,12 +137,11 @@ for (const legalPage of legalPages) {
                 pageLoads += 1;
             });
             const link = page.getByRole('navigation', { name: 'On this page' }).getByRole('link').nth(1);
-            const hash = await link.getAttribute('href');
-            const heading = page.locator(`[id="${hash?.slice(1) ?? ''}"]`);
+            const heading = await headingOf(page, link);
 
             await link.click();
 
-            await expect(page).toHaveURL(`${path}${hash ?? ''}`);
+            await expect(page).toHaveURL((await link.getAttribute('href')) ?? '');
             await expect(heading).toBeInViewport();
             await expect(heading).toBeFocused();
             await expect(link).toHaveAttribute('aria-current', 'location');
@@ -133,11 +163,11 @@ for (const legalPage of legalPages) {
             await later.click();
             await expect(later).toHaveAttribute('aria-current', 'location');
             await page.goBack();
-            await expect(page).toHaveURL(`${path}${(await earlier.getAttribute('href')) ?? ''}`);
+            await expect(page).toHaveURL((await earlier.getAttribute('href')) ?? '');
             await expect(earlier).toHaveAttribute('aria-current', 'location');
             await page.goForward();
 
-            await expect(page).toHaveURL(`${path}${(await later.getAttribute('href')) ?? ''}`);
+            await expect(page).toHaveURL((await later.getAttribute('href')) ?? '');
             await expect(later).toHaveAttribute('aria-current', 'location');
         });
 
@@ -159,11 +189,11 @@ for (const legalPage of legalPages) {
             for (const round of [1, 2]) {
                 await page.goBack();
                 await expect(page, `Back, round ${String(round)}`).toHaveURL(
-                    `${path}${(await earlier.getAttribute('href')) ?? ''}`,
+                    (await earlier.getAttribute('href')) ?? '',
                 );
                 await page.goForward();
 
-                await expect(page).toHaveURL(`${path}${(await later.getAttribute('href')) ?? ''}`);
+                await expect(page).toHaveURL((await later.getAttribute('href')) ?? '');
                 await expect
                     .poll(() => page.evaluate<number>('window.scrollY'), { message: `Forward, round ${String(round)}` })
                     .toBe(scrollY);
@@ -178,8 +208,7 @@ for (const legalPage of legalPages) {
             const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
             // The second, third, and fourth links, since On this page marks the first before the reader scrolls.
             const [a, b, c] = [links.nth(1), links.nth(2), links.nth(3)];
-            const hash = await a.getAttribute('href');
-            const heading = page.locator(`[id="${hash?.slice(1) ?? ''}"]`);
+            const heading = await headingOf(page, a);
 
             // Back to the entry of `a` makes it the address of the router, so the router skips the second Back to it.
             await a.click();
@@ -188,7 +217,7 @@ for (const legalPage of legalPages) {
             await c.click();
             await page.goBack();
 
-            await expect(page).toHaveURL(`${path}${hash ?? ''}`);
+            await expect(page).toHaveURL((await a.getAttribute('href')) ?? '');
             await expect(heading).not.toBeFocused();
             await expect(heading).not.toHaveAttribute('tabindex');
         });
