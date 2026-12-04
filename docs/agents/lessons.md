@@ -4,12 +4,12 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 
 ## Docs
 
-- Make every comment, JSDoc, README line, and changelog entry claim only what the code does, scoped to the case it holds for: reviewers read each claim against the code. Sources: `critsource/critsource#738`, `critsource/critsource#749`, `critsource/critsource#734`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#768`, `critsource/critsource#721`, `critsource/critsource#751`, `critsource/critsource#783`.
+- Make every comment, JSDoc, README line, and changelog entry claim only what the code does, scoped to the case it holds for: reviewers read each claim against the code. Sources: `critsource/critsource#738`, `critsource/critsource#749`, `critsource/critsource#734`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#768`, `critsource/critsource#721`, `critsource/critsource#751`, `critsource/critsource#783`, `critsource/critsource#784`.
 - Search for docs the change makes false, outside the diff too: README bullets, class comments, sibling docs, and the twin of a rewritten comment. A stale statement outside the diff is still Blocking. Sources: `critsource/critsource#610`, `critsource/critsource#751`, `critsource/critsource#748`, `critsource/critsource#738`, `critsource/critsource#721`.
 
 ## Pull requests
 
-- Make the description cover every part of the change, keep its Testing claims to what the tests check, and update it after each push that changes either: reviewers check the description against the diff. Sources: `critsource/critsource#738`, `critsource/critsource#748`, `critsource/critsource#610`, `critsource/critsource#749`, `critsource/critsource#751`, `critsource/critsource#783`.
+- Make the description cover every part of the change, keep its Testing claims to what the tests check, and update it after each push that changes either: reviewers check the description against the diff. Sources: `critsource/critsource#738`, `critsource/critsource#748`, `critsource/critsource#610`, `critsource/critsource#749`, `critsource/critsource#751`, `critsource/critsource#783`, `critsource/critsource#784`.
 
 ## Issues
 
@@ -25,12 +25,12 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 ## Tests
 
 - Check that each new test fails without the code it covers, by removing or mutating that code once: a test that passes either way guards nothing. Sources: `critsource/critsource#738`, `critsource/critsource#751`, `critsource/critsource#749`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#768`, `critsource/critsource#783`.
-- Give each branch and edge case of new logic a test, and run a claim about both themes or both viewports in both: a branch, theme, or viewport no test runs is where the next regression lands. Sources: `critsource/critsource#738`, `critsource/critsource#610`, `critsource/critsource#728`.
+- Give each branch and edge case of new logic a test, and run a claim about both themes or both viewports in both: a branch, theme, or viewport no test runs is where the next regression lands. Sources: `critsource/critsource#738`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#784`.
 - Set up specs through `setupTestEnvironment`, as [Testing a component](../testing.md#testing-a-component) describes, and `providePlatformId` from `@critsource/ui-web/testing`. Capture the viewport size in the describe body before restoring it, so the restore returns to the size the file started with. Sources: `critsource/critsource#738`, `critsource/critsource#721`.
 
 ## Layout
 
-- Measure layouts with a classic 15 px scrollbar and at a 200% root font size, and derive edges from `clientWidth`: an overlay scrollbar and the default font size hide overflow and off-center columns. Sources: `critsource/critsource#721`, `critsource/critsource#728`, `critsource/critsource#610`, `critsource/critsource#749`.
+- Measure layouts with a classic 15 px scrollbar and at a 200% root font size, and derive edges from `clientWidth`: an overlay scrollbar and the default font size hide overflow and off-center columns. Sources: `critsource/critsource#721`, `critsource/critsource#728`, `critsource/critsource#610`, `critsource/critsource#749`, `critsource/critsource#784`.
 - Keep a band or section that centers with auto margins a block, never a flex container: a flex item with auto margins shrinks to its content, as [`page-column.scss`](../../packages/ui/web/src/components/page-column.scss) notes. Sources: `critsource/critsource#749`, `critsource/critsource#721`.
 
 ## Accessibility

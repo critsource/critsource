@@ -7,47 +7,49 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 The semantic color tokens, which components use for their backgrounds, text, borders, and focus ring. Each row shows the custom property with its description from Penpot, a swatch in the theme that the toolbar picks, and the value in each theme where it differs, as Penpot holds it, with the token it references beneath. Palette lists the colors they reference.
 
-<table>
-    <thead>
-        <tr>
-            <th scope="col">Token</th>
-            <th scope="col">Swatch</th>
-            <th scope="col">Value</th>
-        </tr>
-    </thead>
-    <tbody>
-        {catalog
-            .filter(({ page }) => page === 'Colors')
-            .map(({ property, description, values }) => (
-                <tr key={property}>
-                    <th scope="row" style={{ textAlign: 'start' }}>
-                        <code>{property}</code>
-                        {description && <p style={{ fontWeight: 'normal' }}>{description}</p>}
-                    </th>
-                    <td>
-                        <div
-                            style={{
-                                inlineSize: '3rem',
-                                blockSize: '2rem',
-                                background: `var(${property})`,
-                                border: '1px solid var(--color-border-control)',
-                            }}
-                        />
-                    </td>
-                    <td>
-                        {values.map(({ contexts, value, alias }) => (
-                            <p key={contexts.join()}>
-                                {contexts.join(', ')} <code>{value}</code>
-                                {alias && (
-                                    <>
-                                        <br />
-                                        <code>{alias}</code>
-                                    </>
-                                )}
-                            </p>
-                        ))}
-                    </td>
-                </tr>
-            ))}
-    </tbody>
-</table>
+<div role="region" aria-label="Color tokens" tabIndex={0} style={{ overflowX: 'auto' }}>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Swatch</th>
+                <th scope="col">Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            {catalog
+                .filter(({ page }) => page === 'Colors')
+                .map(({ property, description, values }) => (
+                    <tr key={property}>
+                        <th scope="row" style={{ textAlign: 'start' }}>
+                            <code>{property}</code>
+                            {description && <p style={{ fontWeight: 'normal' }}>{description}</p>}
+                        </th>
+                        <td>
+                            <div
+                                style={{
+                                    inlineSize: '3rem',
+                                    blockSize: '2rem',
+                                    background: `var(${property})`,
+                                    border: '1px solid var(--color-border-control)',
+                                }}
+                            />
+                        </td>
+                        <td>
+                            {values.map(({ contexts, value, alias }) => (
+                                <p key={contexts.join()}>
+                                    {contexts.join(', ')} <code>{value}</code>
+                                    {alias && (
+                                        <>
+                                            <br />
+                                            <code>{alias}</code>
+                                        </>
+                                    )}
+                                </p>
+                            ))}
+                        </td>
+                    </tr>
+                ))}
+        </tbody>
+    </table>
+</div>

@@ -9,7 +9,7 @@ const defaultTheme = 'Dark';
 
 // The decorator below runs only when a story renders, so for a docs page without stories, such as Foundations/Colors,
 // the preview sets data-theme from the theme global itself: SET_GLOBALS carries the global when the preview loads, and
-// GLOBALS_UPDATED each time the toolbar changes it. The global stays empty until the toolbar first changes it.
+// GLOBALS_UPDATED each time the toolbar changes it. The global stays empty until the URL or the toolbar sets it.
 const channel = addons.getChannel();
 
 channel.on(SET_GLOBALS, followThemeToolbar);
