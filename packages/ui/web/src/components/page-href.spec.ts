@@ -66,6 +66,7 @@ describe('injectPageHref', () => {
     it('should follow the path as the app navigates', () => {
         const { location, pageHref } = setupTest('#main');
 
+        expect(pageHref()).toBe('/privacy#main');
         location.go('/accessibility');
 
         expect(pageHref()).toBe('/accessibility#main');
@@ -74,6 +75,7 @@ describe('injectPageHref', () => {
     it('should follow the fragment as its author changes it', () => {
         const { href, pageHref } = setupTest('#main');
 
+        expect(pageHref()).toBe('/privacy#main');
         href.set('#content');
 
         expect(pageHref()).toBe('/privacy#content');
