@@ -32,11 +32,15 @@ export class OnThisPageLinkComponent {
      * Scrolls the heading that `href` names into view and moves focus to it, rather than following the link. The
      * address becomes the path of the page with the hash, so the section stays linkable. When the heading can't take
      * focus by itself, it gets `tabindex="-1"` and the mark that draws its focus ring until it loses focus. A heading
-     * with a `tabindex` of its own keeps its own focus style.
+     * with a `tabindex` of its own keeps its own focus style. A click with a modifier key or another button stays with
+     * the browser, such as Ctrl+click for a new tab.
      */
     protected goToSection(event: MouseEvent): void {
         const href = this.href();
 
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+            return;
+        }
         if (!href.startsWith('#')) {
             return;
         }

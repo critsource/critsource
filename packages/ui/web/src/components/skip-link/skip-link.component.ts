@@ -35,11 +35,15 @@ export class SkipLinkComponent {
     /**
      * Moves focus to the element that `href` names, rather than following the link. When the target can't take focus by
      * itself, as `<main>` can't, it gets `tabindex="-1"` and the mark that draws its focus ring until it loses focus. A
-     * target with a `tabindex` of its own keeps its own focus style.
+     * target with a `tabindex` of its own keeps its own focus style. A click with a modifier key or another button stays
+     * with the browser, such as Ctrl+click for a new tab.
      */
     protected skipToTarget(event: MouseEvent): void {
         const href = this.href();
 
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+            return;
+        }
         if (!href.startsWith('#')) {
             return;
         }

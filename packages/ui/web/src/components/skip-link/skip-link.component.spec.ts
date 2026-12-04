@@ -51,8 +51,8 @@ describe('SkipLinkComponent', () => {
         };
     }
 
-    /** Clicks the skip link, and reports whether it kept the browser from following the link. */
-    function clickAndCheckFollowed(link: ReturnType<typeof page.getByRole>): boolean {
+    /** Clicks the skip link as `init` describes, and reports whether it let the browser follow the link. */
+    function clickAndCheckFollowed(link: ReturnType<typeof page.getByRole>, init: MouseEventInit = {}): boolean {
         const element = link.element() as HTMLAnchorElement;
         let followed = false;
 
@@ -65,7 +65,7 @@ describe('SkipLinkComponent', () => {
             },
             { once: true },
         );
-        element.click();
+        element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...init }));
 
         return followed;
     }
@@ -242,6 +242,19 @@ describe('SkipLinkComponent', () => {
         const { link, main } = await setupTest({ href: '#content' });
 
         expect(clickAndCheckFollowed(link)).toBe(true);
+        await expect.element(main).not.toHaveFocus();
+    });
+
+    it.each([
+        { name: 'Ctrl', init: { ctrlKey: true } },
+        { name: 'Meta', init: { metaKey: true } },
+        { name: 'Shift', init: { shiftKey: true } },
+        { name: 'Alt', init: { altKey: true } },
+        { name: 'the middle button', init: { button: 1 } },
+    ])('should leave a click with $name to the browser', async ({ init }) => {
+        const { link, main } = await setupTest();
+
+        expect(clickAndCheckFollowed(link, init)).toBe(true);
         await expect.element(main).not.toHaveFocus();
     });
 

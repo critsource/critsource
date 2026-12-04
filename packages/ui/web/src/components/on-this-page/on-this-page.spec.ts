@@ -255,8 +255,8 @@ describe('OnThisPageLinkComponent', () => {
             };
         }
 
-        /** Clicks the link named `name`, and reports whether it let the browser follow the link. */
-        function clickAndCheckFollowed(name: string): boolean {
+        /** Clicks the link named `name` as `init` describes, and reports whether it let the browser follow the link. */
+        function clickAndCheckFollowed(name: string, init: MouseEventInit = {}): boolean {
             const link = page.getByRole('link', { name, exact: true }).element() as HTMLAnchorElement;
             let followed = false;
 
@@ -269,7 +269,7 @@ describe('OnThisPageLinkComponent', () => {
                 },
                 { once: true },
             );
-            link.click();
+            link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...init }));
 
             return followed;
         }
@@ -331,6 +331,20 @@ describe('OnThisPageLinkComponent', () => {
 
             expect(clickAndCheckFollowed('Cookies')).toBe(true);
             expect(location.path(true)).toBe('/privacy');
+        });
+
+        it.each([
+            { name: 'Ctrl', init: { ctrlKey: true } },
+            { name: 'Meta', init: { metaKey: true } },
+            { name: 'Shift', init: { shiftKey: true } },
+            { name: 'Alt', init: { altKey: true } },
+            { name: 'the middle button', init: { button: 1 } },
+        ])('should leave a click with $name to the browser', async ({ init }) => {
+            const { heading, location } = await setupArticle();
+
+            expect(clickAndCheckFollowed('Your rights', init)).toBe(true);
+            expect(location.path(true)).toBe('/privacy');
+            await expect.element(heading).not.toHaveFocus();
         });
 
         it('should follow a link to another page', async () => {

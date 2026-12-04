@@ -148,6 +148,20 @@ for (const legalPage of legalPages) {
             expect(pageLoads).toBe(0);
         });
 
+        test('opens a section of On this page in a new tab on Ctrl+click', async ({ context, page }) => {
+            await page.goto(path);
+            await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
+            const link = page.getByRole('navigation', { name: 'On this page' }).getByRole('link').nth(1);
+
+            const [tab] = await Promise.all([
+                context.waitForEvent('page'),
+                link.click({ modifiers: ['ControlOrMeta'] }),
+            ]);
+
+            await expect(tab).toHaveURL((await link.getAttribute('href')) ?? '');
+            await expect(page).toHaveURL(path);
+        });
+
         test('keeps the section of On this page on Back and Forward', async ({ page }) => {
             // At this height, a heading scrolled flush to the top, past its scroll margin, made On this page of Privacy
             // mark the last section rather than the one before it.
