@@ -36,8 +36,8 @@ describe('AccessibilityPage', () => {
         const { harness } = await setupTest();
         const textPage = await harness.getTextPage();
 
-        expect(await textPage.getText('date')).toBe('Last updated November 22, 2026');
-        expect(await textPage.getDateTime()).toBe('2026-11-22');
+        expect(await textPage.getText('date')).toBe('Last updated December 5, 2026');
+        expect(await textPage.getDateTime()).toBe('2026-12-05');
     });
 
     it('should open with the facts of its conformance, titled At a glance', async () => {
@@ -46,8 +46,8 @@ describe('AccessibilityPage', () => {
         expect(await (await harness.getSummary()).getTitle()).toBe('At a glance');
         expect(await (await harness.getFactsList()).getFacts()).toEqual([
             { term: 'Standard', value: 'WCAG 2.2, level AA' },
-            { term: 'Status', value: 'Conformant: we know of no barriers.' },
-            { term: 'Last checked', value: 'November 14, 2026' },
+            { term: 'Status', value: 'Partially conformant: some parts don’t meet the standard yet.' },
+            { term: 'Last checked', value: 'December 5, 2026' },
             { term: 'Method', value: 'Our own checks; no outside audit yet' },
         ]);
         await expect.element(page.getByRole('region', { name: 'At a glance', exact: true })).toBeInTheDocument();
@@ -69,6 +69,22 @@ describe('AccessibilityPage', () => {
         expect(await Promise.all(links.map((link) => link.getText()))).toEqual(sections);
         for (const link of document.querySelectorAll<HTMLAnchorElement>('a[dma-on-this-page-link]')) {
             expect(document.getElementById(link.hash.slice(1))?.localName, link.hash).toBe('h2');
+        }
+    });
+
+    it('should link each known issue to its issue on GitHub', async () => {
+        await setupTest();
+
+        const knownIssues = [
+            { name: 'On this page can mark the wrong section', number: '740' },
+            { name: 'Pages scroll sideways', number: '618' },
+            { name: 'The header and the footer run past a narrow screen', number: '762' },
+        ];
+
+        for (const { name, number } of knownIssues) {
+            await expect
+                .element(page.getByRole('link', { name, exact: true }))
+                .toHaveAttribute('href', `https://github.com/critsource/critsource/issues/${number}`);
         }
     });
 
