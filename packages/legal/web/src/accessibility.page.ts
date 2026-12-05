@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import {
     accessibilityLabelUrl,
     commitsUrl,
+    issuesUrl,
     newAccessibilityIssueUrl,
-    repositoryUrl,
     supportMailto,
 } from '@critsource/core-domain';
 import {
@@ -44,6 +44,6 @@ export class AccessibilityPage {
     protected readonly supportMailto = supportMailto;
     protected readonly newIssueUrl = newAccessibilityIssueUrl;
     protected readonly labelUrl = accessibilityLabelUrl;
-    protected readonly issuesUrl = `${repositoryUrl}/issues`;
+    protected readonly issuesUrl = issuesUrl;
     protected readonly historyUrl = `${commitsUrl}/packages/legal/web/src/accessibility.page.html`;
 }

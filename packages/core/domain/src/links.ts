@@ -31,6 +31,9 @@ export const licenseUrl = `${repositoryUrl}/blob/main/LICENSE`;
  */
 export const commitsUrl = `${repositoryUrl}/commits/main`;
 
+/** The issues of the repository. A page adds the number of an issue to link to it. */
+export const issuesUrl = `${repositoryUrl}/issues`;
+
 /**
  * The Bug form of the repository, empty. A page that knows what broke can add `title` and `description` to its query.
  */
