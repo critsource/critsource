@@ -1,5 +1,11 @@
 import { Component } from '@angular/core';
-import { accessibilityLabelUrl, commitsUrl, newAccessibilityIssueUrl, supportMailto } from '@critsource/core-domain';
+import {
+    accessibilityLabelUrl,
+    commitsUrl,
+    issuesUrl,
+    newAccessibilityIssueUrl,
+    supportMailto,
+} from '@critsource/core-domain';
 import {
     ButtonComponent,
     FactsListComponent,
@@ -15,8 +21,7 @@ import {
 
 /**
  * The accessibility statement of the site, as a Text page in a Section: the standard it aims for, what it does to meet
- * it, the barriers it knows of, and how to report one. The status, the date of the last check, and the known issues
- * hold sample values until the WCAG check (#303) sets them.
+ * it, the barriers it knows of, and how to report one.
  */
 @Component({
     selector: 'dma-accessibility-page',
@@ -39,5 +44,6 @@ export class AccessibilityPage {
     protected readonly supportMailto = supportMailto;
     protected readonly newIssueUrl = newAccessibilityIssueUrl;
     protected readonly labelUrl = accessibilityLabelUrl;
+    protected readonly issuesUrl = issuesUrl;
     protected readonly historyUrl = `${commitsUrl}/packages/legal/web/src/accessibility.page.html`;
 }

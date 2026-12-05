@@ -3,7 +3,7 @@
     <article dma-text-page>
         <header>
             <h1>Accessibility</h1>
-            <p>Last updated <time datetime="2026-11-22">November 22, 2026</time></p>
+            <p>Last updated <time datetime="2026-12-05">December 5, 2026</time></p>
         </header>
 
         <nav dma-on-this-page>
@@ -15,7 +15,6 @@
             <li><a dma-on-this-page-link href="#changes">Changes to this statement</a></li>
         </nav>
 
-        <!-- The status, Last checked, and Known issues are samples until the WCAG check (#303) sets them. -->
         <section dma-summary>
             <h2 dma-summary-title>At a glance</h2>
             <dl dma-facts-list>
@@ -25,11 +24,11 @@
                 </div>
                 <div>
                     <dt>Status</dt>
-                    <dd>Conformant: we know of no barriers.</dd>
+                    <dd>Partially conformant: some parts don’t meet the standard yet.</dd>
                 </div>
                 <div>
                     <dt>Last checked</dt>
-                    <dd><time datetime="2026-11-14">November 14, 2026</time></dd>
+                    <dd><time datetime="2026-12-05">December 5, 2026</time></dd>
                 </div>
                 <div>
                     <dt>Method</dt>
@@ -55,7 +54,21 @@
         </ul>
 
         <h2 id="known-issues">Known issues</h2>
-        <p>We know of no barriers right now.</p>
+        <p>The first issue below fails WCAG 2.2 AA; zooming the page avoids the other two.</p>
+        <ul role="list">
+            <li>
+                <a dma-link [href]="issuesUrl + '/740'">On this page can mark the wrong section</a> after you jump to a
+                short section near the end of a page.
+            </li>
+            <li>
+                <a dma-link [href]="issuesUrl + '/618'">Pages scroll sideways</a> with your browser’s font size at 200%,
+                since the header runs past the screen. Zooming the page to 200% works.
+            </li>
+            <li>
+                <a dma-link [href]="issuesUrl + '/762'">The header and the footer run past a narrow screen</a> with your
+                browser’s font size at 200%.
+            </li>
+        </ul>
         <p>
             Every open accessibility issue is on GitHub, under the
             <a dma-link [href]="labelUrl">accessibility label</a>.
@@ -63,9 +76,9 @@
 
         <h2 id="how-we-test">How we test</h2>
         <p>
-            Lint rules catch common mistakes in our templates before they ship. We test each page with a keyboard, with
-            NVDA in Firefox and VoiceOver in Safari, at 200% zoom, and in both themes. No outside audit has been done
-            yet.
+            Lint rules catch common mistakes in our templates before they ship, and an automated scan with axe checks
+            every page in both themes on each change to the site. We test each page with a keyboard, with NVDA in
+            Firefox and VoiceOver in Safari, at 200% zoom, and in both themes. No outside audit has been done yet.
         </p>
 
         <h2 id="report-a-barrier">Report a barrier</h2>

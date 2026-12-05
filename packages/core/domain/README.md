@@ -28,6 +28,7 @@ The `exports` of [`package.json`](package.json) point at the TypeScript sources,
 | `codeOfConductUrl`         | `CODE_OF_CONDUCT.md` on `main`.                                       |
 | `licenseUrl`               | `LICENSE` on `main`.                                                  |
 | `commitsUrl`               | The commits on `main`. Add the path of a file for its history.        |
+| `issuesUrl`                | The issues of the repository. Add the number of an issue to link it.  |
 | `newBugUrl`                | The Bug form of the repository, empty.                                |
 | `newAccessibilityIssueUrl` | The Accessibility form of the repository, empty.                      |
 | `accessibilityLabelUrl`    | The issues with the `accessibility` label.                            |
