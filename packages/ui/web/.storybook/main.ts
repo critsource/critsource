@@ -24,4 +24,17 @@ export default {
     managerHead: addRobots,
     previewHead: addRobots,
     stories: ['../src/**/*.mdx', '../src/**/*.stories.ts'],
+    storySorts: [
+        // Lists the token pages of Foundations first, then the categories of the Penpot Component inventory in its
+        // order, from the smallest pieces up.
+        {
+            order: [
+                'Foundations',
+                ['Colors', 'Typography', 'Spacing', 'Radius', 'Sizes', 'Borders and effects', 'Palette'],
+                'Elements',
+                'Patterns',
+                'Regions',
+            ],
+        },
+    ],
 } satisfies StorybookConfig;
