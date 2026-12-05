@@ -17,7 +17,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 
 ## Code
 
-- Before writing new code, find and follow how the repository already does the same thing, such as test setup helpers, names, comment width, and issue title style: reviewers ask for the existing pattern. Sources: `critsource/critsource#738`, `critsource/critsource#751`, `critsource/critsource#728`, `critsource/critsource#783`, `critsource/critsource#805`.
+- Before writing new code, find and follow how the repository already does the same thing, such as test setup helpers, names, comment width, and issue title style: reviewers ask for the existing pattern. Sources: `critsource/critsource#738`, `critsource/critsource#751`, `critsource/critsource#728`, `critsource/critsource#783`, `critsource/critsource#805`, `critsource/critsource#810`.
 - Name variables after what they hold, so a reader need not trace them. Sources: `critsource/critsource#738`, `critsource/critsource#751`, `critsource/critsource#768`.
 - When a package imports another, add the imported package's sources to the `lint` inputs in its `moon.yml` too: the type-aware rules read the imported types, so a change to them reruns lint rather than hitting the cache. Source: `critsource/critsource#748`.
 - When a module, or a package for the whole workspace in the `library` layer, gains a TypeScript export, add its `paths` entry to `tsconfig.base.json`, as step 4 of [Adding a project](../architecture.md#adding-a-project) says: the file maps every such export whether or not a project imports it yet. Source: `critsource/critsource#783`.
