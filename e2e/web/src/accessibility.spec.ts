@@ -9,7 +9,8 @@ const pages = [
     { name: 'Not found', path: '/does-not-exist' },
 ];
 
-// The rules of WCAG 2.0, 2.1, and 2.2 at levels A and AA, the standard the Accessibility page names.
+// Axe's tags for WCAG 2.0, 2.1, and 2.2 at levels A and AA, the standard the Accessibility page names. Axe skips its
+// experimental and deprecated rules under them, such as css-orientation-lock (1.3.4).
 const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 test.describe('accessibility', () => {
