@@ -36,18 +36,17 @@ catalogs:
   angular:
     "@angular-devkit/architect": ~0.2203.0
     "@angular-devkit/core": ~22.3.0
-    "@angular/animations": ~22.3.0
     "@angular/build": ~22.3.0
-    "@angular/cdk": ~22.3.0
+    "@angular/cdk": ~22.3.2
     "@angular/cli": ~22.3.0
-    "@angular/common": ~22.3.0
-    "@angular/compiler": ~22.3.0
-    "@angular/compiler-cli": ~22.3.0
-    "@angular/core": ~22.3.0
-    "@angular/forms": ~22.3.0
-    "@angular/platform-browser": ~22.3.0
-    "@angular/platform-server": ~22.3.0
-    "@angular/router": ~22.3.0
+    "@angular/common": ~22.3.2
+    "@angular/compiler": ~22.3.2
+    "@angular/compiler-cli": ~22.3.2
+    "@angular/core": ~22.3.2
+    "@angular/forms": ~22.3.2
+    "@angular/platform-browser": ~22.3.2
+    "@angular/platform-server": ~22.3.2
+    "@angular/router": ~22.3.2
     "@angular/ssr": ~22.3.0
     ng-packagr: ~22.3.0
     rxjs: ~7.8.2
@@ -69,7 +68,7 @@ catalogs:
     eslint-config-prettier: ~10.1.9
     eslint-import-resolver-typescript: ~4.4.5
     eslint-plugin-boundaries: ~7.4.5
-    eslint-plugin-jsdoc: ~65.6.2
+    eslint-plugin-jsdoc: ~65.6.3
     eslint-plugin-playwright: ~2.12.2
     typescript-eslint: ~8.74.0
   fontsource:
@@ -82,22 +81,22 @@ catalogs:
     markdownlint-cli2: ~0.24.2
     markdownlint-rule-relative-links: ~5.1.4
   moon:
-    "@moonrepo/cli": ~2.6.6
+    "@moonrepo/cli": ~2.6.8
   node:
     "@types/node": ~26.6.11
   playwright:
-    "@playwright/test": ~1.65.1
-    playwright: ~1.65.1
+    "@playwright/test": ~1.65.2
+    playwright: ~1.65.2
   prettier:
     prettier: ~3.10.1
   storybook:
-    "@analogjs/vite-plugin-angular": ~3.0.0
-    "@storybook/addon-docs": ~10.6.9
-    "@storybook/addon-themes": ~10.6.9
-    "@storybook/angular-vite": ~10.6.9
-    storybook: ~10.6.9
-    storybook-addon-pseudo-states: ~10.6.9
-    vite: ~8.4.0
+    "@analogjs/vite-plugin-angular": ~3.0.1
+    "@storybook/addon-docs": ~11.0.1
+    "@storybook/addon-themes": ~11.0.1
+    "@storybook/angular-vite": ~11.0.1
+    storybook: ~11.0.1
+    storybook-addon-pseudo-states: ~11.0.1
+    vite: ~8.4.1
   style-dictionary:
     "@tokens-studio/sd-transforms": ~2.0.3
     style-dictionary: ~5.8.0

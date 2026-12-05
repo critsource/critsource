@@ -53,6 +53,8 @@ The Design system file holds the design tokens, and [`@critsource/design-tokens`
 
 CI fails a pull request whose `tokens.css` doesn't match what the build generates from its `tokens.json`, so a skipped build, or an edit to the CSS by hand, can't reach `main`.
 
+The package also exports a catalog of the tokens, with the custom property, the description, and the value of each in every theme and viewport, for pages that document them. Its spec fails when it disagrees with `tokens.css`, as [The catalog](../packages/design-tokens/README.md#the-catalog) describes. The pages of `Foundations` in [Storybook](../packages/ui/web/README.md#storybook) read it: Colors shows the semantic colors and Palette the primitives, each with a swatch in the theme of the toolbar and its value in each theme where it differs. Typography shows a sample line of each text style, set in the theme of the toolbar and at the width of the preview, with the value of each property in each viewport where it differs, and the full font stack of each family. Spacing, Radius, Sizes, and Borders and effects list their tokens, with the value of each in each theme and viewport where it differs.
+
 Components use the semantic tokens only, such as `--color-background-page`, never a primitive, such as `--color-neutral-19`. A primitive names a value of the palette or a scale, while a semantic token names its use, so a theme can change the value without touching the component. When a component needs a value that no semantic token holds, add the token in Penpot first. Review enforces the rule.
 
 ## Themes

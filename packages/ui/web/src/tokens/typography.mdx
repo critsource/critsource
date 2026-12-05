@@ -1,0 +1,100 @@
+import { catalog } from '@critsource/design-tokens/catalog';
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { Token, Values } from '../../.storybook/token-rows.mdx';
+import { typographyGroups } from './typography';
+
+export const { styles, scales } = typographyGroups(catalog);
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+The text styles that components set with the `typography($name)` mixin of `@critsource/design-tokens`, and the scales they reference. Each style shows its description from Penpot, a sample line set from its custom properties in the theme that the toolbar picks and at the width of the preview, and a table of those properties. Each row shows the custom property, with the description from Penpot of a scale token, and the value in each viewport where it differs, as Penpot holds it, with the rem of a length and the token it references beneath. The styles run from the largest font size on desktop to the smallest, and the tables of the scales follow them.
+
+{styles.map(([group, tokens]) => {
+    const prefix = `--${group.replaceAll('.', '-')}`;
+    return (
+        <section key={group}>
+            <h2>
+                <code>{group}</code>
+            </h2>
+            {tokens[0].description && <p>{tokens[0].description}</p>}
+            <p
+                style={{
+                    padding: '1rem',
+                    background: 'var(--color-background-page)',
+                    color: 'var(--color-foreground-default)',
+                    fontFamily: `var(${prefix}-font-family)`,
+                    fontSize: `var(${prefix}-font-size)`,
+                    fontWeight: `var(${prefix}-font-weight)`,
+                    letterSpacing: `var(${prefix}-letter-spacing)`,
+                    lineHeight: `var(${prefix}-line-height)`,
+                    textDecoration: `var(${prefix}-text-decoration)`,
+                    textTransform: `var(${prefix}-text-case)`,
+                    overflowWrap: 'anywhere',
+                }}
+            >
+                The quick brown fox jumps over the lazy dog, 2d20 + 5
+            </p>
+            <div role="region" aria-label={group} tabIndex={0} style={{ overflowX: 'auto' }}>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Token</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {tokens.map(({ property, values }) => (
+                            <tr key={property}>
+                                <Token property={property} />
+                                <td>
+                                    <Values values={values} />
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    );
+})}
+
+{scales.map(([group, tokens]) => (
+    <section key={group}>
+        <h2>
+            <code>{group}</code>
+        </h2>
+        <div role="region" aria-label={group} tabIndex={0} style={{ overflowX: 'auto' }}>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Token</th>
+                        <th scope="col">Value</th>
+                        {group === 'font.family' && <th scope="col">Font stack</th>}
+                    </tr>
+                </thead>
+                <tbody>
+                    {tokens.map(({ property, description, values }) => (
+                        <tr key={property}>
+                            <Token property={property} description={description} />
+                            <td>
+                                <Values values={values} />
+                            </td>
+                            {group === 'font.family' && (
+                                <td>
+                                    {values.map(({ contexts, css }) => (
+                                        <p key={contexts.join()}>
+                                            <code>{css}</code>
+                                        </p>
+                                    ))}
+                                </td>
+                            )}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </section>
+))}

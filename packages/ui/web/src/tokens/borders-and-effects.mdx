@@ -1,0 +1,43 @@
+import { catalog } from '@critsource/design-tokens/catalog';
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { Token, Values } from '../../.storybook/token-rows.mdx';
+
+export const groups = Map.groupBy(
+    catalog.filter(({ page }) => page === 'Borders and effects'),
+    ({ name }) => name.split('.').slice(0, -1).join('.'),
+);
+
+<Meta title="Foundations/Borders and effects" />
+
+# Borders and effects
+
+The border widths, the offset of the focus ring, and the opacities and shadows of components. Each table lists the tokens of one group, and each row shows the custom property with its description from Penpot, and the value in each theme where it differs, as Penpot holds it, with the rem of a length beside it and the token it references beneath. The border widths have no rem, since `tokens.css` keeps them in px.
+
+{[...groups].map(([group, tokens]) => (
+    <section key={group}>
+        <h2>
+            <code>{group}</code>
+        </h2>
+        <div role="region" aria-label={group} tabIndex={0} style={{ overflowX: 'auto' }}>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Token</th>
+                        <th scope="col">Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {tokens.map(({ property, description, values }) => (
+                        <tr key={property}>
+                            <Token property={property} description={description} />
+                            <td>
+                                <Values values={values} />
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </section>
+))}

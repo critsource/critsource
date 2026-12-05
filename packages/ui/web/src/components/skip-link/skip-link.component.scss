@@ -1,3 +1,5 @@
+@use '@critsource/design-tokens/typography.scss' as *;
+
 // The component turns encapsulation off to style its target, so every rule starts with a selector of its own.
 $host: 'a[dma-skip-link]';
 
@@ -31,13 +33,7 @@ $host: 'a[dma-skip-link]';
     outline-offset: var(--focus-offset);
     background: var(--color-accent-default);
     color: var(--color-foreground-on-accent);
-    font-family: var(--typography-button-font-family);
-    font-size: var(--typography-button-font-size);
-    font-weight: var(--typography-button-font-weight);
-    letter-spacing: var(--typography-button-letter-spacing);
-    line-height: var(--typography-button-line-height);
-    text-decoration: var(--typography-button-text-decoration);
-    text-transform: var(--typography-button-text-case);
+    @include typography(button);
 }
 
 // The focused look of the target, such as `<main>`, which the link marks while it has focus. The ring lies inside its

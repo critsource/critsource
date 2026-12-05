@@ -60,12 +60,23 @@ describe('RootComponent', () => {
     });
 
     describe('skip link', () => {
-        it('should point at the main content', async () => {
+        it('should point at the main content of the landing page', async () => {
             await setupTest();
 
             await expect
                 .element(page.getByRole('link', { name: 'Skip to main content', exact: true }))
-                .toHaveAttribute('href', '#main');
+                .toHaveAttribute('href', '/#main');
+        });
+
+        it('should point at the main content of the page the reader navigates to', async () => {
+            const { fixture } = await setupTest();
+
+            await TestBed.inject(Router).navigateByUrl('/privacy');
+            await fixture.whenStable();
+
+            await expect
+                .element(page.getByRole('link', { name: 'Skip to main content', exact: true }))
+                .toHaveAttribute('href', '/privacy#main');
         });
 
         it('should be the first item to take keyboard focus', async () => {

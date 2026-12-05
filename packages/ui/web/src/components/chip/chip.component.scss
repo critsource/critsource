@@ -1,3 +1,5 @@
+@use '@critsource/design-tokens/typography.scss' as *;
+
 // The neutral kind. Every kind draws a border, transparent for DM, so all kinds measure the same, as Penpot's inner
 // strokes do. The padding leaves room for the border inside the space.4 by space.8 of Penpot.
 :host {
@@ -9,12 +11,7 @@
     border-radius: var(--radius-pill);
     background: var(--color-background-raised);
     color: var(--color-foreground-default);
-    font-family: var(--typography-label-font-family);
-    font-size: var(--typography-label-font-size);
-    font-weight: var(--typography-label-font-weight);
-    letter-spacing: var(--typography-label-letter-spacing);
-    line-height: var(--typography-label-line-height);
-    text-transform: var(--typography-label-text-case);
+    @include typography(label);
     white-space: nowrap;
 }
 
