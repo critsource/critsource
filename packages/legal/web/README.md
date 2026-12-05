@@ -10,7 +10,7 @@ The pages are prerendered during `web:build`, so every component on them follows
 
 - [`src/legal.routes.ts`](src/legal.routes.ts) holds `legalRoutes`, which renders `PrivacyPage` at `privacy` and `AccessibilityPage` at `accessibility`. Each route sets the `title` of the page, which the router writes into the tab, during prerendering too.
 - `PrivacyPage`, in [`src/privacy.page.ts`](src/privacy.page.ts), is the Privacy page.
-- `AccessibilityPage`, in [`src/accessibility.page.ts`](src/accessibility.page.ts), is the Accessibility page. Its status, Last checked date, and Known issues hold sample values until the WCAG check ([#303](https://github.com/critsource/critsource/issues/303)) sets them.
+- `AccessibilityPage`, in [`src/accessibility.page.ts`](src/accessibility.page.ts), is the Accessibility page.
 
 The links to the repository and the support address come from [`core-domain`](../../core/domain/README.md), so neither page writes them out.
 
