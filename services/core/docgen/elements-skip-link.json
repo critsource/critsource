@@ -1,0 +1,68 @@
+{
+  "components": {
+    "elements-skip-link": {
+      "id": "elements-skip-link",
+      "path": "./src/components/skip-link/skip-link.stories.ts",
+      "name": "SkipLinkComponent",
+      "description": "The first focusable item of a page, drawn on the `<a>` it is placed on. It stays hidden until it gets focus, then\npins to the top left of the viewport. Whoever places it sets `href` to the id of the main content, such as `#main`,\nand the link renders it as the path of the current page plus that hash, such as `/privacy#main`, so the link works\nwithout JavaScript on every page. On the Not found page, which is prerendered once at `/not-found`, it points to\n`/not-found#main` until the app boots.\n\nThe styles reach the target, which lies outside the component, so the component turns encapsulation off and scopes\nevery rule to a selector of its own instead.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pageHref": {
+          "name": "pageHref",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "Signal<string>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "href": {
+          "name": "href",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {}
+          }
+        },
+        "skipToTarget": {
+          "name": "skipToTarget",
+          "description": "Moves focus to the element that `href` names, rather than following the link. When the target can't take focus by\nitself, as `<main>` can't, it gets `tabindex=\"-1\"` and the mark that draws its focus ring until it loses focus. A\ntarget with a `tabindex` of its own keeps its own focus style. A click with a modifier key or another button\nstays with the browser, such as Ctrl+click (Cmd+click on macOS) for a new tab.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(event: MouseEvent) => void"
+            },
+            "defaultValue": {}
+          }
+        }
+      },
+      "apiDescription": "## Inputs\n\n```\nexport type SkipLinkComponentInputs = {\n  href: string;\n}\n```",
+      "angularComponentMeta": {
+        "name": "SkipLinkComponent",
+        "selector": "a[dma-skip-link]",
+        "standalone": true,
+        "inputs": [
+          "href"
+        ],
+        "outputs": [],
+        "enums": []
+      },
+      "renderer": "angular"
+    }
+  }
+}
