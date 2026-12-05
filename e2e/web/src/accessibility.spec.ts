@@ -13,7 +13,8 @@ const pages = [
 // experimental and deprecated rules under them, such as css-orientation-lock (1.3.4).
 const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-test.describe('accessibility', () => {
+/** Adds a test that scans each page in each theme, at the viewport of the describe block that calls it. */
+function scanEachPage(): void {
     for (const colorScheme of ['dark', 'light'] as const) {
         for (const { name, path } of pages) {
             test(`finds no WCAG 2.2 AA violation on the ${name} page in the ${colorScheme} theme`, async ({ page }) => {
@@ -31,4 +32,14 @@ test.describe('accessibility', () => {
             });
         }
     }
+}
+
+test.describe('accessibility', () => {
+    scanEachPage();
+
+    test.describe('at 320 px', () => {
+        test.use({ viewport: { width: 320, height: 640 } });
+
+        scanEachPage();
+    });
 });
