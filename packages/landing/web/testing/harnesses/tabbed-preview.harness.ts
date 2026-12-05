@@ -106,6 +106,11 @@ export class TabbedPreviewPanelHarness extends ComponentHarness {
 
         return { background, borderColor, color };
     }
+
+    /** Where the panel sits on the page. */
+    public async getBox(): Promise<ElementDimensions> {
+        return await (await this.host()).getDimensions();
+    }
 }
 
 /** Reads the tabbed preview in the hero of the landing page: its tab list, its panels, and its caption. */

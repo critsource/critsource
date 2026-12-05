@@ -31,7 +31,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 
 ## Layout
 
-- Measure layouts with a classic 15 px scrollbar and at a 200% root font size, and derive edges from `clientWidth`: an overlay scrollbar and the default font size hide overflow and off-center columns. Sources: `critsource/critsource#721`, `critsource/critsource#728`, `critsource/critsource#610`, `critsource/critsource#749`, `critsource/critsource#784`.
+- Measure layouts with a classic 15 px scrollbar and at a 200% root font size, and derive edges from `clientWidth`: an overlay scrollbar and the default font size hide overflow and off-center columns. Sources: `critsource/critsource#721`, `critsource/critsource#728`, `critsource/critsource#610`, `critsource/critsource#749`, `critsource/critsource#784`, `critsource/critsource#809`.
 - Keep a band or section that centers with auto margins a block, never a flex container: a flex item with auto margins shrinks to its content, as [`page-column.scss`](../../packages/ui/web/src/components/page-column.scss) notes. Sources: `critsource/critsource#749`, `critsource/critsource#721`.
 
 ## Accessibility

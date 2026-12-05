@@ -1,10 +1,11 @@
 @use '@critsource/design-tokens/typography.scss' as *;
 
 // The Tabbed preview board of Penpot: a raised surface, padded space.16, with the tabs, the panel, and the caption
-// space.16 apart, each across its width.
+// space.16 apart, each across its width. The panels share the middle row, so the preview takes the height of the
+// tallest and keeps it on every tab.
 :host {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: var(--space-16);
     padding: var(--space-16);
     border-radius: var(--radius-lg);
@@ -12,15 +13,23 @@
     box-shadow: var(--shadow-raised);
 }
 
-// A panel draws one step above the preview, padded space.16 by space.20, with its parts space.12 apart. A hidden panel
-// stays hidden, since the Tab panel hides itself with a more specific rule.
+// A panel draws one step above the preview, padded space.16 by space.20, with its parts space.12 apart, and fills the
+// row it shares with the other panels.
 dma-tab-panel {
     display: flex;
     flex-direction: column;
+    grid-area: 2 / 1;
     gap: var(--space-12);
     padding: var(--space-16) var(--space-20);
     border-radius: var(--radius-lg);
     background: var(--color-background-raised);
+}
+
+// The Tab panel takes a hidden panel out of the layout. Here it keeps its place in the row, so it still counts toward
+// the height of the row, but draws nothing and stays out of the tab order and the accessibility tree.
+dma-tab-panel[hidden] {
+    display: flex;
+    visibility: hidden;
 }
 
 // The gaps space the parts, so none keeps the margin of its element.
@@ -168,8 +177,10 @@ code {
     color: var(--color-foreground-default);
 }
 
+// The caption takes the row under the panels.
 .caption {
     @include typography(caption);
 
+    grid-row: 3;
     color: var(--color-foreground-muted);
 }

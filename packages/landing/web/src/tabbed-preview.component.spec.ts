@@ -112,6 +112,20 @@ describe('TabbedPreviewComponent', () => {
         expect(await readPanel(await harness.getShownPanel())).toEqual(expected);
     });
 
+    it('should keep the hidden panels out of the accessibility tree and the tab order', async () => {
+        const { harness } = await setupTest();
+        const tabList = await harness.getTabList();
+
+        expect(page.getByRole('tabpanel').elements()).toHaveLength(1);
+        await expect.element(page.getByRole('tabpanel')).toHaveAccessibleName('Play');
+
+        await (await tabList.getTab('Play')).focus();
+        await userEvent.keyboard('{Tab}');
+        await expect.element(page.getByRole('tabpanel')).toHaveFocus();
+        await userEvent.keyboard('{Tab}');
+        expect(document.activeElement?.closest('dma-tab-panel')).toBeNull();
+    });
+
     it('should mark every panel as a concept', async () => {
         const { harness } = await setupTest();
 
@@ -159,6 +173,31 @@ describe('TabbedPreviewComponent', () => {
 
         expect(await tabList.getSelectedLabel()).toBe('Prepare');
     });
+
+    // At 375 px, the context line and the note of Remember wrap. At 1025 px they fit, and only the taller line of the
+    // note sets Remember apart.
+    it.each([
+        { width: 375, height: 812 },
+        { width: 1025, height: 768 },
+    ])(
+        'should keep the preview and its panel the same height on every tab at $width px wide',
+        async ({ width, height }) => {
+            await page.viewport(width, height);
+            const { harness } = await setupTest();
+            const heights: { preview: number; panel: number }[] = [];
+
+            for (const { tab } of PANELS) {
+                await userEvent.click(page.getByRole('tab', { name: tab }));
+                const [preview, panel] = await Promise.all([
+                    harness.getBox(),
+                    harness.getShownPanel().then(async (shown) => await shown.getBox()),
+                ]);
+                heights.push({ preview: preview.height, panel: panel.height });
+            }
+
+            expect(heights).toEqual([heights[0], heights[0], heights[0]]);
+        },
+    );
 
     it.each(['dark', 'light'])('should draw the preview and its panel in the colors of the %s theme', async (theme) => {
         document.documentElement.dataset['theme'] = theme;
