@@ -4,7 +4,7 @@
 # The bundle is the same on every platform, so build it once on the platform of the builder rather than under emulation.
 # pnpm refuses to run on any Node.js version other than devEngines.runtime in package.json, so keep this tag on it. The
 # full image, unlike the slim one, holds the wget and openssl that the pnpm install script needs.
-FROM --platform=$BUILDPLATFORM node:26.14.0-trixie@sha256:6d0ae40489ede3f88e546051a5cfb39e4f84390909f8966590da1956b37ad65c AS build
+FROM --platform=$BUILDPLATFORM node:26.14.0-trixie@sha256:7cac8c49096be811e6fd4b965ace0998580f863837b09ad882cc236c461ac48a AS build
 
 # Fail a RUN on an error anywhere in a pipeline, such as a failed download piped into a shell.
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
