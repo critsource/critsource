@@ -25,8 +25,8 @@ export default {
     previewHead: addRobots,
     stories: ['../src/**/*.mdx', '../src/**/*.stories.ts'],
     storySorts: [
-        // Lists the token pages of Foundations first, then the categories of the Penpot Component inventory in its order,
-        // from the smallest pieces up.
+        // Lists the token pages of Foundations first, then the categories of the Penpot Component inventory in its
+        // order, from the smallest pieces up.
         {
             order: [
                 'Foundations',
