@@ -917,6 +917,18 @@ describe('OnThisPageComponent', () => {
                 expect(await harness.getCurrentLinkTexts()).toEqual(['Your rights']);
             });
 
+            it('should keep the mark until the observers report a jump that scrolls', async () => {
+                const { harness } = await setupShortSections();
+                await follow('your-rights');
+                const changes = linkTo('changes');
+
+                linkTo('who-is-responsible').click();
+
+                expect(changes.hasAttribute('aria-current')).toBe(false);
+                await nextFrames();
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Who is responsible']);
+            });
+
             it('should mark the section of the address on Back and Forward', async () => {
                 const { harness, location } = await setupShortSections();
                 await follow('your-rights');
@@ -931,6 +943,21 @@ describe('OnThisPageComponent', () => {
                 location.forward();
                 await nextFrames();
                 expect(location.path(true)).toBe('/privacy#changes');
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Changes to this statement']);
+            });
+
+            it('should mark the last reached section once the address links to no section', async () => {
+                const { harness, location } = await setupShortSections();
+                await follow('your-rights');
+                await follow('changes');
+                location.back();
+                await nextFrames();
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Your rights']);
+
+                location.back();
+                await nextFrames();
+
+                expect(location.path(true)).toBe('/privacy');
                 expect(await harness.getCurrentLinkTexts()).toEqual(['Changes to this statement']);
             });
 

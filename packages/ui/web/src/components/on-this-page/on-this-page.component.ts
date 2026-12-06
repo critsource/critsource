@@ -107,8 +107,16 @@ export class OnThisPageComponent {
                 return observer;
             };
             const observers = [watch(REACHED_AREA, reached), watch(TOP_THIRD, inTopThird)];
-            // A link of the nav or Back can change the hash without scrolling, such as at the end of the page.
-            const stopListening = this.location.onUrlChange(markCurrent);
+            // A link of the nav or Back can change the hash without scrolling, such as at the end of the page. A jump
+            // that scrolls reaches the observers only a frame later, so until the heading of the new hash is in the top
+            // third, the nav leaves the mark to them rather than mark from where the page was.
+            const stopListening = this.location.onUrlChange(() => {
+                const linked = this.findLinked(sections);
+
+                if (!linked || inTopThird.has(linked.heading)) {
+                    markCurrent();
+                }
+            });
 
             destroyRef.onDestroy(() => {
                 for (const observer of observers) {
@@ -134,12 +142,21 @@ export class OnThisPageComponent {
      * the last section whose heading is reached, or else the first section.
      */
     private findCurrent(sections: Section[], reached: Set<Element>, inTopThird: Set<Element>): Section | undefined {
+        const linked = this.findLinked(sections);
+
+        if (linked && inTopThird.has(linked.heading)) {
+            return linked;
+        }
+        return sections.findLast(({ heading }) => reached.has(heading)) ?? sections[0];
+    }
+
+    /** The section that the hash of the address links to, if any. */
+    private findLinked(sections: Section[]): Section | undefined {
         const path = this.location.path(true);
         const hashStart = path.indexOf('#');
         const hash = hashStart < 0 ? '' : path.slice(hashStart);
-        const linked = sections.find(({ link, heading }) => link.hash === hash && inTopThird.has(heading));
 
-        return linked ?? sections.findLast(({ heading }) => reached.has(heading)) ?? sections[0];
+        return sections.find(({ link }) => link.hash === hash);
     }
 
     /** Marks the link of `current` as the section in view, and the other links as not. */
