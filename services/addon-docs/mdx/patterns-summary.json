@@ -1,0 +1,18 @@
+{
+  "components": {
+    "patterns-summary": {
+      "id": "patterns-summary",
+      "name": "patterns-summary",
+      "docs": {
+        "patterns-summary--docs": {
+          "id": "patterns-summary--docs",
+          "name": "Docs",
+          "path": "./src/components/summary/summary.mdx",
+          "title": "Patterns/Summary",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as SummaryStories from './summary.stories';\n\n<Meta of={SummaryStories} />\n\n# Summary\n\nThe box that opens a long text page with a short version of it, such as In short on the Privacy page and At a glance on the Accessibility page. It is the Summary component of the design system in Penpot.\n\n<Canvas of={SummaryStories.Points} />\n\n## Placing a summary\n\nSummary is an attribute on `<section>`. Project a heading with `dma-summary-title` as its title, then a `<ul role=\"list\">` of its points:\n\n```html\n<section dma-summary>\n    <h2 dma-summary-title>In short</h2>\n    <ul role=\"list\">\n        <li>No accounts, no cookies, no analytics, and no ads.</li>\n        <li>Your theme choice stays in your browser and never reaches us.</li>\n    </ul>\n</section>\n```\n\nEach point draws a muted marker 12 px before its text, and a line that wraps starts under the text. The points sit 8 px apart.\n\n### With a Facts list\n\nProject a Facts list in place of the points, as At a glance on the Accessibility page does. The summary spaces it 12 px below the title, and it fills the box:\n\n```html\n<section dma-summary>\n    <h2 dma-summary-title>At a glance</h2>\n    <dl dma-facts-list>\n        <div>\n            <dt>Standard</dt>\n            <dd>WCAG 2.2, level AA</dd>\n        </div>\n    </dl>\n</section>\n```\n\n<Canvas of={SummaryStories.FactsList} />\n\nBelow the desktop breakpoint, the Facts list stacks each term above its value by itself:\n\n<Canvas of={SummaryStories.FactsListMobile} story={{ inline: false, height: '24rem' }} />\n\nMake the title an `<h2>` under the title of the page, so the summary shows in the headings list of a screen reader. The title draws the same at every level.\n\nPlace the summary under the title block of the page. It fills its container up to the measure, 720 px, and leaves its own place in the container to the page that holds it. Penpot draws it the same in both viewports, so it takes no input for them.\n\n## Focus\n\nA summary takes no focus, and Penpot draws no hover or focus state for it, since it is not interactive. A Link in a point draws its own focus ring.\n\n## Accessibility\n\nThe title names the section, so assistive technology announces the summary as a region by that name. The points drop the markers of their list, which makes Safari drop its list role, so give the `<ul>` `role=\"list\"`. Screen readers skip the markers the summary draws. The title binds an id, generated unless you set one, and the section points `aria-labelledby` at it. A summary without a title throws NG0951.\n\n## Testing\n\n`SummaryHarness` from `@critsource/ui-web/testing` reads a summary in a test: its title and points, the id that names it, the look of its box and title, and the place of its parts.\n",
+          "summary": "# Summary The box that opens a long text page with a short version of it, such as In short..."
+        }
+      }
+    }
+  }
+}

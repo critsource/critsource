@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-radius--docs": {
+      "id": "foundations-radius--docs",
+      "name": "foundations-radius--docs",
+      "docs": {
+        "foundations-radius--docs": {
+          "id": "foundations-radius--docs",
+          "name": "Docs",
+          "path": "./src/tokens/radius.mdx",
+          "title": "Foundations/Radius",
+          "content": "import { catalog } from '@critsource/design-tokens/catalog';\nimport { Meta } from '@storybook/addon-docs/blocks';\n\nimport { Token, Values } from '../../.storybook/token-rows.mdx';\n\n<Meta title=\"Foundations/Radius\" />\n\n# Radius\n\nThe corner radii of components. Each row shows the custom property with its description from Penpot, and the value in each viewport where it differs, as Penpot holds it, with its rem beside it and the token it references beneath.\n\n<div role=\"region\" aria-label=\"Radius tokens\" tabIndex={0} style={{ overflowX: 'auto' }}>\n    <table>\n        <thead>\n            <tr>\n                <th scope=\"col\">Token</th>\n                <th scope=\"col\">Value</th>\n            </tr>\n        </thead>\n        <tbody>\n            {catalog\n                .filter(({ page }) => page === 'Radius')\n                .map(({ property, description, values }) => (\n                    <tr key={property}>\n                        <Token property={property} description={description} />\n                        <td>\n                            <Values values={values} />\n                        </td>\n                    </tr>\n                ))}\n        </tbody>\n    </table>\n</div>\n",
+          "summary": "# Radius The corner radii of components. Each row shows the custom property with its descr..."
+        }
+      }
+    }
+  }
+}

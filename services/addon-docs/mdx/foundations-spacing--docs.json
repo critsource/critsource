@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-spacing--docs": {
+      "id": "foundations-spacing--docs",
+      "name": "foundations-spacing--docs",
+      "docs": {
+        "foundations-spacing--docs": {
+          "id": "foundations-spacing--docs",
+          "name": "Docs",
+          "path": "./src/tokens/spacing.mdx",
+          "title": "Foundations/Spacing",
+          "content": "import { catalog } from '@critsource/design-tokens/catalog';\nimport { Meta } from '@storybook/addon-docs/blocks';\n\nimport { Token, Values } from '../../.storybook/token-rows.mdx';\n\n<Meta title=\"Foundations/Spacing\" />\n\n# Spacing\n\nThe spacing scale, and the spacing of the page layout that differs by viewport. Each row shows the custom property with its description from Penpot, and the value in each viewport where it differs, as Penpot holds it, with its rem beside it and the token it references beneath.\n\n<div role=\"region\" aria-label=\"Spacing tokens\" tabIndex={0} style={{ overflowX: 'auto' }}>\n    <table>\n        <thead>\n            <tr>\n                <th scope=\"col\">Token</th>\n                <th scope=\"col\">Value</th>\n            </tr>\n        </thead>\n        <tbody>\n            {catalog\n                .filter(({ page }) => page === 'Spacing')\n                .map(({ property, description, values }) => (\n                    <tr key={property}>\n                        <Token property={property} description={description} />\n                        <td>\n                            <Values values={values} />\n                        </td>\n                    </tr>\n                ))}\n        </tbody>\n    </table>\n</div>\n",
+          "summary": "# Spacing The spacing scale, and the spacing of the page layout that differs by viewport. ..."
+        }
+      }
+    }
+  }
+}

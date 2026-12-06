@@ -1,0 +1,18 @@
+{
+  "components": {
+    "elements-icon": {
+      "id": "elements-icon",
+      "name": "elements-icon",
+      "docs": {
+        "elements-icon--docs": {
+          "id": "elements-icon--docs",
+          "name": "Docs",
+          "path": "./src/components/icon/icon.mdx",
+          "title": "Elements/Icon",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\nimport * as IconStories from './icon.stories';\n\n<Meta of={IconStories} />\n\n# Icon\n\nThe glyphs of the Icon component of the design system in Penpot. Each glyph is a component of its own, named `dma-icon-<glyph>`.\n\n<Canvas of={IconStories.AllGlyphs} />\n\n## Placing an icon\n\nPlace the component of the glyph you need. A component that holds an icon, such as a button, takes it through content projection, so any `dma-icon-*` fits and nothing looks an icon up by name:\n\n```html\n<a href=\"https://github.com/critsource/critsource\">\n    <dma-icon-github />\n    GitHub\n</a>\n```\n\n## Size\n\nEvery icon draws in a 24 px box, and grows with the reader's font size. It displays as a block, so it adds no line height of its own when it sits in a line of text.\n\n## Colors\n\nEvery icon draws in the color of its parent, so it follows the text color of the control that holds it in both color schemes, on hover, and when the control is disabled. The GitHub glyph fills its shape; the others stroke it.\n\n<Canvas of={IconStories.InheritedColor} />\n\n## Focus\n\nAn icon takes no focus, since it is not interactive. The control that holds it draws the focus ring.\n\n## Accessibility\n\nEvery icon hides itself from assistive technology, so screen readers skip it. The control that holds the icon carries the accessible name: give a control that shows an icon alone an `aria-label`:\n\n```html\n<button type=\"button\" aria-label=\"Open the menu\">\n    <dma-icon-menu />\n</button>\n```\n\n## Testing\n\n`IconHarness` from `@critsource/ui-web/testing` reads any icon in a test: its glyph, whether it is hidden from assistive technology, the color it draws with, and its size.\n\n## Adding a glyph\n\nAdd the glyph to the Icon component in Penpot first. Then, for a glyph such as `chevron`, touch these files of the package:\n\n1. `src/components/icon/icon-chevron.component.ts`: the `IconChevronComponent`, with the selector `dma-icon-chevron`, the shared `icon.component.scss`, and `aria-hidden` on its host, as the other glyphs have.\n2. `src/components/icon/icon-chevron.component.html`: the `<svg>` of the glyph from Penpot, with a `viewBox` of `0 0 24 24`, `focusable=\"false\"`, and `currentColor` as its stroke or fill.\n3. `src/components/icon/index.ts`: an export of the component, so apps can import it.\n4. `src/components/icon/icons.ts`: the glyph and its component in the `ICONS` map, in the order of the variants in Penpot, so the spec and the stories cover it.\n5. `testing/harnesses/icon.harness.ts`: the glyph in `GLYPHS`, so `IconHarness` finds it.\n6. `README.md`: the glyph in the list of glyphs of the Components table.\n",
+          "summary": "# Icon The glyphs of the Icon component of the design system in Penpot. Each glyph is a co..."
+        }
+      }
+    }
+  }
+}
