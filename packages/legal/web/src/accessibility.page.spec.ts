@@ -76,7 +76,6 @@ describe('AccessibilityPage', () => {
         await setupTest();
 
         const knownIssues = [
-            { name: 'On this page can mark the wrong section', number: '740' },
             { name: 'Pages scroll sideways', number: '618' },
             { name: 'The header and the footer run past a narrow screen', number: '762' },
         ];
