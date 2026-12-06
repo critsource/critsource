@@ -16,7 +16,7 @@ Every known barrier is an [open issue with the `accessibility` label](https://gi
 
 ## Changing the UI
 
-A pull request that changes the UI keeps the site at the target. [Source of truth](docs/design.md#source-of-truth) in the design guide says the code decides accessibility, which the designs leave out, and [Forced colors](docs/design.md#forced-colors) says how to record in Penpot how a component looks in forced colors mode, such as a Windows contrast theme.
+A pull request that changes the UI adds no new barrier. [Source of truth](docs/design.md#source-of-truth) in the design guide says the code decides accessibility, which the designs leave out, and [Forced colors](docs/design.md#forced-colors) says how to record in Penpot how a component looks in forced colors mode, such as a Windows contrast theme.
 
 ## Keeping this file current
 
