@@ -165,9 +165,10 @@ for (const legalPage of legalPages) {
             await expect(page).toHaveURL(path);
         });
 
-        // At these heights, the jump to a short section left the heading after it in the top third, and On this page
-        // marked the next section.
-        for (const height of [694, 800]) {
+        // At 694 and 800 px, the jump to a short section left the heading after it in the top third, and On this page
+        // marked the next section. At 1300 px, the end of the page keeps the heading of the last section below the top
+        // third, and On this page marked an earlier section.
+        for (const height of [694, 800, 1300]) {
             test(`marks each section of On this page it jumps to, at ${String(height)} px tall`, async ({ page }) => {
                 await page.setViewportSize({ width: 1440, height });
                 await page.goto(path);

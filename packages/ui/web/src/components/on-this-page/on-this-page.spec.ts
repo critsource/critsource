@@ -694,8 +694,9 @@ describe('OnThisPageComponent', () => {
     class ArticleTestComponent {}
 
     /**
-     * An article that ends in a short section, Your rights, and a last one three quarters of the viewport tall. At the
-     * end of the page, both of their headings sit in the top third of the viewport, and the page can't scroll further.
+     * An article whose last sections are short: Your rights, Changes to this statement, and Contact. At the end of the
+     * page, the headings of the first two sit in the top third of the viewport, the heading of Contact sits below it,
+     * and the page can't scroll further.
      */
     @Component({
         template: `
@@ -703,6 +704,7 @@ describe('OnThisPageComponent', () => {
                 <li><a dma-on-this-page-link href="#who-is-responsible">Who is responsible</a></li>
                 <li><a dma-on-this-page-link href="#your-rights">Your rights</a></li>
                 <li><a dma-on-this-page-link href="#changes">Changes to this statement</a></li>
+                <li><a dma-on-this-page-link href="#contact">Contact</a></li>
             </nav>
             <article>
                 <p class="part">Introduction</p>
@@ -711,7 +713,9 @@ describe('OnThisPageComponent', () => {
                 <h2 id="your-rights">Your rights</h2>
                 <p class="short">Your rights</p>
                 <h2 id="changes">Changes to this statement</h2>
-                <p class="last">Changes to this statement</p>
+                <p class="changes">Changes to this statement</p>
+                <h2 id="contact">Contact</h2>
+                <p class="contact">Contact</p>
             </article>
         `,
         styles: `
@@ -732,8 +736,12 @@ describe('OnThisPageComponent', () => {
                 height: 50px;
             }
 
-            .last {
-                height: 75vh;
+            .changes {
+                height: 35vh;
+            }
+
+            .contact {
+                height: calc(40vh - 40px);
             }
         `,
         imports: [OnThisPageComponent, OnThisPageLinkComponent],
@@ -917,6 +925,30 @@ describe('OnThisPageComponent', () => {
                 expect(await harness.getCurrentLinkTexts()).toEqual(['Your rights']);
             });
 
+            it('should mark the section followed when the page cannot scroll its heading to the top third', async () => {
+                const { harness } = await setupShortSections();
+                await follow('your-rights');
+                const scrollY = window.scrollY;
+
+                await follow('contact');
+
+                expect(window.scrollY).toBe(scrollY);
+                expect(topOf('contact')).toBeGreaterThan(window.innerHeight / 3);
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Contact']);
+            });
+
+            it('should mark the last reached section when the address links to a heading out of view', async () => {
+                const { harness, location } = await setupShortSections();
+                await follow('contact');
+                const scrollY = window.scrollY;
+
+                location.go('/privacy#who-is-responsible');
+                await nextFrames();
+
+                expect(window.scrollY).toBe(scrollY);
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Changes to this statement']);
+            });
+
             it('should keep the mark until the observers report a jump that scrolls', async () => {
                 const { harness } = await setupShortSections();
                 await follow('your-rights');
@@ -961,11 +993,11 @@ describe('OnThisPageComponent', () => {
                 expect(await harness.getCurrentLinkTexts()).toEqual(['Changes to this statement']);
             });
 
-            it('should mark the last reached section once the heading followed leaves the top third', async () => {
+            it('should mark the last reached section once the heading followed leaves the viewport', async () => {
                 const { harness } = await setupShortSections();
                 await follow('your-rights');
 
-                await placeHeading('your-rights', window.innerHeight / 2);
+                await placeHeading('your-rights', window.innerHeight + 1);
 
                 expect(await harness.getCurrentLinkTexts()).toEqual(['Who is responsible']);
             });
@@ -977,6 +1009,7 @@ describe('OnThisPageComponent', () => {
 
                 fixture.destroy();
                 location.go('/privacy#changes');
+                await nextFrames();
 
                 expect(yourRights.getAttribute('aria-current')).toBe('location');
                 expect(changes.hasAttribute('aria-current')).toBe(false);

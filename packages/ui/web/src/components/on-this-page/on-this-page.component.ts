@@ -22,8 +22,8 @@ let navCount = 0;
  */
 const REACHED_AREA = '1000000px 0px -67% 0px';
 
-/** The top third of the viewport, where the heading of the section that the address links to keeps it marked. */
-const TOP_THIRD = '0px 0px -67% 0px';
+/** The viewport, where the heading of the section that the address links to keeps it marked. */
+const VIEWPORT = '0px';
 
 /** A link of the nav, and the heading of its section. */
 interface Section {
@@ -38,12 +38,13 @@ interface Section {
  * assistive technology announces it as the On this page navigation.
  *
  * The nav marks the link of the section in view with `aria-current="location"`: the section that the hash of the
- * address links to while its heading is in the top third of the viewport, such as after the reader follows its link or
- * goes Back to it from another page. Otherwise, it marks the last section whose heading has reached the top third, or
+ * address links to while its heading is in the viewport, such as after the reader follows its link or goes Back to it
+ * from another page. Otherwise, it marks the last section whose heading has reached the top third of the viewport, or
  * the first section before the reader reaches it. The hash comes first since the heading after a short section can sit
- * in the top third too. The nav never marks a link whose heading is missing from the page. It watches the headings and
- * the address once it has rendered in the browser, so it renders on the server with no link marked. A heading counts
- * as reached once the document scrolls it up, so the page scrolls the document rather than a container of its own.
+ * in the top third too, and the end of the page can keep the heading of a last section below it. The nav never marks a
+ * link whose heading is missing from the page. It watches the headings and the address once it has rendered in the
+ * browser, so it renders on the server with no link marked. A heading counts as reached once the document scrolls it
+ * up, so the page scrolls the document rather than a container of its own.
  *
  * The nav fills the column the page gives it. From the desktop breakpoint up, it shows its title over the links, and
  * sticks near the top of the viewport while the article beside it scrolls. Below it, the links sit in a closed
@@ -80,13 +81,10 @@ export class OnThisPageComponent {
         afterNextRender(() => {
             const sections = this.findSections();
             const reached = new Set<Element>();
-            const inTopThird = new Set<Element>();
-            const markCurrent = () => {
-                this.mark(sections, this.findCurrent(sections, reached, inTopThird));
-            };
+            const inViewport = new Set<Element>();
             // Keeps `headings` to the headings within `rootMargin` of the viewport, and marks the section in view.
-            const watch = (rootMargin: string, headings: Set<Element>) => {
-                const observer = new IntersectionObserver(
+            const createObserver = (rootMargin: string, headings: Set<Element>) =>
+                new IntersectionObserver(
                     (entries) => {
                         for (const { target, isIntersecting } of entries) {
                             if (isIntersecting) {
@@ -95,28 +93,26 @@ export class OnThisPageComponent {
                                 headings.delete(target);
                             }
                         }
-                        markCurrent();
+                        this.mark(sections, this.findCurrent(sections, reached, inViewport));
                     },
                     { root: this.document, rootMargin },
                 );
-
-                for (const { heading } of sections) {
-                    observer.observe(heading);
+            const observers = [createObserver(REACHED_AREA, reached), createObserver(VIEWPORT, inViewport)];
+            // An observer reports every heading it starts to observe, so starting over reports where each one is now.
+            const observeHeadings = () => {
+                for (const observer of observers) {
+                    for (const { heading } of sections) {
+                        observer.unobserve(heading);
+                        observer.observe(heading);
+                    }
                 }
-
-                return observer;
             };
-            const observers = [watch(REACHED_AREA, reached), watch(TOP_THIRD, inTopThird)];
-            // A link of the nav or Back can change the hash without scrolling, such as at the end of the page. A jump
-            // that scrolls reaches the observers only a frame later, so until the heading of the new hash is in the top
-            // third, the nav leaves the mark to them rather than mark from where the page was.
-            const stopListening = this.location.onUrlChange(() => {
-                const linked = this.findLinked(sections);
 
-                if (!linked || inTopThird.has(linked.heading)) {
-                    markCurrent();
-                }
-            });
+            observeHeadings();
+            // A link of the nav or Back can change the hash without scrolling, such as at the end of the page, so the
+            // observers start over on each change. They report a frame later, once a jump has scrolled the page, so the
+            // nav never marks from where the page was.
+            const stopListening = this.location.onUrlChange(observeHeadings);
 
             destroyRef.onDestroy(() => {
                 for (const observer of observers) {
@@ -138,13 +134,13 @@ export class OnThisPageComponent {
     }
 
     /**
-     * The section in view: the one that the hash of the address links to while its heading is in the top third, or else
+     * The section in view: the one that the hash of the address links to while its heading is in the viewport, or else
      * the last section whose heading is reached, or else the first section.
      */
-    private findCurrent(sections: Section[], reached: Set<Element>, inTopThird: Set<Element>): Section | undefined {
+    private findCurrent(sections: Section[], reached: Set<Element>, inViewport: Set<Element>): Section | undefined {
         const linked = this.findLinked(sections);
 
-        if (linked && inTopThird.has(linked.heading)) {
+        if (linked && inViewport.has(linked.heading)) {
             return linked;
         }
         return sections.findLast(({ heading }) => reached.has(heading)) ?? sections[0];
