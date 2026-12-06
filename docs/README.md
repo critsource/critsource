@@ -30,12 +30,12 @@ These rules hold for every Markdown file in the repository: the guides, the proj
 
 Write each topic in one place, and link to it from the others:
 
-| Topic                                                                      | Goes in                                                                           |
-|:---------------------------------------------------------------------------|:----------------------------------------------------------------------------------|
-| A guide that spans projects, such as setup, CI, or releasing               | A file in `docs/`, listed in the table above.                                     |
-| Why the workspace is built a certain way                                   | A record in [`docs/adr/`](adr/README.md).                                         |
-| The API, setup, and tasks of one project                                   | The README of that project.                                                       |
-| How to take part: contributing, support, security, governance, and conduct | The community files at the root, such as [`CONTRIBUTING.md`](../CONTRIBUTING.md). |
+| Topic                                                                                     | Goes in                                                                           |
+|:------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------|
+| A guide that spans projects, such as setup, CI, or releasing                              | A file in `docs/`, listed in the table above.                                     |
+| Why the workspace is built a certain way                                                  | A record in [`docs/adr/`](adr/README.md).                                         |
+| The API, setup, and tasks of one project                                                  | The README of that project.                                                       |
+| How to take part: contributing, support, security, accessibility, governance, and conduct | The community files at the root, such as [`CONTRIBUTING.md`](../CONTRIBUTING.md). |
 
 ### Project READMEs
 
