@@ -165,6 +165,41 @@ for (const legalPage of legalPages) {
             await expect(page).toHaveURL(path);
         });
 
+        // At these heights, the jump to a short section left the heading after it in the top third, and On this page
+        // marked the next section.
+        for (const height of [694, 800]) {
+            test(`marks each section of On this page it jumps to, at ${String(height)} px tall`, async ({ page }) => {
+                await page.setViewportSize({ width: 1440, height });
+                await page.goto(path);
+                await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
+                const links = await page.getByRole('navigation', { name: 'On this page' }).getByRole('link').all();
+
+                for (const link of links) {
+                    await link.click();
+                    await expect(link).toHaveAttribute('aria-current', 'location');
+                }
+            });
+        }
+
+        test('marks the section of On this page again on Back from another page', async ({ page }) => {
+            // At this height, the router scrolled a short section back into view with the heading after it in the top
+            // third, and On this page marked the next section.
+            await page.setViewportSize({ width: 1440, height: 720 });
+            await page.goto(path);
+            await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
+            const links = await page.getByRole('navigation', { name: 'On this page' }).getByRole('link').all();
+
+            for (const link of links) {
+                await link.click();
+                await page.getByRole('banner').getByRole('link', { name: 'FAQ' }).click();
+                await expect(page).toHaveURL('/#faq');
+                await page.goBack();
+
+                await expect(page).toHaveURL((await link.getAttribute('href')) ?? '');
+                await expect(link).toHaveAttribute('aria-current', 'location');
+            }
+        });
+
         test('keeps the section of On this page on Back and Forward', async ({ page }) => {
             // At this height, a heading scrolled flush to the top, past its scroll margin, made On this page of Privacy
             // mark the last section rather than the one before it.

@@ -15,6 +15,13 @@ import {
 
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
+/** Starts the page at `/privacy`, in a history of its own that the test can move through without leaving the runner. */
+const locationProviders = [
+    { provide: APP_BASE_HREF, useValue: '/' },
+    { provide: PlatformLocation, useClass: MockPlatformLocation },
+    { provide: MOCK_PLATFORM_LOCATION_CONFIG, useValue: { startUrl: 'http://localhost/privacy' } },
+];
+
 /**
  * The width of `.container`, the 240 px column of Penpot, so the width test can tell filling it from fitting the label.
  * Angular reads `styles` while it compiles, so they repeat the value rather than interpolate it.
@@ -62,11 +69,7 @@ describe('OnThisPageLinkComponent', () => {
         const { fixture, harness } = await setupTestEnvironment({
             host: TestComponent,
             harness: OnThisPageLinkHarness,
-            providers: [
-                { provide: APP_BASE_HREF, useValue: '/' },
-                { provide: PlatformLocation, useClass: MockPlatformLocation },
-                { provide: MOCK_PLATFORM_LOCATION_CONFIG, useValue: { startUrl: 'http://localhost/privacy' } },
-            ],
+            providers: locationProviders,
         });
 
         fixture.componentInstance.current.set(current);
@@ -239,11 +242,7 @@ describe('OnThisPageLinkComponent', () => {
             const { fixture } = await setupTestEnvironment({
                 host: ArticleTestComponent,
                 harness: OnThisPageLinkHarness,
-                providers: [
-                    { provide: APP_BASE_HREF, useValue: '/' },
-                    { provide: PlatformLocation, useClass: MockPlatformLocation },
-                    { provide: MOCK_PLATFORM_LOCATION_CONFIG, useValue: { startUrl: 'http://localhost/privacy' } },
-                ],
+                providers: locationProviders,
             });
 
             fixture.componentInstance.headingTabIndex.set(headingTabIndex);
@@ -694,6 +693,53 @@ describe('OnThisPageComponent', () => {
     })
     class ArticleTestComponent {}
 
+    /**
+     * An article that ends in a short section, Your rights, and a last one three quarters of the viewport tall. At the
+     * end of the page, both of their headings sit in the top third of the viewport, and the page can't scroll further.
+     */
+    @Component({
+        template: `
+            <nav dma-on-this-page>
+                <li><a dma-on-this-page-link href="#who-is-responsible">Who is responsible</a></li>
+                <li><a dma-on-this-page-link href="#your-rights">Your rights</a></li>
+                <li><a dma-on-this-page-link href="#changes">Changes to this statement</a></li>
+            </nav>
+            <article>
+                <p class="part">Introduction</p>
+                <h2 id="who-is-responsible">Who is responsible</h2>
+                <p class="part">Who is responsible</p>
+                <h2 id="your-rights">Your rights</h2>
+                <p class="short">Your rights</p>
+                <h2 id="changes">Changes to this statement</h2>
+                <p class="last">Changes to this statement</p>
+            </article>
+        `,
+        styles: `
+            h2,
+            p {
+                margin: 0;
+            }
+
+            h2 {
+                height: 40px;
+            }
+
+            .part {
+                height: 2000px;
+            }
+
+            .short {
+                height: 50px;
+            }
+
+            .last {
+                height: 75vh;
+            }
+        `,
+        imports: [OnThisPageComponent, OnThisPageLinkComponent],
+    })
+    class ShortSectionsTestComponent {}
+
     // The nav marks the links in either layout, and on Mobile while the panel is closed.
     describe.each([
         ['Mobile', 375, 812],
@@ -801,7 +847,8 @@ describe('OnThisPageComponent', () => {
 
             fixture.destroy();
 
-            expect(disconnect).toHaveBeenCalledOnce();
+            // One observer watches the reached headings, and one the headings in the top third.
+            expect(disconnect).toHaveBeenCalledTimes(2);
         });
 
         it('should render on the server with no link marked, and watch no heading', async () => {
@@ -812,6 +859,128 @@ describe('OnThisPageComponent', () => {
             expect(await harness.getLinks()).toHaveLength(4);
             expect(await harness.getCurrentLinkTexts()).toEqual([]);
             expect(observe).not.toHaveBeenCalled();
+        });
+
+        describe('after the reader follows a link to a short section', () => {
+            async function setupShortSections() {
+                const { fixture, harness } = await setupTestEnvironment({
+                    host: ShortSectionsTestComponent,
+                    harness: OnThisPageHarness,
+                    providers: locationProviders,
+                });
+
+                await nextFrames();
+
+                return { fixture, harness, location: TestBed.inject(Location) };
+            }
+
+            /** The link of the nav to the heading of `id`, which a closed panel on Mobile hides. */
+            function linkTo(id: string): HTMLAnchorElement {
+                const link = document.querySelector<HTMLAnchorElement>(`a[dma-on-this-page-link][href$="#${id}"]`);
+
+                if (!link) {
+                    throw new Error(`No link to #${id}`);
+                }
+                return link;
+            }
+
+            /** Follows the link to the heading of `id`, as a click on it does, and waits for the observers. */
+            async function follow(id: string) {
+                linkTo(id).click();
+                await nextFrames();
+            }
+
+            function topOf(id: string): number {
+                return document.getElementById(id)?.getBoundingClientRect().top ?? Number.NaN;
+            }
+
+            it('should mark the section followed, though the next heading sits in the top third too', async () => {
+                const { harness } = await setupShortSections();
+
+                await follow('your-rights');
+
+                expect(topOf('changes')).toBeLessThan(window.innerHeight / 3);
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Your rights']);
+            });
+
+            it('should mark the section followed when the page is at its end and can scroll no further', async () => {
+                const { harness } = await setupShortSections();
+                await follow('your-rights');
+                const scrollY = window.scrollY;
+
+                await follow('changes');
+
+                expect(window.scrollY).toBe(scrollY);
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Changes to this statement']);
+
+                await follow('your-rights');
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Your rights']);
+            });
+
+            it('should keep the mark until the observers report a jump that scrolls', async () => {
+                const { harness } = await setupShortSections();
+                await follow('your-rights');
+                const changes = linkTo('changes');
+
+                linkTo('who-is-responsible').click();
+
+                expect(changes.hasAttribute('aria-current')).toBe(false);
+                await nextFrames();
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Who is responsible']);
+            });
+
+            it('should mark the section of the address on Back and Forward', async () => {
+                const { harness, location } = await setupShortSections();
+                await follow('your-rights');
+                await follow('changes');
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Changes to this statement']);
+
+                location.back();
+                await nextFrames();
+                expect(location.path(true)).toBe('/privacy#your-rights');
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Your rights']);
+
+                location.forward();
+                await nextFrames();
+                expect(location.path(true)).toBe('/privacy#changes');
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Changes to this statement']);
+            });
+
+            it('should mark the last reached section once the address links to no section', async () => {
+                const { harness, location } = await setupShortSections();
+                await follow('your-rights');
+                await follow('changes');
+                location.back();
+                await nextFrames();
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Your rights']);
+
+                location.back();
+                await nextFrames();
+
+                expect(location.path(true)).toBe('/privacy');
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Changes to this statement']);
+            });
+
+            it('should mark the last reached section once the heading followed leaves the top third', async () => {
+                const { harness } = await setupShortSections();
+                await follow('your-rights');
+
+                await placeHeading('your-rights', window.innerHeight / 2);
+
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Who is responsible']);
+            });
+
+            it('should stop following the address once the nav is destroyed', async () => {
+                const { fixture, location } = await setupShortSections();
+                await follow('your-rights');
+                const [yourRights, changes] = [linkTo('your-rights'), linkTo('changes')];
+
+                fixture.destroy();
+                location.go('/privacy#changes');
+
+                expect(yourRights.getAttribute('aria-current')).toBe('location');
+                expect(changes.hasAttribute('aria-current')).toBe(false);
+            });
         });
     });
 

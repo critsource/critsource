@@ -36,8 +36,8 @@ describe('AccessibilityPage', () => {
         const { harness } = await setupTest();
         const textPage = await harness.getTextPage();
 
-        expect(await textPage.getText('date')).toBe('Last updated December 5, 2026');
-        expect(await textPage.getDateTime()).toBe('2026-12-05');
+        expect(await textPage.getText('date')).toBe('Last updated December 6, 2026');
+        expect(await textPage.getDateTime()).toBe('2026-12-06');
     });
 
     it('should open with the facts of its conformance, titled At a glance', async () => {
@@ -76,7 +76,6 @@ describe('AccessibilityPage', () => {
         await setupTest();
 
         const knownIssues = [
-            { name: 'On this page can mark the wrong section', number: '740' },
             { name: 'Pages scroll sideways', number: '618' },
             { name: 'The header and the footer run past a narrow screen', number: '762' },
         ];
