@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-06
+
 ### Added
 
 - A Privacy page at `/privacy` says which personal data the site processes, why, and for how long, who else sees it, and how to use your rights. The footer links to it.
@@ -85,7 +87,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `build-info.json`, which reports the commit and version of the build that a deployment serves.
 - A `/healthz` endpoint and a `HEALTHCHECK` in the image, which report whether the container is healthy.
 
-[unreleased]: https://github.com/critsource/critsource/compare/web@v0.5.0...HEAD
+[unreleased]: https://github.com/critsource/critsource/compare/web@v0.6.0...HEAD
+[0.6.0]: https://github.com/critsource/critsource/compare/web@v0.5.0...web@v0.6.0
 [0.5.0]: https://github.com/critsource/critsource/compare/web@v0.4.0...web@v0.5.0
 [0.4.0]: https://github.com/critsource/critsource/compare/web@v0.3.0...web@v0.4.0
 [0.3.0]: https://github.com/critsource/critsource/compare/web@v0.2.0...web@v0.3.0
