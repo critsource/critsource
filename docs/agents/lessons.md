@@ -39,6 +39,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 - Give a list that drops its markers `role="list"`, and build a Card grid as a `ul` of `li`s: Safari drops the list role of an unmarked list, and the list tells assistive technology how many cards there are, as [`card.mdx`](../../packages/ui/web/src/components/card/card.mdx) describes. Sources: `critsource/critsource#749`, `critsource/critsource#728`.
 - When moving focus to a target, add `tabindex` only until it blurs, draw the inset ring on `:focus-visible`, and name the target with `aria-labelledby`. A lasting `tabindex` lets a later click inside the target focus it, a full-width target clips a ring drawn outside its edge, and assistive technology announces the name when focus arrives. Source: `critsource/critsource#738`.
 - Return from a link's click handler before `preventDefault()` on a button other than the main one or with Ctrl, Meta, Shift, or Alt held: those clicks open the link in a new tab or window, or download it. Source: `critsource/critsource#793`.
+- Change the status of the Accessibility statement only after a check of the build that ships it, even when a fix removes the last known issue that fails: the status covers every page, and the changes since the last check are unchecked. Source: `critsource/critsource#818`.
 
 ## Stories
 
