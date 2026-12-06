@@ -46,7 +46,10 @@ describe('AccessibilityPage', () => {
         expect(await (await harness.getSummary()).getTitle()).toBe('At a glance');
         expect(await (await harness.getFactsList()).getFacts()).toEqual([
             { term: 'Standard', value: 'WCAG 2.2, level AA' },
-            { term: 'Status', value: 'Partially conformant: some parts don’t meet the standard yet.' },
+            {
+                term: 'Status',
+                value: 'Partially conformant: we fixed the one failure we knew of, but haven’t checked the site again yet.',
+            },
             { term: 'Last checked', value: 'December 5, 2026' },
             { term: 'Method', value: 'Our own checks; no outside audit yet' },
         ]);
