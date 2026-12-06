@@ -289,6 +289,20 @@ describe('OnThisPageLinkComponent', () => {
             expect(location.path(true)).toBe('/privacy#your-rights');
         });
 
+        it('should add the hash before it scrolls, so the entry it leaves keeps where the reader was', async () => {
+            const { location } = await setupArticle();
+            const scrollYBeforeClick = window.scrollY;
+            let scrollYOnPush = Number.NaN;
+            vi.spyOn(location, 'go').mockImplementation(() => {
+                scrollYOnPush = window.scrollY;
+            });
+
+            clickAndCheckFollowed('Your rights');
+
+            expect(window.scrollY).not.toBe(scrollYBeforeClick);
+            expect(scrollYOnPush).toBe(scrollYBeforeClick);
+        });
+
         it('should add no entry to the history when the page already shows the hash', async () => {
             const { location } = await setupArticle();
             const go = vi.spyOn(location, 'go');

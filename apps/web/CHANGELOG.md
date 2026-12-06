@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- On the Privacy and Accessibility pages, Back after following a link in On this page now returns to where you were, such as the top of the page, instead of staying at the section the link led to.
 - After you follow a link in On this page of the Privacy or Accessibility page to a short section or to one at the end of the page, or go Back to one from another page, the link you followed is marked as the current section, instead of the one before or after it. Screen readers now announce the right section as your current location, and the Accessibility page no longer lists this barrier under Known issues.
 
 ## [0.6.0] - 2026-12-06

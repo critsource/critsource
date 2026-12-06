@@ -30,6 +30,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 - Give each branch and edge case of new logic a test, and run a claim about both themes or both viewports in both: a branch, theme, or viewport no test runs is where the next regression lands. Sources: `critsource/critsource#738`, `critsource/critsource#610`, `critsource/critsource#728`, `critsource/critsource#784`, `critsource/critsource#787`, `critsource/critsource#793`, `critsource/critsource#782`, `critsource/critsource#818`.
 - Set up specs through `setupTestEnvironment`, as [Testing a component](../testing.md#testing-a-component) describes, and `providePlatformId` from `@critsource/ui-web/testing`. Capture the viewport size in the describe body before restoring it, so the restore returns to the size the file started with. Sources: `critsource/critsource#738`, `critsource/critsource#721`.
 - Before you state what fails on `main`, read the `org.opencontainers.image.revision` label of the image the run used, or build one from the base: `critsource/web:edge` is the image of the latest commit that changed the web app, and can lag `main`. Source: `critsource/critsource#818`.
+- When a test checks that the page returns to a scroll position, assert first that the page left it: when the content or the viewport keeps the page in place, the test passes without the code it covers. Source: `critsource/critsource#820`.
 
 ## Layout
 

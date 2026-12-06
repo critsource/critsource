@@ -31,10 +31,11 @@ export class OnThisPageLinkComponent {
 
     /**
      * Scrolls the heading that `href` names into view and moves focus to it, rather than following the link. The
-     * address becomes the path of the page with the hash, so the section stays linkable. When the heading can't take
-     * focus by itself, it gets `tabindex="-1"` and the mark that draws its focus ring until it loses focus. A heading
-     * with a `tabindex` of its own keeps its own focus style. A click with a modifier key or another button stays with
-     * the browser, such as Ctrl+click (Cmd+click on macOS) for a new tab.
+     * address becomes the path of the page with the hash, so the section stays linkable. When that adds an entry to
+     * the history, Back returns to where the reader was before the click. When the heading can't take focus by itself,
+     * it gets `tabindex="-1"` and the mark that draws its focus ring until it loses focus. A heading with a `tabindex`
+     * of its own keeps its own focus style. A click with a modifier key or another button stays with the browser, such
+     * as Ctrl+click (Cmd+click on macOS) for a new tab.
      */
     protected goToSection(event: MouseEvent): void {
         const href = this.href();
@@ -52,6 +53,13 @@ export class OnThisPageLinkComponent {
         }
         event.preventDefault();
 
+        // The browser saves the scroll position of the entry it leaves as the new entry is pushed, so the push comes
+        // before the scroll, and Back returns to where the reader was rather than to the section.
+        const url = this.location.path() + href;
+
+        if (this.location.path(true) !== url) {
+            this.location.go(url);
+        }
         heading.scrollIntoView();
         if (!heading.hasAttribute('tabindex')) {
             heading.setAttribute('tabindex', '-1');
@@ -66,11 +74,5 @@ export class OnThisPageLinkComponent {
             );
         }
         heading.focus({ preventScroll: true });
-
-        const url = this.location.path() + href;
-
-        if (this.location.path(true) !== url) {
-            this.location.go(url);
-        }
     }
 }
