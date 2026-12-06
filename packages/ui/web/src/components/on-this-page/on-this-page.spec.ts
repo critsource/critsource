@@ -859,6 +859,17 @@ describe('OnThisPageComponent', () => {
             expect(disconnect).toHaveBeenCalledTimes(2);
         });
 
+        it('should stop watching for the end of the page once the nav is destroyed', async () => {
+            const { fixture } = await setupArticle();
+            const observe = vi.spyOn(IntersectionObserver.prototype, 'observe');
+
+            fixture.destroy();
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+            document.dispatchEvent(new Event('scroll'));
+
+            expect(observe).not.toHaveBeenCalled();
+        });
+
         it('should render on the server with no link marked, and watch no heading', async () => {
             vi.stubGlobal('ngServerMode', true);
             const observe = vi.spyOn(IntersectionObserver.prototype, 'observe');
@@ -993,13 +1004,36 @@ describe('OnThisPageComponent', () => {
                 expect(await harness.getCurrentLinkTexts()).toEqual(['Changes to this statement']);
             });
 
-            it('should mark the last reached section once the heading followed leaves the viewport', async () => {
+            it('should keep the section followed marked while its heading stays in the top third', async () => {
                 const { harness } = await setupShortSections();
                 await follow('your-rights');
 
-                await placeHeading('your-rights', window.innerHeight + 1);
+                await placeHeading('your-rights', topOf('your-rights') + 20);
+
+                expect(topOf('changes')).toBeLessThan(window.innerHeight / 3);
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Your rights']);
+            });
+
+            it('should mark the last reached section once the heading followed leaves the top third', async () => {
+                const { harness } = await setupShortSections();
+                await follow('your-rights');
+
+                await placeHeading('your-rights', window.innerHeight / 2);
 
                 expect(await harness.getCurrentLinkTexts()).toEqual(['Who is responsible']);
+            });
+
+            it('should mark a followed section below the top third only at the end of the page', async () => {
+                const { harness } = await setupShortSections();
+                await follow('contact');
+                const end = topOf('contact');
+
+                // Scrolls so little that no heading enters or leaves the top third or the viewport.
+                await placeHeading('contact', end + 20);
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Changes to this statement']);
+
+                await placeHeading('contact', end);
+                expect(await harness.getCurrentLinkTexts()).toEqual(['Contact']);
             });
 
             it('should stop following the address once the nav is destroyed', async () => {

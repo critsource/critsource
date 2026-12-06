@@ -22,7 +22,7 @@ let navCount = 0;
  */
 const REACHED_AREA = '1000000px 0px -67% 0px';
 
-/** The viewport, where the heading of the section that the address links to keeps it marked. */
+/** The viewport. A reached heading in it sits in the top third. */
 const VIEWPORT = '0px';
 
 /** A link of the nav, and the heading of its section. */
@@ -38,13 +38,14 @@ interface Section {
  * assistive technology announces it as the On this page navigation.
  *
  * The nav marks the link of the section in view with `aria-current="location"`: the section that the hash of the
- * address links to while its heading is in the viewport, such as after the reader follows its link or goes Back to it
- * from another page. Otherwise, it marks the last section whose heading has reached the top third of the viewport, or
- * the first section before the reader reaches it. The hash comes first since the heading after a short section can sit
- * in the top third too, and the end of the page can keep the heading of a last section below it. The nav never marks a
- * link whose heading is missing from the page. It watches the headings and the address once it has rendered in the
- * browser, so it renders on the server with no link marked. A heading counts as reached once the document scrolls it
- * up, so the page scrolls the document rather than a container of its own.
+ * address links to while its heading is in the top third of the viewport, or anywhere in the viewport at the end of the
+ * page, such as after the reader follows its link or goes Back to it from another page. Otherwise, it marks the last
+ * section whose heading has reached the top third, or the first section before the reader reaches it. The hash comes
+ * first since the heading after a short section can sit in the top third too, and the end of the page can keep the
+ * heading of a last section below it. The nav never marks a link whose heading is missing from the page. It watches the
+ * headings, the address, and the end of the page once it has rendered in the browser, so it renders on the server with
+ * no link marked. A heading counts as reached once the document scrolls it up, so the page scrolls the document rather
+ * than a container of its own.
  *
  * The nav fills the column the page gives it. From the desktop breakpoint up, it shows its title over the links, and
  * sticks near the top of the viewport while the article beside it scrolls. Below it, the links sit in a closed
@@ -113,12 +114,23 @@ export class OnThisPageComponent {
             // observers start over on each change. They report a frame later, once a jump has scrolled the page, so the
             // nav never marks from where the page was.
             const stopListening = this.location.onUrlChange(observeHeadings);
+            // Reaching or leaving the end of the page can change the mark while no heading crosses an area.
+            let wasAtEnd = this.isAtEnd();
+            const onScroll = () => {
+                if (this.isAtEnd() !== wasAtEnd) {
+                    wasAtEnd = !wasAtEnd;
+                    observeHeadings();
+                }
+            };
+
+            this.document.addEventListener('scroll', onScroll, { passive: true });
 
             destroyRef.onDestroy(() => {
                 for (const observer of observers) {
                     observer.disconnect();
                 }
                 stopListening();
+                this.document.removeEventListener('scroll', onScroll);
             });
         });
     }
@@ -134,16 +146,22 @@ export class OnThisPageComponent {
     }
 
     /**
-     * The section in view: the one that the hash of the address links to while its heading is in the viewport, or else
-     * the last section whose heading is reached, or else the first section.
+     * The section in view: the one that the hash of the address links to while its heading is in the top third of the
+     * viewport, or anywhere in the viewport at the end of the page, or else the last section whose heading is reached,
+     * or else the first section.
      */
     private findCurrent(sections: Section[], reached: Set<Element>, inViewport: Set<Element>): Section | undefined {
         const linked = this.findLinked(sections);
 
-        if (linked && inViewport.has(linked.heading)) {
+        if (linked && inViewport.has(linked.heading) && (reached.has(linked.heading) || this.isAtEnd())) {
             return linked;
         }
         return sections.findLast(({ heading }) => reached.has(heading)) ?? sections[0];
+    }
+
+    /** Whether the page can't scroll further down, give or take the pixel that a fractional scroll position can miss. */
+    private isAtEnd(): boolean {
+        return window.scrollY + window.innerHeight >= this.document.documentElement.scrollHeight - 1;
     }
 
     /** The section that the hash of the address links to, if any. */
