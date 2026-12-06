@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import {
     afterNextRender,
     Component,
@@ -21,6 +22,9 @@ let navCount = 0;
  */
 const REACHED_AREA = '1000000px 0px -67% 0px';
 
+/** The top third of the viewport, where the heading of the section that the address links to keeps it marked. */
+const TOP_THIRD = '0px 0px -67% 0px';
+
 /** A link of the nav, and the heading of its section. */
 interface Section {
     link: HTMLAnchorElement;
@@ -33,11 +37,13 @@ interface Section {
  * puts the items in a list of its own, under its title. The title names the nav through `aria-labelledby`, so
  * assistive technology announces it as the On this page navigation.
  *
- * The nav marks the link of the section in view with `aria-current="location"`: the last section whose heading has
- * reached the top third of the viewport, or the first section before the reader reaches it. It never marks a link
- * whose heading is missing from the page. It watches the headings once it has rendered in the browser, so it renders on
- * the server with no link marked. A heading counts as reached once the document scrolls it up, so the page scrolls the
- * document rather than a container of its own.
+ * The nav marks the link of the section in view with `aria-current="location"`: the section that the hash of the
+ * address links to while its heading is in the top third of the viewport, such as after the reader follows its link or
+ * goes Back to it from another page. Otherwise, it marks the last section whose heading has reached the top third, or
+ * the first section before the reader reaches it. The hash comes first since the heading after a short section can sit
+ * in the top third too. The nav never marks a link whose heading is missing from the page. It watches the headings and the address once
+ * it has rendered in the browser, so it renders on the server with no link marked. A heading counts as reached once the
+ * document scrolls it up, so the page scrolls the document rather than a container of its own.
  *
  * The nav fills the column the page gives it. From the desktop breakpoint up, it shows its title over the links, and
  * sticks near the top of the viewport while the article beside it scrolls. Below it, the links sit in a closed
@@ -62,6 +68,7 @@ export class OnThisPageComponent {
     protected readonly titleId = `dma-on-this-page-title-${(navCount++).toString()}`;
 
     private readonly document = inject(DOCUMENT);
+    private readonly location = inject(Location);
     private readonly links = contentChildren<OnThisPageLinkComponent, ElementRef<HTMLAnchorElement>>(
         OnThisPageLinkComponent,
         { descendants: true, read: ElementRef },
@@ -73,25 +80,41 @@ export class OnThisPageComponent {
         afterNextRender(() => {
             const sections = this.findSections();
             const reached = new Set<Element>();
-            const observer = new IntersectionObserver(
-                (entries) => {
-                    for (const { target, isIntersecting } of entries) {
-                        if (isIntersecting) {
-                            reached.add(target);
-                        } else {
-                            reached.delete(target);
+            const inTopThird = new Set<Element>();
+            const markCurrent = () => {
+                this.mark(sections, this.findCurrent(sections, reached, inTopThird));
+            };
+            // Keeps `headings` to the headings within `rootMargin` of the viewport, and marks the section in view.
+            const watch = (rootMargin: string, headings: Set<Element>) => {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        for (const { target, isIntersecting } of entries) {
+                            if (isIntersecting) {
+                                headings.add(target);
+                            } else {
+                                headings.delete(target);
+                            }
                         }
-                    }
-                    this.mark(sections, sections.findLast(({ heading }) => reached.has(heading)) ?? sections[0]);
-                },
-                { root: this.document, rootMargin: REACHED_AREA },
-            );
+                        markCurrent();
+                    },
+                    { root: this.document, rootMargin },
+                );
 
-            for (const { heading } of sections) {
-                observer.observe(heading);
-            }
+                for (const { heading } of sections) {
+                    observer.observe(heading);
+                }
+
+                return observer;
+            };
+            const observers = [watch(REACHED_AREA, reached), watch(TOP_THIRD, inTopThird)];
+            // A link of the nav or Back can change the hash without scrolling, such as at the end of the page.
+            const stopListening = this.location.onUrlChange(markCurrent);
+
             destroyRef.onDestroy(() => {
-                observer.disconnect();
+                for (const observer of observers) {
+                    observer.disconnect();
+                }
+                stopListening();
             });
         });
     }
@@ -104,6 +127,19 @@ export class OnThisPageComponent {
 
             return heading ? [{ link, heading }] : [];
         });
+    }
+
+    /**
+     * The section in view: the one that the hash of the address links to while its heading is in the top third, or else
+     * the last section whose heading is reached, or else the first section.
+     */
+    private findCurrent(sections: Section[], reached: Set<Element>, inTopThird: Set<Element>): Section | undefined {
+        const path = this.location.path(true);
+        const hashStart = path.indexOf('#');
+        const hash = hashStart < 0 ? '' : path.slice(hashStart);
+        const linked = sections.find(({ link, heading }) => link.hash === hash && inTopThird.has(heading));
+
+        return linked ?? sections.findLast(({ heading }) => reached.has(heading)) ?? sections[0];
     }
 
     /** Marks the link of `current` as the section in view, and the other links as not. */
