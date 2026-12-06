@@ -15,6 +15,13 @@ import {
 
 const TRANSPARENT = 'rgba(0, 0, 0, 0)';
 
+/** Starts the page at `/privacy`, in a history of its own that the test can move through without leaving the runner. */
+const locationProviders = [
+    { provide: APP_BASE_HREF, useValue: '/' },
+    { provide: PlatformLocation, useClass: MockPlatformLocation },
+    { provide: MOCK_PLATFORM_LOCATION_CONFIG, useValue: { startUrl: 'http://localhost/privacy' } },
+];
+
 /**
  * The width of `.container`, the 240 px column of Penpot, so the width test can tell filling it from fitting the label.
  * Angular reads `styles` while it compiles, so they repeat the value rather than interpolate it.
@@ -62,11 +69,7 @@ describe('OnThisPageLinkComponent', () => {
         const { fixture, harness } = await setupTestEnvironment({
             host: TestComponent,
             harness: OnThisPageLinkHarness,
-            providers: [
-                { provide: APP_BASE_HREF, useValue: '/' },
-                { provide: PlatformLocation, useClass: MockPlatformLocation },
-                { provide: MOCK_PLATFORM_LOCATION_CONFIG, useValue: { startUrl: 'http://localhost/privacy' } },
-            ],
+            providers: locationProviders,
         });
 
         fixture.componentInstance.current.set(current);
@@ -239,11 +242,7 @@ describe('OnThisPageLinkComponent', () => {
             const { fixture } = await setupTestEnvironment({
                 host: ArticleTestComponent,
                 harness: OnThisPageLinkHarness,
-                providers: [
-                    { provide: APP_BASE_HREF, useValue: '/' },
-                    { provide: PlatformLocation, useClass: MockPlatformLocation },
-                    { provide: MOCK_PLATFORM_LOCATION_CONFIG, useValue: { startUrl: 'http://localhost/privacy' } },
-                ],
+                providers: locationProviders,
             });
 
             fixture.componentInstance.headingTabIndex.set(headingTabIndex);
