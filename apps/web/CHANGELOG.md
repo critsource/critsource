@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- On the Privacy and Accessibility pages, Back after following a link in On this page now returns to where you were, such as the top of the page, instead of staying at the section the link led to.
+
 ## [0.6.0] - 2026-12-06
 
 ### Added

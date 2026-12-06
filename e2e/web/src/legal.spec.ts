@@ -217,6 +217,43 @@ for (const legalPage of legalPages) {
             }
         });
 
+        test('returns to the top of the page on Back from a section of On this page', async ({ page }) => {
+            await page.goto(path);
+            await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
+            const link = page.getByRole('navigation', { name: 'On this page' }).getByRole('link').nth(1);
+
+            await link.click();
+            await expect(page).toHaveURL((await link.getAttribute('href')) ?? '');
+            await page.goBack();
+
+            await expect(page).toHaveURL(path);
+            await expect.poll(() => page.evaluate<number>('window.scrollY')).toBe(0);
+        });
+
+        test('returns to the section the reader left on Back from another section of On this page', async ({
+            page,
+        }) => {
+            await page.goto(path);
+            await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
+            const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
+            const [a, b, c] = [links.nth(1), links.nth(2), links.nth(3)];
+            const readScrollY = () => page.evaluate<number>('window.scrollY');
+
+            await a.click();
+            const scrollYAtA = await readScrollY();
+            await b.click();
+            await page.goBack();
+
+            await expect(page).toHaveURL((await a.getAttribute('href')) ?? '');
+            await expect.poll(readScrollY, { message: 'Back from b' }).toBe(scrollYAtA);
+
+            await c.click();
+            await page.goBack();
+
+            await expect(page).toHaveURL((await a.getAttribute('href')) ?? '');
+            await expect.poll(readScrollY, { message: 'Back from c' }).toBe(scrollYAtA);
+        });
+
         test('leaves focus where it is on Back to the section of On this page that the router shows', async ({
             page,
         }) => {
