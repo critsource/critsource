@@ -855,7 +855,7 @@ describe('OnThisPageComponent', () => {
 
             fixture.destroy();
 
-            // One observer watches the reached headings, and one the headings in the top third.
+            // One observer watches the reached headings, and one the headings in the viewport.
             expect(disconnect).toHaveBeenCalledTimes(2);
         });
 
