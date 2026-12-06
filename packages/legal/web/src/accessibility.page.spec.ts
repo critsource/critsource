@@ -36,8 +36,8 @@ describe('AccessibilityPage', () => {
         const { harness } = await setupTest();
         const textPage = await harness.getTextPage();
 
-        expect(await textPage.getText('date')).toBe('Last updated December 5, 2026');
-        expect(await textPage.getDateTime()).toBe('2026-12-05');
+        expect(await textPage.getText('date')).toBe('Last updated December 6, 2026');
+        expect(await textPage.getDateTime()).toBe('2026-12-06');
     });
 
     it('should open with the facts of its conformance, titled At a glance', async () => {
@@ -46,7 +46,10 @@ describe('AccessibilityPage', () => {
         expect(await (await harness.getSummary()).getTitle()).toBe('At a glance');
         expect(await (await harness.getFactsList()).getFacts()).toEqual([
             { term: 'Standard', value: 'WCAG 2.2, level AA' },
-            { term: 'Status', value: 'Partially conformant: some parts don’t meet the standard yet.' },
+            {
+                term: 'Status',
+                value: 'Partially conformant: we fixed the one failure we knew of, but haven’t checked the site again yet.',
+            },
             { term: 'Last checked', value: 'December 5, 2026' },
             { term: 'Method', value: 'Our own checks; no outside audit yet' },
         ]);
@@ -76,7 +79,6 @@ describe('AccessibilityPage', () => {
         await setupTest();
 
         const knownIssues = [
-            { name: 'On this page can mark the wrong section', number: '740' },
             { name: 'Pages scroll sideways', number: '618' },
             { name: 'The header and the footer run past a narrow screen', number: '762' },
         ];

@@ -38,11 +38,11 @@ The nav renders the Disclosure in both layouts. From the breakpoint up, it hides
 
 ## Marking the section in view
 
-The nav marks the link of the section in view: the last section whose heading has reached the top third of the viewport. The section stays marked while the reader reads the rest of it, and before the first heading, the first link is marked. The nav never marks a link whose heading is missing from the page. Scroll the article to see the mark follow it:
+The nav marks the link of the section in view: the last section whose heading has reached the top third of the viewport. The section stays marked while the reader reads the rest of it, and before the first heading, the first link is marked. While the heading of the section that the hash of the address links to is in the top third, or anywhere in the viewport at the end of the page, that section is marked instead, such as after the reader follows its link or goes Back to it from another page, since the heading after a short section can sit in the top third too, and the end of the page can keep the heading of a last section below it. The nav never marks a link whose heading is missing from the page. Scroll the article to see the mark follow it:
 
 <Canvas of={OnThisPageStories.Article} />
 
-The nav watches the headings with an `IntersectionObserver` once it has rendered in the browser, and stops when it is destroyed. On the server it renders with no link marked. A heading counts as reached once the document scrolls it up, so the page scrolls the document rather than a container of its own.
+The nav watches the headings with an `IntersectionObserver`, the address through `Location`, and the end of the page through the `scroll` event, once it has rendered in the browser, and stops when it is destroyed. On the server it renders with no link marked. A heading counts as reached once the document scrolls it up, so the page scrolls the document rather than a container of its own.
 
 ### Accessibility
 
