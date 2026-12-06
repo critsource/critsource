@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "docs": {
+    "foundations-colors--docs": {
+      "id": "foundations-colors--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-colors--docs.json#/components/foundations-colors--docs/docs/foundations-colors--docs"
+      },
+      "title": "Foundations/Colors",
+      "summary": "# Colors The semantic color tokens, which components use for their backgrounds, text, bord..."
+    },
+    "foundations-typography--docs": {
+      "id": "foundations-typography--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-typography--docs.json#/components/foundations-typography--docs/docs/foundations-typography--docs"
+      },
+      "title": "Foundations/Typography",
+      "summary": "export const = typographyGroups(catalog); # Typography The text styles that components set..."
+    },
+    "foundations-spacing--docs": {
+      "id": "foundations-spacing--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-spacing--docs.json#/components/foundations-spacing--docs/docs/foundations-spacing--docs"
+      },
+      "title": "Foundations/Spacing",
+      "summary": "# Spacing The spacing scale, and the spacing of the page layout that differs by viewport. ..."
+    },
+    "foundations-radius--docs": {
+      "id": "foundations-radius--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-radius--docs.json#/components/foundations-radius--docs/docs/foundations-radius--docs"
+      },
+      "title": "Foundations/Radius",
+      "summary": "# Radius The corner radii of components. Each row shows the custom property with its descr..."
+    },
+    "foundations-sizes--docs": {
+      "id": "foundations-sizes--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-sizes--docs.json#/components/foundations-sizes--docs/docs/foundations-sizes--docs"
+      },
+      "title": "Foundations/Sizes",
+      "summary": "# Sizes The fixed widths and heights of the page layout and of components, such as the max..."
+    },
+    "foundations-borders-and-effects--docs": {
+      "id": "foundations-borders-and-effects--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-borders-and-effects--docs.json#/components/foundations-borders-and-effects--docs/docs/foundations-borders-and-effects--docs"
+      },
+      "title": "Foundations/Borders and effects",
+      "summary": "export const groups = Map.groupBy( catalog.filter(() => page === 'Borders and effects'), (..."
+    },
+    "foundations-palette--docs": {
+      "id": "foundations-palette--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-palette--docs.json#/components/foundations-palette--docs/docs/foundations-palette--docs"
+      },
+      "title": "Foundations/Palette",
+      "summary": "export const groups = Map.groupBy( catalog.filter(() => page === 'Palette'), () => name.sp..."
+    }
+  }
+}

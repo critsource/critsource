@@ -1,0 +1,18 @@
+{
+  "components": {
+    "patterns-link-group": {
+      "id": "patterns-link-group",
+      "name": "patterns-link-group",
+      "docs": {
+        "patterns-link-group--docs": {
+          "id": "patterns-link-group--docs",
+          "name": "Docs",
+          "path": "./src/components/link-group/link-group.mdx",
+          "title": "Patterns/Link group",
+          "content": "import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';\nimport * as LinkGroupStories from './link-group.stories';\n\n<Meta of={LinkGroupStories} />\n\n# Link group\n\nA heading with a list of related links, such as a column of the footer. It is the Link group component of the design system in Penpot, and Footer holds it.\n\n<Canvas of={LinkGroupStories.Default} />\n\n<Controls of={LinkGroupStories.Default} />\n\n## Placing a link group\n\nLink group projects a heading and one `<li>` per link, and puts the items in a list of its own. Place a quiet link, `a[dma-link]` with `kind=\"quiet\"`, in each item:\n\n```html\n<dma-link-group>\n    <h2>Project</h2>\n    <li><a dma-link kind=\"quiet\" href=\"https://github.com/critsource/critsource\">Source code</a></li>\n    <li><a dma-link kind=\"quiet\" routerLink=\"/changelog\">Changelog</a></li>\n</dma-link-group>\n```\n\nPick the heading level that fits the outline of the page, from `<h1>` to `<h6>`. The heading draws the same at every level. An `@for` block can project the items, as long as each pass renders one `<li>`. The link group drops any other content.\n\nThe link group fills the column it is placed in, while its heading and links keep their own width, so whoever holds it sizes the columns.\n\n## Focus\n\nA link group takes no focus, and Penpot draws it in one state, since it is not interactive itself. Each link draws its own hover and focus states, as the docs page of Link shows.\n\n## Accessibility\n\nAssistive technology reads the heading at the level you pick, then the links as a list with its number of items. The list keeps its list role in Safari too, which drops the role of a list without markers unless the list sets it explicitly.\n\n## Testing\n\n`LinkGroupHarness` from `@critsource/ui-web/testing` reads a link group in a test: the text and look of its heading, the `LinkHarness` of each link, the place and width of the heading, the list, and each item, and its own width.\n",
+          "summary": "# Link group A heading with a list of related links, such as a column of the footer. It is..."
+        }
+      }
+    }
+  }
+}
