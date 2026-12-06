@@ -41,9 +41,9 @@ interface Section {
  * address links to while its heading is in the top third of the viewport, such as after the reader follows its link or
  * goes Back to it from another page. Otherwise, it marks the last section whose heading has reached the top third, or
  * the first section before the reader reaches it. The hash comes first since the heading after a short section can sit
- * in the top third too. The nav never marks a link whose heading is missing from the page. It watches the headings and the address once
- * it has rendered in the browser, so it renders on the server with no link marked. A heading counts as reached once the
- * document scrolls it up, so the page scrolls the document rather than a container of its own.
+ * in the top third too. The nav never marks a link whose heading is missing from the page. It watches the headings and
+ * the address once it has rendered in the browser, so it renders on the server with no link marked. A heading counts
+ * as reached once the document scrolls it up, so the page scrolls the document rather than a container of its own.
  *
  * The nav fills the column the page gives it. From the desktop breakpoint up, it shows its title over the links, and
  * sticks near the top of the viewport while the article beside it scrolls. Below it, the links sit in a closed
