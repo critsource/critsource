@@ -201,6 +201,26 @@ for (const legalPage of legalPages) {
             }
         });
 
+        test('marks the section of On this page again on Back from another section', async ({ page }) => {
+            // Back left the page at the section the reader came from, so On this page didn't mark the section in the
+            // address.
+            await page.setViewportSize({ width: 1440, height: 800 });
+            await page.goto(path);
+            await expect(page.locator('dma-root')).not.toHaveAttribute('ngh');
+            const links = await page.getByRole('navigation', { name: 'On this page' }).getByRole('link').all();
+
+            for (const link of links) {
+                await link.click();
+                await expect(link).toHaveAttribute('aria-current', 'location');
+            }
+            for (const link of links.slice(0, -1).reverse()) {
+                await page.goBack();
+
+                await expect(page).toHaveURL((await link.getAttribute('href')) ?? '');
+                await expect(link).toHaveAttribute('aria-current', 'location');
+            }
+        });
+
         test('keeps the section of On this page on Back and Forward', async ({ page }) => {
             // At this height, a heading scrolled flush to the top, past its scroll margin, made On this page of Privacy
             // mark the last section rather than the one before it.
