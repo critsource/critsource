@@ -280,6 +280,7 @@ for (const legalPage of legalPages) {
 
             await link.click();
             await expect(page).toHaveURL((await link.getAttribute('href')) ?? '');
+            expect(await page.evaluate<number>('window.scrollY'), 'the link moves the page').not.toBe(0);
             await page.goBack();
 
             await expect(page).toHaveURL(path);
@@ -298,12 +299,14 @@ for (const legalPage of legalPages) {
             await a.click();
             const scrollYAtA = await readScrollY();
             await b.click();
+            expect(await readScrollY(), 'b moves the page').not.toBe(scrollYAtA);
             await page.goBack();
 
             await expect(page).toHaveURL((await a.getAttribute('href')) ?? '');
             await expect.poll(readScrollY, { message: 'Back from b' }).toBe(scrollYAtA);
 
             await c.click();
+            expect(await readScrollY(), 'c moves the page').not.toBe(scrollYAtA);
             await page.goBack();
 
             await expect(page).toHaveURL((await a.getAttribute('href')) ?? '');
