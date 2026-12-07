@@ -10,7 +10,7 @@ Rules learned from the reviews of past pull requests in this repository. A revie
 
 ## Pull requests
 
-- Make the description cover every part of the change, keep its Testing claims to what the tests check and its other claims to what the files they name say, and update it after each push that changes either: reviewers check the description against the diff. Sources: `critsource/critsource#738`, `critsource/critsource#748`, `critsource/critsource#610`, `critsource/critsource#749`, `critsource/critsource#751`, `critsource/critsource#783`, `critsource/critsource#784`, `critsource/critsource#825`.
+- Make the description cover every part of the change, keep its Testing claims to what the tests check and its other claims to what the files they name say, and update it after each push that changes what it describes: reviewers check the description against the diff. Sources: `critsource/critsource#738`, `critsource/critsource#748`, `critsource/critsource#610`, `critsource/critsource#749`, `critsource/critsource#751`, `critsource/critsource#783`, `critsource/critsource#784`, `critsource/critsource#825`.
 
 ## Issues
 
