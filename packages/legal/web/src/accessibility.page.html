@@ -3,7 +3,7 @@
     <article dma-text-page>
         <header>
             <h1>Accessibility</h1>
-            <p>Last updated <time datetime="2026-12-06">December 6, 2026</time></p>
+            <p>Last updated <time datetime="2026-12-07">December 7, 2026</time></p>
         </header>
 
         <nav dma-on-this-page>
@@ -58,17 +58,21 @@
 
         <h2 id="known-issues">Known issues</h2>
         <p>
-            Neither issue below fails WCAG 2.2 AA, and zooming the page avoids both. The status stays Partially
-            conformant until we check the site again.
+            None of the issues below fails WCAG 2.2 AA, and zooming the page avoids each of them. The status stays
+            Partially conformant until we check the site again.
         </p>
         <ul role="list">
             <li>
-                <a dma-link [href]="issuesUrl + '/618'">Pages scroll sideways</a> with your browser’s font size at 200%,
-                since the header runs past the screen. Zooming the page to 200% works.
+                <a dma-link [href]="issuesUrl + '/618'">The landing page scrolls sideways</a> on a screen narrower than
+                640 px with your browser’s font size at 200%.
             </li>
             <li>
                 <a dma-link [href]="issuesUrl + '/762'">The header and the footer run past a narrow screen</a> with your
                 browser’s font size at 200%.
+            </li>
+            <li>
+                <a dma-link [href]="issuesUrl + '/826'">The Privacy page scrolls sideways</a> on a screen narrower than
+                480 px with your browser’s font size at 200%.
             </li>
         </ul>
         <p>
