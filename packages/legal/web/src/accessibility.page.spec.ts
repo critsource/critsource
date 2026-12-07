@@ -82,6 +82,7 @@ describe('AccessibilityPage', () => {
             { name: 'The landing page scrolls sideways', number: '618' },
             { name: 'The header and the footer run past a narrow screen', number: '762' },
             { name: 'The Privacy page scrolls sideways', number: '826' },
+            { name: 'The Accessibility page scrolls sideways', number: '829' },
         ];
 
         for (const { name, number } of knownIssues) {
