@@ -18,4 +18,4 @@ Before you open a discussion or a bug report, search for an existing one. When y
 
 ## What to expect
 
-Critsource is a volunteer project with one maintainer, so replies come when time allows, and no response time is promised. [`SECURITY.md`](SECURITY.md#after-you-report) sets its own goals for vulnerability reports.
+Critsource is a volunteer project with one maintainer, so replies come when time allows, and no response time is promised. [`SECURITY.md`](SECURITY.md#after-you-report) sets its own goals for vulnerability reports, and the [Accessibility page](https://www.critsource.com/accessibility#report-a-barrier) sets its own reply time for barrier reports.
