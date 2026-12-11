@@ -70,7 +70,7 @@ catalogs:
     eslint-plugin-boundaries: ~7.4.5
     eslint-plugin-jsdoc: ~65.7.4
     eslint-plugin-playwright: ~2.12.2
-    typescript-eslint: ~8.74.0
+    typescript-eslint: ~8.75.0
   fontsource:
     "@fontsource-variable/jetbrains-mono": ~5.3.1
     "@fontsource-variable/manrope": ~5.3.2
