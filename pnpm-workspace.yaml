@@ -76,7 +76,7 @@ catalogs:
     "@fontsource-variable/manrope": ~5.3.2
     "@fontsource-variable/source-sans-3": ~5.3.2
   lefthook:
-    lefthook: ~2.3.1
+    lefthook: ~2.3.2
   markdownlint:
     markdownlint-cli2: ~0.24.2
     markdownlint-rule-relative-links: ~5.1.4
