@@ -50,7 +50,7 @@ catalogs:
     "@angular/ssr": ~22.3.0
     ng-packagr: ~22.3.0
     rxjs: ~7.8.2
-    sass: ~1.108.2
+    sass: ~1.109.0
     tslib: ~2.9.1
     typescript: ~6.0.3
   axe:
