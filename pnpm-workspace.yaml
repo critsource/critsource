@@ -91,11 +91,11 @@ catalogs:
     prettier: ~3.10.2
   storybook:
     "@analogjs/vite-plugin-angular": ~3.0.1
-    "@storybook/addon-docs": ~11.0.2
-    "@storybook/addon-themes": ~11.0.2
-    "@storybook/angular-vite": ~11.0.2
-    storybook: ~11.0.2
-    storybook-addon-pseudo-states: ~11.0.2
+    "@storybook/addon-docs": ~11.0.3
+    "@storybook/addon-themes": ~11.0.3
+    "@storybook/angular-vite": ~11.0.3
+    storybook: ~11.0.3
+    storybook-addon-pseudo-states: ~11.0.3
     vite: ~8.4.1
   style-dictionary:
     "@tokens-studio/sd-transforms": ~2.0.3
