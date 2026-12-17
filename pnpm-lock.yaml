@@ -324,8 +324,8 @@ catalogs:
       version: 1.66.0
   prettier:
     prettier:
-      specifier: ~3.10.2
-      version: 3.10.2
+      specifier: ~3.10.3
+      version: 3.10.3
   storybook:
     '@analogjs/vite-plugin-angular':
       specifier: ~3.1.0
@@ -399,7 +399,7 @@ importers:
         version: 1.66.0
       prettier:
         specifier: catalog:prettier
-        version: 3.10.2
+        version: 3.10.3
 
   apps/web:
     dependencies:
@@ -720,7 +720,7 @@ importers:
         version: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
       prettier:
         specifier: catalog:prettier
-        version: 3.10.2
+        version: 3.10.3
       style-dictionary:
         specifier: catalog:style-dictionary
         version: 5.8.0
@@ -1006,13 +1006,13 @@ importers:
         version: link:../../config-typescript
       '@storybook/addon-docs':
         specifier: catalog:storybook
-        version: 11.0.5(@types/react@19.3.3)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
+        version: 11.0.5(@types/react@19.3.3)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1))
       '@storybook/addon-themes':
         specifier: catalog:storybook
-        version: 11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
+        version: 11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1))
       '@storybook/angular-vite':
         specifier: catalog:storybook
-        version: 11.0.5(6c466e906886258e6477423c54ec4eed)
+        version: 11.0.5(bbc1f672da9a396080c75fa43e318097)
       '@types/node':
         specifier: catalog:node
         version: 26.6.12
@@ -1039,10 +1039,10 @@ importers:
         version: 1.109.0
       storybook:
         specifier: catalog:storybook
-        version: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+        version: 11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1)
       storybook-addon-pseudo-states:
         specifier: catalog:storybook
-        version: 11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
+        version: 11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1))
       typescript:
         specifier: catalog:angular
         version: 6.0.3
@@ -5479,8 +5479,8 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier@3.10.2:
-    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -8383,23 +8383,23 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-docs@11.0.5(@types/react@19.3.3)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
+  '@storybook/addon-docs@11.0.5(@types/react@19.3.3)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1))':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
       '@storybook/icons': 2.2.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1)
       unplugin: 2.3.11
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@storybook/addon-themes@11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
+  '@storybook/addon-themes@11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1))':
     dependencies:
-      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1)
       ts-dedent: 2.3.0
 
-  '@storybook/angular-vite@11.0.5(6c466e906886258e6477423c54ec4eed)':
+  '@storybook/angular-vite@11.0.5(bbc1f672da9a396080c75fa43e318097)':
     dependencies:
       '@analogjs/vite-plugin-angular': 3.1.0(@angular/build@22.3.1(4025a12cb060889b4a631f6fce373095))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0))
       '@angular-devkit/architect': 0.2203.1(chokidar@6.0.1)
@@ -8410,9 +8410,9 @@ snapshots:
       '@angular/compiler-cli': 22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3)
       '@angular/core': 22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)
       '@angular/platform-browser': 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))
-      '@storybook/builder-vite': 11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0))
+      '@storybook/builder-vite': 11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0))
       rxjs: 7.8.2
-      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1)
       telejson: 8.0.0
       ts-dedent: 2.3.0
       typescript: 6.0.3
@@ -8423,9 +8423,9 @@ snapshots:
       sass: 1.109.0
       sass-embedded: 1.109.0
 
-  '@storybook/builder-vite@11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0))':
+  '@storybook/builder-vite@11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0))':
     dependencies:
-      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1)
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)
 
   '@storybook/global@5.0.0': {}
@@ -10688,7 +10688,7 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier@3.10.2: {}
+  prettier@3.10.3: {}
 
   probe-image-size@7.5.0(supports-color@8.1.1):
     dependencies:
@@ -11181,11 +11181,11 @@ snapshots:
 
   stdin-discarder@0.3.2: {}
 
-  storybook-addon-pseudo-states@11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)):
+  storybook-addon-pseudo-states@11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1)):
     dependencies:
-      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1)
 
-  storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1):
+  storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
@@ -11194,7 +11194,7 @@ snapshots:
       oxc-resolver: 11.21.2
     optionalDependencies:
       '@types/react': 19.3.3
-      prettier: 3.10.2
+      prettier: 3.10.3
     transitivePeerDependencies:
       - react
 
@@ -11236,7 +11236,7 @@ snapshots:
       is-plain-obj: 4.1.0
       json5: 2.2.3
       path-unified: 0.2.0
-      prettier: 3.10.2
+      prettier: 3.10.3
       tinycolor2: 1.6.0
 
   supports-color@7.2.0:
