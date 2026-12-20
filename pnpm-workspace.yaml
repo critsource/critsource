@@ -34,11 +34,11 @@ packages:
 # Catalogs
 catalogs:
   angular:
-    "@angular-devkit/architect": ~0.2203.1
-    "@angular-devkit/core": ~22.3.1
-    "@angular/build": ~22.3.1
+    "@angular-devkit/architect": ~0.2203.2
+    "@angular-devkit/core": ~22.3.2
+    "@angular/build": ~22.3.2
     "@angular/cdk": ~22.3.4
-    "@angular/cli": ~22.3.1
+    "@angular/cli": ~22.3.2
     "@angular/common": ~22.3.3
     "@angular/compiler": ~22.3.3
     "@angular/compiler-cli": ~22.3.3
@@ -47,7 +47,7 @@ catalogs:
     "@angular/platform-browser": ~22.3.3
     "@angular/platform-server": ~22.3.3
     "@angular/router": ~22.3.3
-    "@angular/ssr": ~22.3.1
+    "@angular/ssr": ~22.3.2
     ng-packagr: ~22.3.0
     rxjs: ~7.8.2
     sass: ~1.109.0
