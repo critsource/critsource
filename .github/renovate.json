@@ -101,6 +101,18 @@
             "groupName": "Angular"
         },
         {
+            "description": "Hold TypeScript to the versions Angular supports, which its packages declare as a peer range. Raise the limit in the pull request that updates Angular to a version with a wider range.",
+            "matchDatasources": ["npm"],
+            "matchPackageNames": ["typescript"],
+            "allowedVersions": "<6.1"
+        },
+        {
+            "description": "Hold Sass to the major version Angular builds with. Raise the limit in the pull request that updates Angular to a version that depends on the next major.",
+            "matchDatasources": ["npm"],
+            "matchPackageNames": ["sass"],
+            "allowedVersions": "<2"
+        },
+        {
             "description": "Wait for approval on the Dependency Dashboard before proposing a new major of Node.js or pnpm.",
             "matchDepTypes": ["devEngines.runtime", "devEngines.packageManager"],
             "matchUpdateTypes": ["major"],
