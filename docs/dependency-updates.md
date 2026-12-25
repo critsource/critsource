@@ -14,6 +14,12 @@ Every other update waits for a review: majors, minor updates of the base images 
 
 Renovate leaves the images the project publishes, `critsource/*`, alone, since their tags move with every push to `main`.
 
+## What waits for Angular
+
+The `allowedVersions` rules in `.github/renovate.json` limit which versions of TypeScript and Sass Renovate proposes: TypeScript stays within the peer range of `@angular/build` and `@angular/compiler-cli`, and Sass on the major version `@angular/build` depends on.
+
+The limits do not move by themselves. When an Angular update widens what it supports, raise them in the same pull request.
+
 ## Adding a dependency
 
 Every dependency from npm takes its version from a named catalog in [`pnpm-workspace.yaml`](../pnpm-workspace.yaml), the one of its tool family, such as `angular` or `eslint`. Add the version to that catalog, and reference it from the `package.json` of the project as `catalog:<name>`:
