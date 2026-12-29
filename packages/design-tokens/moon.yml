@@ -48,6 +48,8 @@ tasks:
             - "!src/**/*.spec.ts"
             - "/.editorconfig"
             - "/.prettierrc.json"
+            # The lockfile holds the versions of the Fontsource packages, so an update of one reruns the task.
+            - "/pnpm-lock.yaml"
             - project: "common"
               group: "sources"
         outputs:
@@ -69,6 +71,8 @@ tasks:
             - "!src/**/*.spec.ts"
             - "/.editorconfig"
             - "/.prettierrc.json"
+            # The lockfile holds the versions of the Fontsource packages, so an update of one reruns the task.
+            - "/pnpm-lock.yaml"
             - project: "common"
               group: "sources"
 
@@ -82,6 +86,8 @@ tasks:
             - "@group(tests)"
             - "tokens.json"
             - "css/tokens.css"
+            # The lockfile holds the versions of the Fontsource packages, so an update of one reruns the task.
+            - "/pnpm-lock.yaml"
 
     test-ci:
         command: "vitest run --reporter dot --reporter github-actions"
