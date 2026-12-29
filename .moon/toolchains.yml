@@ -2,12 +2,17 @@ $schema: "./cache/schemas/toolchains.json"
 
 # The toolchains set no version, so moon runs the Node.js and pnpm binaries that mise resolves from devEngines in package.json.
 javascript:
+    plugin: "registry://ghcr.io/titon/javascript_toolchain:1.3.2"
     packageManager: "pnpm"
 
     # package.json stays the source of truth for dependencies, so moon writes nothing back into it.
     syncPackageManagerField: false
     syncProjectWorkspaceDependencies: false
 
-node: {}
+# moon 2.6.10 still downloads its plugins from ghcr.io/moonrepo, which stopped working when the organization became
+# titon. Remove each plugin setting once moon defaults to the new address.
+node:
+    plugin: "registry://ghcr.io/titon/node_toolchain:1.0.5"
 
-pnpm: {}
+pnpm:
+    plugin: "registry://ghcr.io/titon/node_depman_toolchain:1.1.1"
