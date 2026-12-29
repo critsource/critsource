@@ -184,7 +184,7 @@ describe('buildFonts', () => {
 
     it('limits each face to the unicode-range of its subset', () => {
         expect(rules.find((rule) => rule.comment === 'Manrope, normal, latin')?.declarations).toContainEqual(
-            expect.stringMatching(/^unicode-range: U\+0000-00FF, /),
+            expect.stringMatching(/^unicode-range: U\+D, U\+20-7E, U\+A0-FF, /),
         );
     });
 
