@@ -39,7 +39,7 @@ runs:
         # so it writes only the job summary.
         - name: Report the moon tasks that ran
           if: success() || failure()
-          uses: moonrepo/run-report-action@bbe7e99bf2aca819ec660ec01fc59d84bdd492d6 # v1.10.0
+          uses: moonrepo/run-report-action@43c63c2b97214e37cc8dc146f01a239dc529623d # v2.0.0
           with:
               access-token: ${{ github.token }}
               skip-comment: ${{ github.event_name != 'pull_request' }}
