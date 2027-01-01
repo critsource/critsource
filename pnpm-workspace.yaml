@@ -72,9 +72,9 @@ catalogs:
     eslint-plugin-playwright: ~2.12.3
     typescript-eslint: ~8.79.0
   fontsource:
-    "@fontsource-variable/jetbrains-mono": ~6.0.0
+    "@fontsource-variable/jetbrains-mono": ~6.0.1
     "@fontsource-variable/manrope": ~6.0.0
-    "@fontsource-variable/source-sans-3": ~6.0.0
+    "@fontsource-variable/source-sans-3": ~6.0.1
   lefthook:
     lefthook: ~2.3.3
   markdownlint:
