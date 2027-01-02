@@ -43,7 +43,7 @@ function readScrollBehavior(): ScrollBehavior {
  * the selection changed. It scrolls only itself, never the page, and leaves the focus where it was.
  *
  * When the tabs do not fit, the list scrolls sideways, and shows a scroll button at each end that has more tabs past
- * it, over a fade of its tabs. The buttons are for the pointer alone: they stay out of the tab order and the
+ * it, over a fade of its tabs. Below the narrow breakpoint, the tabs wrap onto rows instead. The buttons are for the pointer alone: they stay out of the tab order and the
  * accessibility tree, and a press on one leaves the focus where it was. The list watches its size and its tabs in the
  * browser only, and shows no buttons during prerendering.
  */

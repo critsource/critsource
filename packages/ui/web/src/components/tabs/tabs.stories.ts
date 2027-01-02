@@ -86,6 +86,20 @@ export const Overflow: StoryObj<TabListComponent & { moreTabs: boolean }> = {
     }),
 };
 
+/**
+ * The tabs at 300 px, below the narrow breakpoint: they wrap onto rows rather than scroll. The docs page shows the story
+ * in an iframe of that width.
+ */
+export const Wrapped: Story = {
+    args: { selected: 0 },
+    globals: { viewport: { value: 'narrow', isRotated: false } },
+    parameters: {
+        viewport: {
+            options: { narrow: { name: '300 px', styles: { width: '300px', height: '640px' }, type: 'mobile' } },
+        },
+    },
+};
+
 /** The pointer over Stats: the tab fills its box, and its label turns to the default color. */
 export const Hover: Story = {
     args: { selected: 0 },

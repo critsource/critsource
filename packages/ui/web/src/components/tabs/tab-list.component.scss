@@ -1,3 +1,5 @@
+@use '@critsource/design-tokens/breakpoints.scss' as breakpoints;
+
 // The room the focus ring of a tab takes outside the tab.
 $ring-room: calc(var(--border-width-focus) + var(--focus-offset));
 
@@ -20,7 +22,8 @@ $cover-room: calc(#{$button-room} + var(--space-16));
         $ring-room / calc(100% - 2 * #{$ring-room}) var(--border-width-default) no-repeat;
 }
 
-// The tabs sit side by side. When they do not fit, they scroll sideways. The list draws no scrollbar, which would add
+// The tabs sit side by side. When they do not fit, they scroll sideways, from the narrow
+// breakpoint up. The list draws no scrollbar, which would add
 // to its height and cover the divider: a swipe, Shift with the mouse wheel, the scroll buttons, or the keys that move
 // between the tabs scroll it.
 .tabs {
@@ -40,6 +43,14 @@ $cover-room: calc(#{$button-room} + var(--space-16));
     // reaches scrolls into view with its ring.
     padding: $ring-room;
     scroll-padding-inline: $ring-room;
+}
+
+// Below the narrow breakpoint, which a phone reaches once the reader enlarges the text, a scroll button and its fade would
+// cover most of the list, so the tabs wrap onto rows instead.
+@media (width < breakpoints.$breakpoint-narrow) {
+    .tabs {
+        flex-wrap: wrap;
+    }
 }
 
 // A scroll button shows at each end that has more tabs. The tabs fade out before they reach it and hide under it, ring

@@ -36,6 +36,15 @@ When the tabs do not fit, the tab list scrolls sideways. It draws no scrollbar, 
 
 <Canvas of={TabsStories.Overflow} />
 
+Below the narrow breakpoint, `$breakpoint-narrow` from `@critsource/design-tokens/breakpoints.scss`, the tabs wrap onto rows instead, in the same order. That is a window narrower than 320 px at the default font size, and narrower than 640 px with the font size at 200%, where a scroll button and its fade would cover most of the list. A label wider than the list wraps too, and its tab grows with it.
+
+{/* The viewport of a story sizes only its own view, so the box gives the iframe of the docs page the width of the story,
+    plus 1 px for the border of the Canvas on each side. */}
+
+<div style={{ maxInlineSize: '302px' }}>
+    <Canvas of={TabsStories.Wrapped} story={{ inline: false, height: '12rem' }} />
+</div>
+
 A list that scrolls clips what it draws outside its box, so the tab list reaches 4 px past its container on each side, the room of the focus ring of a tab, and pads that room back. It still takes the height of a tab in the page. Leave that room unclipped around the tab list, so the focus ring shows whole.
 
 ### Selected tab in view
@@ -93,7 +102,7 @@ A key pressed with Alt, Ctrl, or Meta stays with the browser, so Alt with the le
 
 The tab list, each tab, and each panel take the `tablist`, `tab`, and `tabpanel` roles. The selected tab carries `aria-selected="true"`, each tab points at its panel through `aria-controls`, and each panel takes its name from its tab through `aria-labelledby`. Only the selected tab is in the tab order, and the panel follows it, so Tab moves from the tab list into the panel, which draws the focus ring outside itself as the tabs do.
 
-Each tab is 44 px tall, the minimum target size, and is a `<button type="button">`, so it submits no form it sits in.
+Each tab is at least 44 px tall, the minimum target size, and is a `<button type="button">`, so it submits no form it sits in.
 
 ## Testing
 
