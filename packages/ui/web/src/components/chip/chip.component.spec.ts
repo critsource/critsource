@@ -46,6 +46,19 @@ describe('ChipComponent', () => {
     })
     class DefaultHostComponent {}
 
+    /** A chip with a label too long for its container, which is 100 px wide. */
+    @Component({
+        template: `<div style="width: 100px"><dma-chip>In early development</dma-chip></div>`,
+        imports: [ChipComponent],
+    })
+    class LongHostComponent {}
+
+    const { innerWidth, innerHeight } = window;
+
+    afterEach(async () => {
+        await page.viewport(innerWidth, innerHeight);
+    });
+
     async function setupTest(kind: ChipKind) {
         const { fixture, harness } = await setupTestEnvironment({ host: ChipHostComponent, harness: ChipHarness });
 
@@ -88,5 +101,19 @@ describe('ChipComponent', () => {
         const { harness } = await setupTest('unknown' as ChipKind);
 
         expect(await harness.getLook()).toEqual(readLooks().neutral);
+    });
+
+    it('should keep a label too long for its container on one line from 320 px up', async () => {
+        await page.viewport(320, 640);
+        const { harness } = await setupTestEnvironment({ host: LongHostComponent, harness: ChipHarness });
+
+        expect((await harness.getSize()).width).toBeGreaterThan(100);
+    });
+
+    it('should wrap a label too long for its container below 320 px', async () => {
+        await page.viewport(319, 640);
+        const { harness } = await setupTestEnvironment({ host: LongHostComponent, harness: ChipHarness });
+
+        expect((await harness.getSize()).width).toBeLessThanOrEqual(100);
     });
 });

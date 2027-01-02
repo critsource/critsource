@@ -21,6 +21,10 @@ Chip is an element that projects its label. It is a label, not a control: it emi
 
 <Canvas of={ChipStories.Examples} />
 
+## Width
+
+A chip keeps its label on one line. Below the narrow breakpoint, `$breakpoint-narrow` from `@critsource/design-tokens/breakpoints.scss`, a label too long for its container wraps instead, and the chip draws smaller corners that clear the text.
+
 ## Kind
 
 `kind` picks how the chip looks, and an unknown value draws the default.
@@ -51,4 +55,4 @@ The projected text carries the meaning, so color is never the only cue: give eve
 
 ## Testing
 
-`ChipHarness` from `@critsource/ui-web/testing` reads a chip in a test: its text, its look, and whether it has focus.
+`ChipHarness` from `@critsource/ui-web/testing` reads a chip in a test: its text, its look, its size, and whether it has focus.
