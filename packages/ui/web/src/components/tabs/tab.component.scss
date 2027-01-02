@@ -1,3 +1,4 @@
+@use '@critsource/design-tokens/breakpoints.scss' as breakpoints;
 @use '@critsource/design-tokens/typography.scss' as *;
 
 // A tab is as wide as its label, as tall as the minimum target size, and drops the look of the native button.
@@ -18,6 +19,17 @@
     white-space: nowrap;
     cursor: pointer;
     @include typography(nav);
+}
+
+// Below the narrow breakpoint, where the tab list wraps its tabs onto rows, a label wider than the list wraps too, and the
+// tab grows with it.
+@media (width < breakpoints.$breakpoint-narrow) {
+    :host {
+        max-inline-size: 100%;
+        height: auto;
+        min-height: var(--size-target-min);
+        white-space: normal;
+    }
 }
 
 // The indicator of the selected tab lies along its bottom edge, as wide as the tab, over the divider of the list.

@@ -33,8 +33,8 @@
 
 // The chips of Penpot are bigger than the label chip of the design system: space.12 by space.16 of padding below the
 // desktop breakpoint and space.12 by space.20 from it up, the small radius, and the nav typography. The chip draws a
-// border of the default width, so the padding leaves room for it. The chip keeps its text on one line; these chips wrap
-// it instead, so a larger root font size wraps a chip's text rather than clipping it.
+// border of the default width, so the padding leaves room for it. From the narrow breakpoint up, the chip keeps its text on one line;
+// these chips wrap it at every width, so a larger root font size wraps a chip's text rather than clipping it.
 .tool,
 .result {
     padding: calc(var(--space-12) - var(--border-width-default)) calc(var(--space-16) - var(--border-width-default));

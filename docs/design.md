@@ -75,7 +75,7 @@ The Tablet theme enables `viewport/mobile` and `viewport/tablet` together, and T
 
 The header, every Section, and the footer put their content in one page column, at most `--size-content-max` (1200 px) wide and centered, with the `page-column` mixin of [`page-column.scss`](../packages/ui/web/src/components/page-column.scss) in `ui-web`. Each keeps `space.page-inline` as its inline padding, so up to 1440 px the column fills the space inside that padding, and the Viewport themes alone set the layout. Above 1440 px, the backgrounds and the header's bottom border still fill the page, while the content of every band lines up in the column. No Viewport theme is specific to those widths: Desktop still applies, and the column follows from `--size-content-max`.
 
-No custom property can appear in a media query, so a component style that needs a breakpoint imports it from the Sass partial, which holds `$breakpoint-tablet` and `$breakpoint-desktop`:
+No custom property can appear in a media query, so a component style that needs a breakpoint imports it from the Sass partial, which holds `$breakpoint-narrow`, `$breakpoint-tablet`, and `$breakpoint-desktop`:
 
 ```scss
 @use '@critsource/design-tokens/breakpoints.scss' as breakpoints;
@@ -85,9 +85,11 @@ No custom property can appear in a media query, so a component style that needs 
 }
 ```
 
-A script that follows a breakpoint, such as a `matchMedia()` query, imports `tabletBreakpoint` or `desktopBreakpoint` from `@critsource/design-tokens/breakpoints` instead.
+A script that follows a breakpoint, such as a `matchMedia()` query, imports `narrowBreakpoint`, `tabletBreakpoint`, or `desktopBreakpoint` from `@critsource/design-tokens/breakpoints` instead.
 
-The breakpoints are `37.5em` and `64em` rather than `600px` and `1024px`, since an `em` in a media query follows the reader's font size setting. A reader who enlarges the text keeps the Mobile layout up to a wider window, as the `rem` sizes grow with it. [`src/breakpoints.ts`](../packages/design-tokens/src/breakpoints.ts) holds the values, and the build writes them to both the media queries and the partial.
+The tablet and desktop breakpoints are `37.5em` and `64em` rather than `600px` and `1024px`, since an `em` in a media query follows the reader's font size setting. A reader who enlarges the text keeps the Mobile layout up to a wider window, as the `rem` sizes grow with it. [`src/breakpoints.ts`](../packages/design-tokens/src/breakpoints.ts) holds the values, and the build writes them to the partial, and the tablet and desktop ones to the media queries of `tokens.css` too.
+
+The narrow breakpoint, `20em`, belongs to no Viewport theme. Below it, a component gives up room to keep its text readable, such as by wrapping the tabs of a tab list. At the default font size, that is a window narrower than 320 px. With the font size at 200%, it is one narrower than 640 px, which includes every phone held upright. Penpot draws no design for it.
 
 ## Fonts
 

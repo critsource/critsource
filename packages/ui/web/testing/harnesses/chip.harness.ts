@@ -27,6 +27,13 @@ export class ChipHarness extends ComponentHarness {
         return { background, borderColor, color };
     }
 
+    /** The size of the chip, in pixels. */
+    public async getSize(): Promise<{ width: number; height: number }> {
+        const { width, height } = await (await this.host()).getDimensions();
+
+        return { width, height };
+    }
+
     /** Whether the chip has focus, which it never takes, since it is not a control. */
     public async isFocused(): Promise<boolean> {
         return await (await this.host()).isFocused();

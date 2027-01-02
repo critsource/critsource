@@ -736,6 +736,51 @@ describe('Tabs', () => {
         throw new Error('Every tab shows clear of the scroll buttons.');
     }
 
+    describe('below the narrow breakpoint', () => {
+        const { innerWidth, innerHeight } = window;
+
+        afterEach(async () => {
+            await page.viewport(innerWidth, innerHeight);
+        });
+
+        it('should wrap the tabs that do not fit onto rows below 320 px, rather than scroll', async () => {
+            await page.viewport(319, 640);
+            const { harness } = await setupTestEnvironment({ host: OverflowTestComponent, harness: TabListHarness });
+
+            expect(await harness.isScrollable()).toBe(false);
+            expect(await harness.getScrollButtonEdges()).toEqual([]);
+            expect(await Promise.all(LABELS.map((label) => harness.isTabInView(label)))).toEqual([true, true, true]);
+            expect(await harness.getSize()).toEqual({ width: 160, height: 88 });
+        });
+
+        it('should wrap a label wider than the list, in a tab that grows with it', async () => {
+            await page.viewport(319, 640);
+            const { fixture, harness } = await setupTestEnvironment({
+                host: ChangingTestComponent,
+                harness: TabListHarness,
+            });
+            fixture.componentInstance.firstLabel.set(
+                'The class, the level, and the background of the character, and every feature they bring',
+            );
+            TestBed.tick();
+
+            const [first, second] = await harness.getTabs();
+
+            expect(await harness.isScrollable()).toBe(false);
+            expect((await first?.getSize())?.width).toBe(320);
+            expect((await first?.getSize())?.height).toBeGreaterThan(44);
+            expect((await second?.getSize())?.height).toBe(44);
+        });
+
+        it('should still scroll the tabs that do not fit at 320 px', async () => {
+            await page.viewport(320, 640);
+            const { harness } = await setupTestEnvironment({ host: OverflowTestComponent, harness: TabListHarness });
+
+            expect(await harness.isScrollable()).toBe(true);
+            expect(await harness.getSize()).toEqual({ width: 160, height: 44 });
+        });
+    });
+
     describe('overflow', () => {
         it('should fade neither end while the tabs fit', async () => {
             const { harness } = await setupTest();

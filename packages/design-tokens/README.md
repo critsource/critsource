@@ -2,21 +2,21 @@
 
 The design tokens of Critsource, which the [design system](../../docs/design.md) in Penpot holds: the colors, sizes, type, and shadows that every component and theme reads. [ADR 0001](../../docs/adr/0001-ui-and-token-packages.md) records why the tokens live in a package of their own.
 
-`tokens.json` is the single-file token export of the Design system file, committed as Penpot writes it. Change a token in Penpot and export it again, as [Design tokens](../../docs/design.md#design-tokens) describes, rather than editing the file. [`src/fonts.ts`](src/fonts.ts) configures the fonts, and [`src/breakpoints.ts`](src/breakpoints.ts) the tablet and desktop breakpoints. The [`build`](#tasks) task generates the files that the package exports from these three. [ADR 0006](../../docs/adr/0006-design-token-pipeline.md) records how the pipeline works and why, [ADR 0008](../../docs/adr/0008-theme-mapping.md) and [ADR 0014](../../docs/adr/0014-tablet-page-margin.md) how the themes switch, and [ADR 0010](../../docs/adr/0010-font-loading.md) how the app loads its fonts.
+`tokens.json` is the single-file token export of the Design system file, committed as Penpot writes it. Change a token in Penpot and export it again, as [Design tokens](../../docs/design.md#design-tokens) describes, rather than editing the file. [`src/fonts.ts`](src/fonts.ts) configures the fonts, and [`src/breakpoints.ts`](src/breakpoints.ts) the narrow, tablet, and desktop breakpoints. The [`build`](#tasks) task generates the files that the package exports from these three. [ADR 0006](../../docs/adr/0006-design-token-pipeline.md) records how the pipeline works and why, [ADR 0008](../../docs/adr/0008-theme-mapping.md) and [ADR 0014](../../docs/adr/0014-tablet-page-margin.md) how the themes switch, and [ADR 0010](../../docs/adr/0010-font-loading.md) how the app loads its fonts.
 
 ## Using the package
 
 Add the package to the `dependencies` of a project. It exports the seven files below. `build` generates the CSS files and `breakpoints.scss`, and the repository commits them, so a project reads them without running the task. `typography.scss`, `narrow-bar.scss`, and the catalog are written by hand:
 
-| Export                                       | Holds                                                                                       |
-|:---------------------------------------------|:--------------------------------------------------------------------------------------------|
-| `@critsource/design-tokens/tokens.css`       | The CSS custom properties of the tokens, as [The CSS](#the-css) describes.                  |
-| `@critsource/design-tokens/fonts.css`        | The `@font-face` rules of the fonts, as [The fonts](#the-fonts) describes.                  |
-| `@critsource/design-tokens/breakpoints.scss` | The breakpoints, as the Sass variables `$breakpoint-tablet` and `$breakpoint-desktop`.      |
-| `@critsource/design-tokens/breakpoints`      | The breakpoints, as the constants `tabletBreakpoint` and `desktopBreakpoint`, for a script. |
-| `@critsource/design-tokens/typography.scss`  | The `typography($name)` mixin, as [The Sass](#the-sass) describes.                          |
-| `@critsource/design-tokens/narrow-bar.scss`  | The `narrow-bar-button()` mixin, as [The Sass](#the-sass) describes.                        |
-| `@critsource/design-tokens/catalog`          | Every token with its custom property and values, as [The catalog](#the-catalog) describes.  |
+| Export                                       | Holds                                                                                                            |
+|:---------------------------------------------|:-----------------------------------------------------------------------------------------------------------------|
+| `@critsource/design-tokens/tokens.css`       | The CSS custom properties of the tokens, as [The CSS](#the-css) describes.                                       |
+| `@critsource/design-tokens/fonts.css`        | The `@font-face` rules of the fonts, as [The fonts](#the-fonts) describes.                                       |
+| `@critsource/design-tokens/breakpoints.scss` | The breakpoints, as the Sass variables `$breakpoint-narrow`, `$breakpoint-tablet`, and `$breakpoint-desktop`.    |
+| `@critsource/design-tokens/breakpoints`      | The breakpoints, as the constants `narrowBreakpoint`, `tabletBreakpoint`, and `desktopBreakpoint`, for a script. |
+| `@critsource/design-tokens/typography.scss`  | The `typography($name)` mixin, as [The Sass](#the-sass) describes.                                               |
+| `@critsource/design-tokens/narrow-bar.scss`  | The `narrow-bar-button()` mixin, as [The Sass](#the-sass) describes.                                             |
+| `@critsource/design-tokens/catalog`          | Every token with its custom property and values, as [The catalog](#the-catalog) describes.                       |
 
 An Angular project loads both CSS files for the whole page through the `styles` option of each builder in `angular.json` that renders it, as [`apps/web/angular.json`](../../apps/web/angular.json) does for `build` and [`packages/ui/web/angular.json`](../ui/web/angular.json) for Storybook:
 
@@ -119,12 +119,12 @@ The pages of `Foundations` in Storybook read the catalog, as [Storybook](../ui/w
 
 | Task        | Command                                                                                                   | Runs in CI | Cached |
 |:------------|:----------------------------------------------------------------------------------------------------------|:----------:|:------:|
-| `build`     | `node src/main.ts`                                                                                        | no         | yes    |
-| `check`     | `node src/main.ts --check`                                                                                | yes        | yes    |
-| `test`      | `vitest`                                                                                                  | no         | no     |
-| `test-ci`   | `vitest run --reporter dot --reporter github-actions`                                                     | yes        | yes    |
-| `typecheck` | `tsc --project tsconfig.lib.json && tsc --project tsconfig.spec.json && tsc --project tsconfig.node.json` | yes        | yes    |
-| `lint`      | `eslint . --max-warnings 0`                                                                               | yes        | yes    |
+| `build`     | `node src/main.ts`                                                                                        |     no     |  yes   |
+| `check`     | `node src/main.ts --check`                                                                                |    yes     |  yes   |
+| `test`      | `vitest`                                                                                                  |     no     |   no   |
+| `test-ci`   | `vitest run --reporter dot --reporter github-actions`                                                     |    yes     |  yes   |
+| `typecheck` | `tsc --project tsconfig.lib.json && tsc --project tsconfig.spec.json && tsc --project tsconfig.node.json` |    yes     |  yes   |
+| `lint`      | `eslint . --max-warnings 0`                                                                               |    yes     |  yes   |
 
 Generate the files that the package exports. Run it after each export, each change to the fonts or the breakpoints, and each update of a Fontsource package, and commit the files it writes:
 
