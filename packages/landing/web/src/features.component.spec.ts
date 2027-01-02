@@ -352,6 +352,53 @@ describe('FeaturesComponent', () => {
         });
     });
 
+    // At 160 px, the page has the room in `rem` that it has at 320 px with the font size at 200%.
+    describe('below the narrow breakpoint', () => {
+        beforeEach(async () => {
+            await page.viewport(160, 640);
+        });
+
+        it('should pad each group 12 px at the sides', async () => {
+            const { harness } = await setupTest();
+
+            for (const group of await harness.getGroups()) {
+                const [box, list] = await Promise.all([group.getBox(), group.getListBox()]);
+
+                expect(list.left - box.left).toBeCloseTo(12);
+                expect(list.width).toBeCloseTo(box.width - 24);
+            }
+        });
+
+        it('should pad each preview 8 px, with its parts 12 px apart', async () => {
+            const { harness } = await setupTest();
+
+            const spacings = await Promise.all((await getPreviews(harness)).map((preview) => preview.getSpacing()));
+
+            expect(spacings).toEqual(Array(3).fill({ paddingBlock: 8, paddingInline: 8, gap: 12 }));
+        });
+
+        it('should wrap the DM chip under the text of its item, which stays beside its bullet', async () => {
+            // Wide enough for the chip to fit beside the longest word of the text.
+            await page.viewport(300, 640);
+            const { harness } = await setupTest();
+
+            const { item, text, chip } = await getDmBoxes(harness);
+
+            expect(text.top).toBe(item.top);
+            expect(text.left).toBeGreaterThan(item.left);
+            expect(chip.top - (text.top + text.height)).toBeCloseTo(8);
+        });
+
+        it('should wrap the Concept chip 8 px under a context line that fills the preview', async () => {
+            const { harness } = await setupTest();
+            const [, play] = await getPreviews(harness);
+
+            const { context, concept } = await play.getHeaderBoxes();
+
+            expect(concept.top - (context.top + context.height)).toBeCloseTo(8);
+        });
+    });
+
     describe('on wide screens', () => {
         beforeEach(async () => {
             await page.viewport(1440, 900);

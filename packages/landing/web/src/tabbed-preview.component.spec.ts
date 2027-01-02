@@ -77,6 +77,13 @@ describe('TabbedPreviewComponent', () => {
     })
     class TestComponent {}
 
+    /** The preview in text that breaks anywhere, as the landing page sets it below the narrow breakpoint. */
+    @Component({
+        template: `<div style="overflow-wrap: anywhere"><dma-tabbed-preview /></div>`,
+        imports: [TabbedPreviewComponent],
+    })
+    class NarrowTestComponent {}
+
     async function setupTest() {
         const { harness } = await setupTestEnvironment({ host: TestComponent, harness: TabbedPreviewHarness });
 
@@ -198,6 +205,61 @@ describe('TabbedPreviewComponent', () => {
             expect(heights).toEqual([heights[0], heights[0], heights[0]]);
         },
     );
+
+    // At 120 px, the preview has the room in `rem` that the hero leaves it at 320 px with the font size at 200%.
+    describe('below the narrow breakpoint', () => {
+        async function setupNarrowTest() {
+            const { harness } = await setupTestEnvironment({
+                host: NarrowTestComponent,
+                harness: TabbedPreviewHarness,
+            });
+
+            return { harness };
+        }
+
+        beforeEach(async () => {
+            await page.viewport(120, 640);
+        });
+
+        it.each(PANELS)('should fit the parts of $tab inside paddings of 8 px', async ({ tab }) => {
+            const { harness } = await setupNarrowTest();
+
+            await userEvent.click(page.getByRole('tab', { name: tab }));
+            const shown = await harness.getShownPanel();
+            const [preview, panel, { highlight, inset }, insetPadding] = await Promise.all([
+                harness.getBox(),
+                shown.getBox(),
+                shown.getPartBoxes(),
+                shown.getInsetPadding(),
+            ]);
+
+            expect(preview.width).toBe(120);
+            expect(panel.left - preview.left).toBeCloseTo(8);
+            expect(panel.width).toBeCloseTo(104);
+            expect(inset.left - panel.left).toBeCloseTo(8);
+            expect(inset.width).toBeCloseTo(88);
+            expect(insetPadding).toBe(8);
+            expect(highlight.width).toBeLessThanOrEqual(88);
+            for (const row of await shown.getRows()) {
+                const boxes = await row.getBoxes();
+
+                expect(boxes.row.width).toBeCloseTo(88);
+                expect(boxes.name.left - boxes.row.left).toBeCloseTo(8);
+                expect(boxes.name.width).toBeLessThanOrEqual(72);
+            }
+        });
+
+        it('should wrap the Concept chip and the number of a row under the text beside them', async () => {
+            const { harness } = await setupNarrowTest();
+            const panel = await harness.getShownPanel();
+
+            const { context, concept } = await panel.getPartBoxes();
+            const boxes = await (await panel.getRows())[0]?.getBoxes();
+
+            expect(concept.top).toBeGreaterThanOrEqual(context.top + context.height);
+            expect(boxes?.value.top).toBeGreaterThanOrEqual((boxes?.name.top ?? 0) + (boxes?.name.height ?? 0));
+        });
+    });
 
     it.each(['dark', 'light'])('should draw the preview and its panel in the colors of the %s theme', async (theme) => {
         document.documentElement.dataset['theme'] = theme;

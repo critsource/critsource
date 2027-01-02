@@ -72,6 +72,11 @@ export class LandingPageHarness extends ComponentHarness {
         return { color, fontSize };
     }
 
+    /** Whether the page hyphenates words, where the browser can: `auto` when it does, `manual` when it doesn't. */
+    public async getHyphens(): Promise<string> {
+        return await (await this.host()).getCssValue('hyphens');
+    }
+
     /** The distance in pixels from the bottom of the calls to action to the top of the hint under them. */
     public async getHintOffset(): Promise<number> {
         const [callsToAction, hint] = await Promise.all([

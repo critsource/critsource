@@ -258,6 +258,27 @@ describe('LandingPage', () => {
         });
     });
 
+    it.each([
+        { width: 319, hyphens: 'auto' },
+        { width: 320, hyphens: 'manual' },
+    ])('should set its hyphens to $hyphens at $width px wide', async ({ width, hyphens }) => {
+        await page.viewport(width, 640);
+        const { harness } = await setupTest();
+
+        expect(await harness.getHyphens()).toBe(hyphens);
+    });
+
+    // At 160 px, the page has the room in `rem` that it has at 320 px with the font size at 200%.
+    it('should break the words of the hero that are wider than the page below the narrow breakpoint', async () => {
+        await page.viewport(160, 640);
+        const { harness } = await setupTest();
+
+        const [text, preview] = await Promise.all([harness.getTextBox(), (await harness.getPreview()).getBox()]);
+
+        expect(text.width).toBe(120);
+        expect(preview.width).toBe(120);
+    });
+
     describe('on wide screens', () => {
         beforeEach(async () => {
             await page.viewport(1440, 900);

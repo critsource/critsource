@@ -180,6 +180,16 @@ describe('GetInvolvedComponent', () => {
         });
     });
 
+    it('should pad the cards 12 px at the sides below the narrow breakpoint', async () => {
+        await page.viewport(160, 640);
+        const { harness } = await setupTest();
+
+        const { card, button } = await getFollowBoxes(harness);
+
+        expect(button.left - card.left).toBeCloseTo(12);
+        expect(button.width).toBeCloseTo(card.width - 24);
+    });
+
     describe('on wide screens', () => {
         beforeEach(async () => {
             await page.viewport(1440, 900);
