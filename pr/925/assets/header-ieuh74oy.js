@@ -1,0 +1,30 @@
+import{n}from"./rolldown-runtime-Cn6zMrT5.js";import{M as t,N as e,c,n as u,s,x as o}from"./blocks-DEIg3b0J.js";import{a,i,n as l,r,t as d}from"./header.stories-Cslg1Vix.js";function _createMdxContent(n){let t={code:`code`,h1:`h1`,h2:`h2`,p:`p`,pre:`pre`,...e(),...n.components};return f.jsxs(f.Fragment,{children:[f.jsx(s,{of:i}),`
+`,f.jsx(t.h1,{id:`header`,children:`Header`}),`
+`,f.jsx(t.p,{children:`The bar at the top of every page. It is the Header component of the design system in Penpot. From the desktop breakpoint up, it holds the link home, the nav links, the GitHub button, and the Theme picker:`}),`
+`,f.jsx(u,{of:d}),`
+`,f.jsx(t.p,{children:`Below the breakpoint, it holds the link home and the Menu button, which opens Mobile menu:`}),`
+`,f.jsx(u,{of:l}),`
+`,f.jsx(t.h2,{id:`placing-a-header`,children:`Placing a header`}),`
+`,f.jsxs(t.p,{children:[`Header is an attribute on `,f.jsx(t.code,{children:`<header>`}),`, so it is the banner of the page. Project the link home around a small logo, the nav links, and a quiet GitHub button, and open Mobile menu when the header emits `,f.jsx(t.code,{children:`menuPressed`}),`:`]}),`
+`,f.jsx(t.pre,{children:f.jsx(t.code,{className:`language-html`,children:`<header dma-header (menuPressed)="mobileMenu.showModal()">
+    <a routerLink="/"><dma-logo size="small" /></a>
+    <a dma-nav-link routerLink="/compendium" aria-current="page">Compendium</a>
+    <a dma-nav-link routerLink="/characters">Characters</a>
+    <a dma-nav-link routerLink="/campaigns">Campaigns</a>
+    <a dma-button kind="quiet" href="https://github.com/critsource/critsource"><dma-icon-github />GitHub</a>
+</header>
+`})}),`
+`,f.jsxs(t.p,{children:[`The header places each child by its selector: an `,f.jsx(t.code,{children:`a[dma-nav-link]`}),` in its nav, an `,f.jsx(t.code,{children:`a[dma-button]`}),` at the end, and anything else, the link home, at the start. It draws the Theme picker and the Menu button itself. The header fills the width of the page, and keeps the inline padding of the page, from `,f.jsx(t.code,{children:`--space-page-inline`}),`. Its parts sit in the page column of Section, at most 1200 px wide and centered, so above 1440 px the link home lines up with the content of the page while the background and the bottom border still fill the width.`]}),`
+`,f.jsx(t.h2,{id:`layouts`,children:`Layouts`}),`
+`,f.jsxs(t.p,{children:[`The layout follows the viewport, and switches at the desktop breakpoint, `,f.jsx(t.code,{children:`$breakpoint-desktop`}),` from `,f.jsx(t.code,{children:`@critsource/design-tokens/breakpoints.scss`}),`. Each layout hides the parts of the other, which also hides them from assistive technology. Below the breakpoint, Mobile menu holds the nav links, the GitHub button, and the Theme picker.`]}),`
+`,f.jsxs(t.p,{children:[`The header keeps at least 16 px between the link home and the Menu button. The header is a size container: when it has less than 16.5rem (264 px) inside its padding, which a viewport narrower than 304 px gives, the Menu button shows its icon alone, as a square of 44 px. Close in Mobile menu switches at the same width, since both use the `,f.jsx(t.code,{children:`narrow-bar-button()`}),` mixin of `,f.jsx(t.code,{children:`@critsource/design-tokens/narrow-bar.scss`}),`, so the bar keeps its look when the menu opens. The header supports viewports from 280 px up:`]}),`
+`,f.jsx(u,{of:r,story:{inline:!1,height:`120px`}}),`
+`,f.jsx(t.h2,{id:`focus`,children:`Focus`}),`
+`,f.jsx(t.p,{children:`The link home takes the size of the logo, and draws the focus ring of Link when it has keyboard focus, since Penpot draws no focus state for it. The nav links, the buttons, and the Theme picker draw their own focus states.`}),`
+`,f.jsx(t.h2,{id:`accessibility`,children:`Accessibility`}),`
+`,f.jsx(t.p,{children:`The header is the banner landmark of the page. The link home takes its name, "Critsource", from the logo. The nav links sit in a navigation landmark named "Main". The Theme picker saves the choice of the reader itself, as it does wherever it sits.`}),`
+`,f.jsxs(t.p,{children:[`The Menu button is named by its label, and sets `,f.jsx(t.code,{children:`aria-haspopup="dialog"`}),`, since Mobile menu is a modal dialog. It is 44 px tall, the minimum target size. When it shows its icon alone, its label stays in the page for assistive technology, so its name stays "Menu".`]}),`
+`,f.jsxs(t.p,{children:[`The Menu button focuses itself when pressed, before the header emits `,f.jsx(t.code,{children:`menuPressed`}),`. Safari doesn't focus a button that the reader clicks or taps, so without it Mobile menu has no focus to return to when it closes. Mobile menu leaves the focus return to the browser.`]}),`
+`,f.jsx(t.h2,{id:`testing`,children:`Testing`}),`
+`,f.jsxs(t.p,{children:[f.jsx(t.code,{children:`HeaderHarness`}),` from `,f.jsx(t.code,{children:`@critsource/ui-web/testing`}),` reads a header in a test: its look and size, the logo in its link home, the `,f.jsx(t.code,{children:`NavLinkHarness`}),` of each nav link, the `,f.jsx(t.code,{children:`ButtonHarness`}),` of the GitHub button and of the Menu button, the `,f.jsx(t.code,{children:`ThemePickerHarness`}),` of its Theme picker, which parts the current layout shows, how far each part sits from the edges of the header, the space between the link home and the Menu button, whether the Menu button shows its label, and the focus ring of the link home. `,f.jsx(t.code,{children:`pressMenu()`}),` presses the Menu button.`]}),`
+`,f.jsxs(t.p,{children:[`A spec that renders a header provides a storage with `,f.jsx(t.code,{children:`provideBrowserStorage`}),`, so the Theme picker saves no choice in `,f.jsx(t.code,{children:`localStorage`}),`.`]})]})}function MDXContent(n={}){let{wrapper:t}={...e(),...n.components};return t?f.jsx(t,{...n,children:f.jsx(_createMdxContent,{...n})}):_createMdxContent(n)}var f;function init_header(){return(init_header=n((()=>{f=o(),t(),c(),a()})))()}init_header();export{MDXContent as default};

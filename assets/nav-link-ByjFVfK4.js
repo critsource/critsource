@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Cn6zMrT5.js";import{a as t,n as e}from"./nav-link.component-h4t92Kzp.js";function init_nav_link(){return(init_nav_link=n((()=>{e(),t()})))()}export{init_nav_link as t};

@@ -1,0 +1,93 @@
+{
+  "components": {
+    "patterns-on-this-page": {
+      "id": "patterns-on-this-page",
+      "path": "./src/components/on-this-page/on-this-page.stories.ts",
+      "name": "OnThisPageLinkComponent",
+      "description": "A link to a section of the page in On this page, drawn on the `<a>` it is placed on. Whoever places it sets `href` to\nthe id of the heading of the section, such as `#your-rights`, and the link renders it as the path of the page plus\nthat hash, such as `/privacy#your-rights`, so the link works without JavaScript and when opened in a new tab. The nav\nsets `aria-current=\"location\"` on the link of the section in view.",
+      "jsDocTags": {},
+      "argTypes": {
+        "pageHref": {
+          "name": "pageHref",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "Signal<string>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "href": {
+          "name": "href",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {}
+          }
+        },
+        "goToSection": {
+          "name": "goToSection",
+          "description": "Scrolls the heading that `href` names into view and moves focus to it, rather than following the link. The\naddress becomes the path of the page with the hash, so the section stays linkable. When that adds an entry to\nthe history, Back returns to where the reader was before the click. When the heading can't take focus by itself,\nit gets `tabindex=\"-1\"` and the mark that draws its focus ring until it loses focus. A heading with a `tabindex`\nof its own keeps its own focus style. A click with a modifier key or another button stays with the browser, such\nas Ctrl+click (Cmd+click on macOS) for a new tab.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(event: MouseEvent) => void"
+            },
+            "defaultValue": {}
+          }
+        }
+      },
+      "apiDescription": "## Inputs\n\n```\nexport type OnThisPageLinkComponentInputs = {\n  href: string;\n}\n```",
+      "angularComponentMeta": {
+        "name": "OnThisPageLinkComponent",
+        "selector": "a[dma-on-this-page-link]",
+        "standalone": true,
+        "inputs": [
+          "href"
+        ],
+        "outputs": [],
+        "enums": []
+      },
+      "renderer": "angular",
+      "subcomponents": {
+        "OnThisPageComponent": {
+          "name": "OnThisPageComponent",
+          "description": "Links to the sections of a long text page, drawn on the `<nav>` it is placed on. Whoever places it projects one\n`<li>` per section, each holding an `a[dma-on-this-page-link]` to the id of the heading of its section, and the nav\nputs the items in a list of its own, under its title. The title names the nav through `aria-labelledby`, so\nassistive technology announces it as the On this page navigation.\n\nThe nav marks the link of the section in view with `aria-current=\"location\"`: the section that the hash of the\naddress links to while its heading is in the top third of the viewport, or anywhere in the viewport at the end of the\npage, such as after the reader follows its link or goes Back to it from another page. Otherwise, it marks the last\nsection whose heading has reached the top third, or the first section before the reader reaches it. The hash comes\nfirst since the heading after a short section can sit in the top third too, and the end of the page can keep the\nheading of a last section below it. The nav never marks a link whose heading is missing from the page. It watches the\nheadings, the address, and the end of the page once it has rendered in the browser, so it renders on the server with\nno link marked. A heading counts as reached once the document scrolls it up, so the page scrolls the document rather\nthan a container of its own.\n\nThe nav fills the column the page gives it. From the desktop breakpoint up, it shows its title over the links, and\nsticks near the top of the viewport while the article beside it scrolls. Below it, the links sit in a closed\nDisclosure, whose summary shows the title. The same links serve both layouts, since content projects only once, so\nCSS switches between them with no script, and the nav renders the same on the server.\n\nThe styles reach the summary and the panel of the Disclosure, which emulated encapsulation leaves out, so the\ncomponent turns encapsulation off and scopes every rule to its own selector instead.",
+          "jsDocTags": {},
+          "argTypes": {
+            "titleId": {
+              "name": "titleId",
+              "description": "The id of the title, which names the nav.",
+              "type": {
+                "name": "string"
+              },
+              "table": {
+                "category": "properties",
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {}
+              }
+            }
+          },
+          "path": "./src/components/on-this-page/on-this-page.component.ts",
+          "renderer": "angular"
+        }
+      }
+    }
+  }
+}

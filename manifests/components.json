@@ -1,0 +1,467 @@
+{
+  "v": 1,
+  "components": {
+    "elements-button": {
+      "id": "elements-button",
+      "name": "ButtonComponent",
+      "description": "An action, drawn on the `<button>` or `<a>` it is placed on, so the element keeps its native semantics and keyboard\nbehavior. Whoever places it handles the click, or adds `routerLink` or `href` to an `<a>`, so the button needs no\nrouter.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-button.json#/components/elements-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-button.json#/components/elements-button"
+      },
+      "docs": {
+        "elements-button--docs": {
+          "id": "elements-button--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/elements-button.json#/components/elements-button/docs/elements-button--docs"
+          },
+          "summary": "# Button An action, such as submitting, opening, or toggling. It is the Button component o..."
+        }
+      }
+    },
+    "elements-chip": {
+      "id": "elements-chip",
+      "name": "ChipComponent",
+      "description": "A label for a status, role, tag, or condition. It is not a control, so it takes no focus and emits nothing. Its\nprojected text carries the meaning, so color is never the only cue.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-chip.json#/components/elements-chip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-chip.json#/components/elements-chip"
+      },
+      "docs": {
+        "elements-chip--docs": {
+          "id": "elements-chip--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/elements-chip.json#/components/elements-chip/docs/elements-chip--docs"
+          },
+          "summary": "# Chip A label for a status, role, tag, or condition. It is the Chip component of the desi..."
+        }
+      }
+    },
+    "elements-icon": {
+      "id": "elements-icon",
+      "name": "elements-icon",
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-icon.json#/components/elements-icon"
+      },
+      "docs": {
+        "elements-icon--docs": {
+          "id": "elements-icon--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/elements-icon.json#/components/elements-icon/docs/elements-icon--docs"
+          },
+          "summary": "# Icon The glyphs of the Icon component of the design system in Penpot. Each glyph is a co..."
+        }
+      }
+    },
+    "elements-link": {
+      "id": "elements-link",
+      "name": "LinkComponent",
+      "description": "A link to another page or site, drawn on the `<a>` it is placed on. Whoever places it adds `routerLink` or `href`,\nso the link needs no router, and `aria-current=\"page\"` on a quiet link to the current page.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-link.json#/components/elements-link"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-link.json#/components/elements-link"
+      },
+      "docs": {
+        "elements-link--docs": {
+          "id": "elements-link--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/elements-link.json#/components/elements-link/docs/elements-link--docs"
+          },
+          "summary": "# Link A link to another page or site, inside text or on its own. It is the Link component..."
+        }
+      }
+    },
+    "elements-logo": {
+      "id": "elements-logo",
+      "name": "LogoComponent",
+      "description": "The Critsource logo. It names itself \"Critsource\" to assistive technology in every variant, so a link around it takes\nthat name. The link home stays with whoever places the logo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-logo.json#/components/elements-logo"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-logo.json#/components/elements-logo"
+      },
+      "docs": {
+        "elements-logo--docs": {
+          "id": "elements-logo--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/elements-logo.json#/components/elements-logo/docs/elements-logo--docs"
+          },
+          "summary": "# Logo The Critsource logo: the mark, the red d20 of the brand, with or without the wordma..."
+        }
+      }
+    },
+    "elements-nav-link": {
+      "id": "elements-nav-link",
+      "name": "NavLinkComponent",
+      "description": "A link to a page of the site in its navigation, drawn on the `<a>` it is placed on. Whoever places it adds\n`routerLink` or `href`, so the nav link needs no router, and `aria-current=\"page\"` on the link to the current page.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-nav-link.json#/components/elements-nav-link"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-nav-link.json#/components/elements-nav-link"
+      },
+      "docs": {
+        "elements-nav-link--docs": {
+          "id": "elements-nav-link--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/elements-nav-link.json#/components/elements-nav-link/docs/elements-nav-link--docs"
+          },
+          "summary": "# Nav link A link to a page of the site in its navigation. It is the Nav link component of..."
+        }
+      }
+    },
+    "elements-skip-link": {
+      "id": "elements-skip-link",
+      "name": "SkipLinkComponent",
+      "description": "The first focusable item of a page, drawn on the `<a>` it is placed on. It stays hidden until it gets focus, then\npins to the top left of the viewport. Whoever places it sets `href` to the id of the main content, such as `#main`,\nand the link renders it as the path of the current page plus that hash, such as `/privacy#main`, so the link works\nwithout JavaScript on every page. On the Not found page, which is prerendered once at `/not-found`, it points to\n`/not-found#main` until the app boots.\n\nThe styles reach the target, which lies outside the component, so the component turns encapsulation off and scopes\nevery rule to a selector of its own instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-skip-link.json#/components/elements-skip-link"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-skip-link.json#/components/elements-skip-link"
+      },
+      "docs": {
+        "elements-skip-link--docs": {
+          "id": "elements-skip-link--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/elements-skip-link.json#/components/elements-skip-link/docs/elements-skip-link--docs"
+          },
+          "summary": "# Skip link A link past the header to the main content, for readers who use a keyboard. It..."
+        }
+      }
+    },
+    "patterns-card": {
+      "id": "patterns-card",
+      "name": "CardComponent",
+      "description": "A block of related content, alone or in a grid: a title, text, chips, and an action, each projected. The heading is\nthe title, the `<p>` the text, each `<dma-chip>` a chip, and the `<a>` the action, so whoever places it picks the\nheading level. The card draws them in that order, whatever their order in the source. A card is not a control, so it\ntakes no focus and emits nothing.\n\nThe styles reach the projected children, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-card.json#/components/patterns-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-card.json#/components/patterns-card"
+      },
+      "docs": {
+        "patterns-card--docs": {
+          "id": "patterns-card--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/patterns-card.json#/components/patterns-card/docs/patterns-card--docs"
+          },
+          "summary": "# Card A block of related content, alone or in a grid, such as a tool on the landing page...."
+        }
+      }
+    },
+    "patterns-data-table": {
+      "id": "patterns-data-table",
+      "name": "DataTableComponent",
+      "description": "Rows of data under a header row, drawn on the `<table>` it is placed on. The table projects a `<caption>`, a\n`<thead>` with one row of `<th scope=\"col\">`, and a `<tbody>` whose rows start with a `<th scope=\"row\">`. The caption\nnames the table for assistive technology and stays out of sight.\n\nFrom the desktop breakpoint up, the rows sit under the header row; below it, each row is a card that draws the label\nof its column above each cell. The component copies the text of each column header onto the cells of its column, as\n`data-label`, for the styles to draw. The card layout drops the table semantics of the elements in some browsers, so\nthe component also sets the role of the table, of each row group and row, and of each cell.\n\nThe styles reach the projected children, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-data-table.json#/components/patterns-data-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-data-table.json#/components/patterns-data-table"
+      },
+      "docs": {
+        "patterns-data-table--docs": {
+          "id": "patterns-data-table--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/patterns-data-table.json#/components/patterns-data-table/docs/patterns-data-table--docs"
+          },
+          "summary": "# Data table Rows of data under a header row, which compare a few attributes across rows, ..."
+        }
+      }
+    },
+    "patterns-disclosure": {
+      "id": "patterns-disclosure",
+      "name": "DisclosureComponent",
+      "description": "Content that opens on demand, such as the answer to a question, drawn on the `<details>` it is placed on. The\ncomponent renders the `<summary>`, which projects the element marked `dma-disclosure-summary` as its label, and\nprojects the rest of the content into the panel. The browser opens and closes it, and its `open` attribute and\n`toggle` event are the state and the event of the disclosure.\n\nThe styles reach the projected content of the panel, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-disclosure.json#/components/patterns-disclosure"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-disclosure.json#/components/patterns-disclosure"
+      },
+      "docs": {
+        "patterns-disclosure--docs": {
+          "id": "patterns-disclosure--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/patterns-disclosure.json#/components/patterns-disclosure/docs/patterns-disclosure--docs"
+          },
+          "summary": "# Disclosure Content that opens on demand, such as the answer to a question. It is the Dis..."
+        }
+      }
+    },
+    "patterns-facts-list": {
+      "id": "patterns-facts-list",
+      "name": "FactsListComponent",
+      "description": "Pairs of a term and a value, drawn on the `<dl>` it is placed on. Each pair is a `<div>` that projects a `<dt>` and a\n`<dd>`. From the desktop breakpoint up, each term sits beside its value; below it, above its value.\n\nThe styles reach the projected children, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-facts-list.json#/components/patterns-facts-list"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-facts-list.json#/components/patterns-facts-list"
+      },
+      "docs": {
+        "patterns-facts-list--docs": {
+          "id": "patterns-facts-list--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/patterns-facts-list.json#/components/patterns-facts-list/docs/patterns-facts-list--docs"
+          },
+          "summary": "# Facts list Pairs of a term and a value, such as the facts at the top of the Accessibilit..."
+        }
+      }
+    },
+    "patterns-link-group": {
+      "id": "patterns-link-group",
+      "name": "LinkGroupComponent",
+      "description": "A titled list of related links, such as a column of the footer. Whoever places it projects a heading and one `<li>`\nper link, and the link group puts the items in a list of its own, so the links always reach assistive technology as\na list. The heading keeps the level its consumer picks.\n\nThe styles reach the projected children, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-link-group.json#/components/patterns-link-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-link-group.json#/components/patterns-link-group"
+      },
+      "docs": {
+        "patterns-link-group--docs": {
+          "id": "patterns-link-group--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/patterns-link-group.json#/components/patterns-link-group/docs/patterns-link-group--docs"
+          },
+          "summary": "# Link group A heading with a list of related links, such as a column of the footer. It is..."
+        }
+      }
+    },
+    "patterns-on-this-page": {
+      "id": "patterns-on-this-page",
+      "name": "OnThisPageLinkComponent",
+      "description": "A link to a section of the page in On this page, drawn on the `<a>` it is placed on. Whoever places it sets `href` to\nthe id of the heading of the section, such as `#your-rights`, and the link renders it as the path of the page plus\nthat hash, such as `/privacy#your-rights`, so the link works without JavaScript and when opened in a new tab. The nav\nsets `aria-current=\"location\"` on the link of the section in view.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-on-this-page.json#/components/patterns-on-this-page"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-on-this-page.json#/components/patterns-on-this-page"
+      },
+      "docs": {
+        "patterns-on-this-page--docs": {
+          "id": "patterns-on-this-page--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/patterns-on-this-page.json#/components/patterns-on-this-page/docs/patterns-on-this-page--docs"
+          },
+          "summary": "# On this page Links to the sections of a long text page, such as Privacy or Accessibility..."
+        }
+      }
+    },
+    "patterns-section-intro": {
+      "id": "patterns-section-intro",
+      "name": "SectionIntroComponent",
+      "description": "The opening of a content section, drawn on the `<hgroup>` it is placed on: an eyebrow, a heading, and intro text,\nall projected. The `<p>` before the heading is the eyebrow and the `<p>` after it the intro text, so whoever places\nit picks the heading level.\n\nThe styles reach the projected children, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-section-intro.json#/components/patterns-section-intro"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-section-intro.json#/components/patterns-section-intro"
+      },
+      "docs": {
+        "patterns-section-intro--docs": {
+          "id": "patterns-section-intro--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/patterns-section-intro.json#/components/patterns-section-intro/docs/patterns-section-intro--docs"
+          },
+          "summary": "# Section intro The opening of a content section: an eyebrow, a heading, and intro text. I..."
+        }
+      }
+    },
+    "patterns-summary": {
+      "id": "patterns-summary",
+      "name": "SummaryComponent",
+      "description": "A box that opens a long text page with a short version of it, drawn on the `<section>` it is placed on: a\n`dma-summary-title` heading as its title, then its points as a `<ul>`, all projected. Whoever places it picks the\nheading level.\n\nThe title names the section through `aria-labelledby`, so assistive technology announces the summary as a region by\nthat name. A summary without a title throws NG0951.\n\nThe styles reach the projected children, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-summary.json#/components/patterns-summary"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-summary.json#/components/patterns-summary"
+      },
+      "docs": {
+        "patterns-summary--docs": {
+          "id": "patterns-summary--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/patterns-summary.json#/components/patterns-summary/docs/patterns-summary--docs"
+          },
+          "summary": "# Summary The box that opens a long text page with a short version of it, such as In short..."
+        }
+      }
+    },
+    "patterns-tabs": {
+      "id": "patterns-tabs",
+      "name": "TabListComponent",
+      "description": "The row of tabs that switches between views of the same content, drawn on the `<dma-tab-list>` it is placed on. It\nholds the `button[dma-tab]` elements, and keeps which of them is selected as state of its own, starting on the first.\nThe arrow keys, Home, and End move the selection and the focus. Whoever places it names it with `aria-label` or\n`aria-labelledby`.\n\nWhenever the selection changes, the list scrolls the selected tab fully into view, its focus ring included, however\nthe selection changed. It scrolls only itself, never the page, and leaves the focus where it was.\n\nWhen the tabs do not fit, the list scrolls sideways, and shows a scroll button at each end that has more tabs past\nit, over a fade of its tabs. The buttons are for the pointer alone: they stay out of the tab order and the\naccessibility tree, and a press on one leaves the focus where it was. The list watches its size and its tabs in the\nbrowser only, and shows no buttons during prerendering.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-tabs.json#/components/patterns-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-tabs.json#/components/patterns-tabs"
+      },
+      "docs": {
+        "patterns-tabs--docs": {
+          "id": "patterns-tabs--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/patterns-tabs.json#/components/patterns-tabs/docs/patterns-tabs--docs"
+          },
+          "summary": "# Tabs Switches between views of the same content, such as the parts of a character sheet,..."
+        }
+      }
+    },
+    "patterns-theme-picker": {
+      "id": "patterns-theme-picker",
+      "name": "ThemePickerComponent",
+      "description": "Lets the reader pick System, Light, or Dark, drawn on the `<fieldset>` it is placed on. Each option is a Theme option\naround a native radio input, so the arrow keys move the choice. It reads and saves the choice through `ThemeService`,\nthe one exception to the presentational components of this package that ADR 0001 records, so whoever places it needs\nno wiring.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-theme-picker.json#/components/patterns-theme-picker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-theme-picker.json#/components/patterns-theme-picker"
+      },
+      "docs": {
+        "patterns-theme-picker--docs": {
+          "id": "patterns-theme-picker--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/patterns-theme-picker.json#/components/patterns-theme-picker/docs/patterns-theme-picker--docs"
+          },
+          "summary": "# Theme picker Lets the reader pick the color scheme: System, Light, or Dark. It is the Th..."
+        }
+      }
+    },
+    "regions-footer": {
+      "id": "regions-footer",
+      "name": "FooterComponent",
+      "description": "The bottom of every page, drawn on the `<footer>` it is placed on. Whoever places it projects the columns of links,\none `<nav>` around a Link group each. The brand, the license line, the SRD 5.1 attribution, the unofficial notice,\nand the Theme picker are built in, since every page shows them the same, and the license of the SRD 5.1 requires the\nattribution.\n\nThe styles reach the options of the Theme picker, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/regions-footer.json#/components/regions-footer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/regions-footer.json#/components/regions-footer"
+      },
+      "docs": {
+        "regions-footer--docs": {
+          "id": "regions-footer--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/regions-footer.json#/components/regions-footer/docs/regions-footer--docs"
+          },
+          "summary": "# Footer The bottom of every page: the brand, the columns of links, the license line, the ..."
+        }
+      }
+    },
+    "regions-header": {
+      "id": "regions-header",
+      "name": "HeaderComponent",
+      "description": "The bar at the top of every page, drawn on the `<header>` it is placed on. Whoever places it projects the link home\naround the logo, the nav links, and the GitHub button, and opens Mobile menu when the header emits `menuPressed`, so\nthe header needs no router or app state. The Theme picker saves the choice of the reader itself.\n\nBelow the desktop breakpoint, the header shows the link home and the Menu button. From the breakpoint up, it shows\nthe nav links, the GitHub button, and the Theme picker instead of the Menu button. The Menu button focuses itself when\npressed, before the header emits `menuPressed`, so Mobile menu has a focus to return to in Safari, which doesn't\nfocus a button that the reader clicks.\n\nThe styles reach the projected children, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/regions-header.json#/components/regions-header"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/regions-header.json#/components/regions-header"
+      },
+      "docs": {
+        "regions-header--docs": {
+          "id": "regions-header--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/regions-header.json#/components/regions-header/docs/regions-header--docs"
+          },
+          "summary": "# Header The bar at the top of every page. It is the Header component of the design system..."
+        }
+      }
+    },
+    "regions-mobile-menu": {
+      "id": "regions-mobile-menu",
+      "name": "MobileMenuComponent",
+      "description": "The navigation of every page below the desktop breakpoint, drawn on the `<dialog>` it is placed on. Whoever places it\nprojects the link home around the logo, the nav links, and the GitHub button, and opens it with `showModal()` when\nHeader emits `menuPressed`, so the menu needs no router or app state. The Close button and the Theme picker below the\nGitHub button are built in, since every page shows them the same.\n\nThe browser does the rest of the work of a modal dialog: it focuses Close, the child marked `autofocus`, keeps focus\ninside, makes the page behind inert, closes the menu on Escape, and returns focus to the Menu button once the menu\ncloses. The native `close` event fires each time the menu closes, so Mobile menu has no outputs of its own.\n\nHeader shows the desktop nav from the desktop breakpoint up, so the menu closes itself when the window grows past it,\nrather than covering that nav and keeping the page behind inert. It watches the breakpoint in the browser only, and\ndoes nothing during prerendering.\n\nThe styles reach the projected children and the options of the Theme picker, which emulated encapsulation leaves out,\nso the component turns encapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/regions-mobile-menu.json#/components/regions-mobile-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/regions-mobile-menu.json#/components/regions-mobile-menu"
+      },
+      "docs": {
+        "regions-mobile-menu--docs": {
+          "id": "regions-mobile-menu--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/regions-mobile-menu.json#/components/regions-mobile-menu/docs/regions-mobile-menu--docs"
+          },
+          "summary": "# Mobile menu The navigation of every page below the desktop breakpoint, which the Menu bu..."
+        }
+      }
+    },
+    "regions-section": {
+      "id": "regions-section",
+      "name": "SectionComponent",
+      "description": "A full-width band of a page, drawn on the `<section>` it is placed on. It projects its content, such as a Section\nintro and what follows it, into a column at most the content width wide, centered in the band, and stacks it with\nthe section gap. Its padding and gap follow the Viewport tokens, so it needs no input for the viewport.\n\nThe styles reach the projected children, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/regions-section.json#/components/regions-section"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/regions-section.json#/components/regions-section"
+      },
+      "docs": {
+        "regions-section--docs": {
+          "id": "regions-section--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/regions-section.json#/components/regions-section/docs/regions-section--docs"
+          },
+          "summary": "# Section A full-width band of a page, such as a part of the landing page, which stacks it..."
+        }
+      }
+    },
+    "regions-text-page": {
+      "id": "regions-text-page",
+      "name": "TextPageComponent",
+      "description": "The article of a long text page, such as a policy or a guide, drawn on the `<article>` it is placed on. Whoever places\nit projects a `<header>` with the title of the page as its `<h1>` and the date it was last updated as a `<p>`, then\nthe prose as plain headings, paragraphs, and lists. It may also project a `nav[dma-on-this-page]` with links to the\nsections of the prose, and a `section[dma-summary]` that opens the page with a short version of it. The article\ndraws the header first, then the nav, the summary, and the prose, whatever the order of the content.\n\nThe article fills its container up to the measure. From the desktop breakpoint up, the nav moves to a column of its\nown beside the rest, where it sticks while the article scrolls, and the article grows by that column. Its type sizes\nfollow the Viewport tokens, so it needs no input for the viewport.\n\nThe styles reach the projected elements, which emulated encapsulation leaves out, so the component turns\nencapsulation off and scopes every rule to its own selector instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/regions-text-page.json#/components/regions-text-page"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/regions-text-page.json#/components/regions-text-page"
+      },
+      "docs": {
+        "regions-text-page--docs": {
+          "id": "regions-text-page--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/regions-text-page.json#/components/regions-text-page/docs/regions-text-page--docs"
+          },
+          "summary": "# Text page The article of a long text page, such as Privacy or Accessibility: a title, th..."
+        }
+      }
+    }
+  },
+  "meta": {
+    "docgen": "angular-component-meta",
+    "durationMs": 0
+  }
+}

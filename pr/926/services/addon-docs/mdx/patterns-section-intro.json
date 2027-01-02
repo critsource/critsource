@@ -1,0 +1,18 @@
+{
+  "components": {
+    "patterns-section-intro": {
+      "id": "patterns-section-intro",
+      "name": "patterns-section-intro",
+      "docs": {
+        "patterns-section-intro--docs": {
+          "id": "patterns-section-intro--docs",
+          "name": "Docs",
+          "path": "./src/components/section-intro/section-intro.mdx",
+          "title": "Patterns/Section intro",
+          "content": "import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';\nimport * as SectionIntroStories from './section-intro.stories';\n\n<Meta of={SectionIntroStories} />\n\n# Section intro\n\nThe opening of a content section: an eyebrow, a heading, and intro text. It is the Section intro component of the design system in Penpot, and Section holds it.\n\n<Canvas of={SectionIntroStories.Start} />\n\n<Controls of={SectionIntroStories.Start} />\n\n## Placing a section intro\n\nSection intro is an attribute on `<hgroup>`, which projects its three parts. The `<p>` before the heading is the eyebrow, and the `<p>` after it the intro text:\n\n```html\n<hgroup dma-section-intro>\n    <p>Tools</p>\n    <h2>Everything at the table</h2>\n    <p>Maps, notes, and rules in one place.</p>\n</hgroup>\n```\n\nPick the heading level that fits the outline of the page, from `<h1>` to `<h6>`. The heading draws the same at every level. The eyebrow and the intro text are optional.\n\nThe section intro fills its container up to the measure, so lines of intro text stay readable. It leaves its own place in the container to the section that holds it.\n\n## Align\n\n`align` picks how the section intro aligns its text, and an unknown value draws the default.\n\n### Start\n\n`SectionIntroAlign.Start`, the default, aligns every part to the start of the line, as the section intro at the top of this page shows.\n\n### Center\n\n`SectionIntroAlign.Center` centers every part on its line.\n\n<Canvas of={SectionIntroStories.Center} />\n\n## Focus\n\nA section intro takes no focus, and Penpot draws no hover or focus state for it, since it is not interactive.\n\n## Accessibility\n\nAssistive technology reads the parts in their order: the eyebrow and the intro text as paragraphs, and the heading at the level you pick, named by its own text. Since the eyebrow stays out of the heading, a list of headings reads \"Everything at the table\", not \"Tools Everything at the table\".\n\n## Testing\n\n`SectionIntroHarness` from `@critsource/ui-web/testing` reads a section intro in a test: the text, look, and place of each part, and its width.\n",
+          "summary": "# Section intro The opening of a content section: an eyebrow, a heading, and intro text. I..."
+        }
+      }
+    }
+  }
+}

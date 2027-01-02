@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Cn6zMrT5.js";import{a as t,n as e}from"./link.component-CheUw8Xf.js";function init_link(){return(init_link=n((()=>{e(),t()})))()}export{init_link as t};

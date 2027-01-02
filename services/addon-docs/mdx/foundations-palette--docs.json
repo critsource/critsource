@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-palette--docs": {
+      "id": "foundations-palette--docs",
+      "name": "foundations-palette--docs",
+      "docs": {
+        "foundations-palette--docs": {
+          "id": "foundations-palette--docs",
+          "name": "Docs",
+          "path": "./src/tokens/palette.mdx",
+          "title": "Foundations/Palette",
+          "content": "import { catalog } from '@critsource/design-tokens/catalog';\nimport { Meta } from '@storybook/addon-docs/blocks';\n\nexport const groups = Map.groupBy(\n    catalog.filter(({ page }) => page === 'Palette'),\n    ({ name }) => name.split('.').slice(0, -1).join('.'),\n);\n\n<Meta title=\"Foundations/Palette\" />\n\n# Palette\n\nThe primitive colors of the palette, some of which the semantic tokens on Colors reference. Components use the semantic tokens only, never a primitive, as the Design tokens section of `docs/design.md` explains. Each table lists the colors of one group of the palette, and each row shows the custom property with its description from Penpot, a swatch, and the value as Penpot holds it.\n\n{[...groups].map(([group, tokens]) => (\n    <section key={group}>\n        <h2>\n            <code>{group}</code>\n        </h2>\n        <div role=\"region\" aria-label={group} tabIndex={0} style={{ overflowX: 'auto' }}>\n            <table>\n                <thead>\n                    <tr>\n                        <th scope=\"col\">Token</th>\n                        <th scope=\"col\">Swatch</th>\n                        <th scope=\"col\">Value</th>\n                    </tr>\n                </thead>\n                <tbody>\n                    {tokens.map(({ property, description, values }) => (\n                        <tr key={property}>\n                            <th scope=\"row\" style={{ textAlign: 'start' }}>\n                                <code>{property}</code>\n                                {description && <p style={{ fontWeight: 'normal' }}>{description}</p>}\n                            </th>\n                            <td>\n                                <div\n                                    style={{\n                                        inlineSize: '3rem',\n                                        blockSize: '2rem',\n                                        background: `var(${property})`,\n                                        border: '1px solid var(--color-border-control)',\n                                    }}\n                                />\n                            </td>\n                            <td>\n                                {values.map(({ contexts, value, alias }) => (\n                                    <p key={contexts.join()}>\n                                        {contexts.join(', ')} <code>{value}</code>\n                                        {alias && (\n                                            <>\n                                                <br />\n                                                <code>{alias}</code>\n                                            </>\n                                        )}\n                                    </p>\n                                ))}\n                            </td>\n                        </tr>\n                    ))}\n                </tbody>\n            </table>\n        </div>\n    </section>\n))}\n",
+          "summary": "export const groups = Map.groupBy( catalog.filter(() => page === 'Palette'), () => name.sp..."
+        }
+      }
+    }
+  }
+}

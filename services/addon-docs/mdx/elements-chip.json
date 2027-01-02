@@ -1,0 +1,18 @@
+{
+  "components": {
+    "elements-chip": {
+      "id": "elements-chip",
+      "name": "elements-chip",
+      "docs": {
+        "elements-chip--docs": {
+          "id": "elements-chip--docs",
+          "name": "Docs",
+          "path": "./src/components/chip/chip.mdx",
+          "title": "Elements/Chip",
+          "content": "import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';\nimport * as ChipStories from './chip.stories';\n\n<Meta of={ChipStories} />\n\n# Chip\n\nA label for a status, role, tag, or condition. It is the Chip component of the design system in Penpot, and Card holds it.\n\n<Canvas of={ChipStories.Neutral} />\n\n<Controls of={ChipStories.Neutral} />\n\n## Placing a chip\n\nChip is an element that projects its label. It is a label, not a control: it emits nothing, so wrap no click handler around it.\n\n```html\n<dma-chip kind=\"status\">Planned</dma-chip>\n```\n\n<Canvas of={ChipStories.Examples} />\n\n## Kind\n\n`kind` picks how the chip looks, and an unknown value draws the default.\n\n### Neutral\n\n`ChipKind.Neutral`, the default, labels tool names and conditions, such as Spreadsheets or Poisoned. It draws the raised fill with a divider border, as the chip at the top of this page shows.\n\n### Status\n\n`ChipKind.Status` marks a feature that is not built yet, such as Planned or Concept. It draws no fill, the border of a control, and muted text.\n\n<Canvas of={ChipStories.Status} />\n\n### DM\n\n`ChipKind.Dm` marks a tool meant for dungeon masters. It draws the secondary fill.\n\n<Canvas of={ChipStories.Dm} />\n\n## Focus\n\nA chip takes no focus, and no kind draws a hover or focus state, since a chip is not interactive.\n\n## Accessibility\n\nThe projected text carries the meaning, so color is never the only cue: give every chip a label that makes sense on its own. The chip adds no role, so assistive technology reads its text as part of the content around it.\n\n## Testing\n\n`ChipHarness` from `@critsource/ui-web/testing` reads a chip in a test: its text, its look, and whether it has focus.\n",
+          "summary": "# Chip A label for a status, role, tag, or condition. It is the Chip component of the desi..."
+        }
+      }
+    }
+  }
+}

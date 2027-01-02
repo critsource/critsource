@@ -1,0 +1,27 @@
+import{n}from"./rolldown-runtime-Cn6zMrT5.js";import{M as t,N as e,c,i,n as f,s,x as d}from"./blocks-DhVk80y8.js";import{a,i as l,n as u,o,r,t as p}from"./skip-link.stories-Dbale9_S.js";function _createMdxContent(n){let t={code:`code`,h1:`h1`,h2:`h2`,p:`p`,pre:`pre`,...e(),...n.components};return m.jsxs(m.Fragment,{children:[m.jsx(s,{of:o}),`
+`,m.jsx(t.h1,{id:`skip-link`,children:`Skip link`}),`
+`,m.jsx(t.p,{children:`A link past the header to the main content, for readers who use a keyboard. It is the Skip link component of the design system in Penpot, and every page starts with it.`}),`
+`,m.jsx(f,{of:p}),`
+`,m.jsx(i,{of:p}),`
+`,m.jsx(t.h2,{id:`placing-a-skip-link`,children:`Placing a skip link`}),`
+`,m.jsxs(t.p,{children:[`Skip link is an attribute on `,m.jsx(t.code,{children:`<a>`}),`. Place it as the first focusable item of the page, before the header, and set `,m.jsx(t.code,{children:`href`}),` to the id of the main content:`]}),`
+`,m.jsx(t.pre,{children:m.jsx(t.code,{className:`language-html`,children:`<a dma-skip-link href="#main">Skip to main content</a>
+<header>…</header>
+<main id="main">…</main>
+`})}),`
+`,m.jsxs(t.p,{children:[`The link renders that `,m.jsx(t.code,{children:`href`}),` as the path of the current page plus the hash, such as `,m.jsx(t.code,{children:`/privacy#main`}),`, and updates it as the app navigates, since the `,m.jsx(t.code,{children:`<base href>`}),` of the app would resolve a bare `,m.jsx(t.code,{children:`#main`}),` against the root page. Before the app boots, following the link jumps to the main content of the same page, except on the Not found page: it is prerendered once, at `,m.jsx(t.code,{children:`/not-found`}),`, so until the app boots its link loads `,m.jsx(t.code,{children:`/not-found#main`}),`, which serves the same content. Once it runs, activating the link moves focus to the element with that id rather than following the link. An element that can't take focus by itself, such as `,m.jsx(t.code,{children:`<main>`}),`, gets `,m.jsx(t.code,{children:`tabindex="-1"`}),` until it loses focus again. When no element has the id, or `,m.jsx(t.code,{children:`href`}),` names another page, the link works as a native link. A click with a modifier key or another button stays with the browser, such as Ctrl+click (Cmd+click on macOS) for a new tab.`]}),`
+`,m.jsx(t.h2,{id:`focus`,children:`Focus`}),`
+`,m.jsx(t.p,{children:`The skip link stays hidden until it gets focus. It hides from sight only, so it stays in the accessibility tree and in the tab order.`}),`
+`,m.jsx(f,{of:u}),`
+`,m.jsx(t.p,{children:`On focus, the skip link pins to the top left of the viewport, 16 px from both edges and above the header. It draws the colors of the primary Button and the focus ring, and hides again once it loses focus. Penpot draws the link in this state only, since the link shows only while it has focus; the story at the top of this page shows it.`}),`
+`,m.jsx(t.p,{children:`Press Tab in the story below to show the skip link, then Enter to move focus to the main content:`}),`
+`,m.jsx(f,{of:r}),`
+`,m.jsx(t.h2,{id:`target`,children:`Target`}),`
+`,m.jsxs(t.p,{children:[`A target that can't take focus by itself, such as `,m.jsx(t.code,{children:`<main>`}),`, draws the focus ring while the skip link has moved focus to it, as the Target board in Penpot shows. Without a ring, nothing would show where focus went.`]}),`
+`,m.jsx(f,{of:l}),`
+`,m.jsxs(t.p,{children:[`The ring has the color and width of the focus ring of the other components, but lies inside the edge of the target rather than outside it. A `,m.jsx(t.code,{children:`<main>`}),` as wide as the viewport would push an outer ring off-screen at the sides, and a parent with `,m.jsx(t.code,{children:`overflow: hidden`}),` would clip it.`]}),`
+`,m.jsxs(t.p,{children:[`The skip link marks the target with `,m.jsx(t.code,{children:`data-dma-skip-target`}),` until the target loses focus, and ships the rule that draws the ring, so a page needs no style of its own. The rule matches `,m.jsx(t.code,{children:`:focus`}),` rather than `,m.jsx(t.code,{children:`:focus-visible`}),`, since browsers apply `,m.jsx(t.code,{children:`:focus-visible`}),` to programmatic focus by heuristics that differ between them. A target with a `,m.jsx(t.code,{children:`tabindex`}),` of its own stays unmarked and keeps its own focus style.`]}),`
+`,m.jsx(t.h2,{id:`accessibility`,children:`Accessibility`}),`
+`,m.jsx(t.p,{children:`The projected content names the skip link to assistive technology. Write a label that says where the link goes, such as "Skip to main content". On focus, the skip link is at least 44 px tall, the minimum target size.`}),`
+`,m.jsx(t.h2,{id:`testing`,children:`Testing`}),`
+`,m.jsxs(t.p,{children:[m.jsx(t.code,{children:`SkipLinkHarness`}),` from `,m.jsx(t.code,{children:`@critsource/ui-web/testing`}),` reads a skip link in a test: its text, whether it shows, its colors and font weight, its place, height, padding, and corners, and the focus rings of the link and its target.`]})]})}function MDXContent(n={}){let{wrapper:t}={...e(),...n.components};return t?m.jsx(t,{...n,children:m.jsx(_createMdxContent,{...n})}):_createMdxContent(n)}var m;function init_skip_link(){return(init_skip_link=n((()=>{m=d(),t(),c(),a()})))()}init_skip_link();export{MDXContent as default};

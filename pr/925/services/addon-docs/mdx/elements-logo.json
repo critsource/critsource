@@ -1,0 +1,18 @@
+{
+  "components": {
+    "elements-logo": {
+      "id": "elements-logo",
+      "name": "elements-logo",
+      "docs": {
+        "elements-logo--docs": {
+          "id": "elements-logo--docs",
+          "name": "Docs",
+          "path": "./src/components/logo/logo.mdx",
+          "title": "Elements/Logo",
+          "content": "import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';\nimport * as LogoStories from './logo.stories';\n\n<Meta of={LogoStories} />\n\n# Logo\n\nThe Critsource logo: the mark, the red d20 of the brand, with or without the wordmark. It is the Logo component of the design system in Penpot.\n\n<Canvas of={LogoStories.FullLarge} />\n\n<Controls of={LogoStories.FullLarge} />\n\n## Placing a logo\n\nLogo is an element. `kind` and `size` pick its variant, and with neither it draws the full logo at the large size:\n\n```html\n<dma-logo />\n\n<dma-logo kind=\"mark\" size=\"small\" />\n```\n\nThe logo renders no link. Header, Mobile menu, and Footer wrap it in the link to the home page, since they know where home is:\n\n```html\n<a routerLink=\"/\">\n    <dma-logo />\n</a>\n```\n\n## Kind\n\n`kind` picks what the logo shows, and an unknown value draws the default. Use `LogoKind.Full`, the default, wherever there is room for the name. Use `LogoKind.Mark` where space is short.\n\n<Canvas of={LogoStories.MarkLarge} />\n\n## Size\n\n`size` picks how large the logo draws, and an unknown value draws the default. Use `LogoSize.Large`, the default, in headers. Use `LogoSize.Small` in menus and footers, where the logo sits next to smaller text.\n\n<Canvas of={LogoStories.FullSmall} />\n\n<Canvas of={LogoStories.MarkSmall} />\n\n## Colors\n\nThe mark keeps the brand colors in both color schemes, since it is brand art. The wordmark takes the default foreground color, so it reads on the page background of either theme.\n\n## Focus\n\nThe logo takes no focus, since it is not interactive. The link to the home page around it takes focus instead.\n\n## Accessibility\n\nThe logo is an image named \"Critsource\" in every variant, and it hides the mark from assistive technology, so screen readers announce the name once. A link around the logo takes that name, so the link needs no label of its own.\n\n## Testing\n\n`LogoHarness` from `@critsource/ui-web/testing` reads the logo in a test: its name, the text of its wordmark, whether it hides its mark from assistive technology, and the size of its mark.\n",
+          "summary": "# Logo The Critsource logo: the mark, the red d20 of the brand, with or without the wordma..."
+        }
+      }
+    }
+  }
+}

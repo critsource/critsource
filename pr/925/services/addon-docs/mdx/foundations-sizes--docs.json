@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-sizes--docs": {
+      "id": "foundations-sizes--docs",
+      "name": "foundations-sizes--docs",
+      "docs": {
+        "foundations-sizes--docs": {
+          "id": "foundations-sizes--docs",
+          "name": "Docs",
+          "path": "./src/tokens/sizes.mdx",
+          "title": "Foundations/Sizes",
+          "content": "import { catalog } from '@critsource/design-tokens/catalog';\nimport { Meta } from '@storybook/addon-docs/blocks';\n\nimport { Token, Values } from '../../.storybook/token-rows.mdx';\n\n<Meta title=\"Foundations/Sizes\" />\n\n# Sizes\n\nThe fixed widths and heights of the page layout and of components, such as the maximum width of the page content and the minimum height of a button. Each row shows the custom property with its description from Penpot, and the value in each viewport where it differs, as Penpot holds it, with its rem beside it and the token it references beneath.\n\n<div role=\"region\" aria-label=\"Size tokens\" tabIndex={0} style={{ overflowX: 'auto' }}>\n    <table>\n        <thead>\n            <tr>\n                <th scope=\"col\">Token</th>\n                <th scope=\"col\">Value</th>\n            </tr>\n        </thead>\n        <tbody>\n            {catalog\n                .filter(({ page }) => page === 'Sizes')\n                .map(({ property, description, values }) => (\n                    <tr key={property}>\n                        <Token property={property} description={description} />\n                        <td>\n                            <Values values={values} />\n                        </td>\n                    </tr>\n                ))}\n        </tbody>\n    </table>\n</div>\n",
+          "summary": "# Sizes The fixed widths and heights of the page layout and of components, such as the max..."
+        }
+      }
+    }
+  }
+}

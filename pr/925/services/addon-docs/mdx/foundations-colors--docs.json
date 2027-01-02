@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-colors--docs": {
+      "id": "foundations-colors--docs",
+      "name": "foundations-colors--docs",
+      "docs": {
+        "foundations-colors--docs": {
+          "id": "foundations-colors--docs",
+          "name": "Docs",
+          "path": "./src/tokens/colors.mdx",
+          "title": "Foundations/Colors",
+          "content": "import { catalog } from '@critsource/design-tokens/catalog';\nimport { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Foundations/Colors\" />\n\n# Colors\n\nThe semantic color tokens, which components use for their backgrounds, text, borders, and focus ring. Each row shows the custom property with its description from Penpot, a swatch in the theme that the toolbar picks, and the value in each theme where it differs, as Penpot holds it, with the token it references beneath. Palette lists the colors they reference.\n\n<div role=\"region\" aria-label=\"Color tokens\" tabIndex={0} style={{ overflowX: 'auto' }}>\n    <table>\n        <thead>\n            <tr>\n                <th scope=\"col\">Token</th>\n                <th scope=\"col\">Swatch</th>\n                <th scope=\"col\">Value</th>\n            </tr>\n        </thead>\n        <tbody>\n            {catalog\n                .filter(({ page }) => page === 'Colors')\n                .map(({ property, description, values }) => (\n                    <tr key={property}>\n                        <th scope=\"row\" style={{ textAlign: 'start' }}>\n                            <code>{property}</code>\n                            {description && <p style={{ fontWeight: 'normal' }}>{description}</p>}\n                        </th>\n                        <td>\n                            <div\n                                style={{\n                                    inlineSize: '3rem',\n                                    blockSize: '2rem',\n                                    background: `var(${property})`,\n                                    border: '1px solid var(--color-border-control)',\n                                }}\n                            />\n                        </td>\n                        <td>\n                            {values.map(({ contexts, value, alias }) => (\n                                <p key={contexts.join()}>\n                                    {contexts.join(', ')} <code>{value}</code>\n                                    {alias && (\n                                        <>\n                                            <br />\n                                            <code>{alias}</code>\n                                        </>\n                                    )}\n                                </p>\n                            ))}\n                        </td>\n                    </tr>\n                ))}\n        </tbody>\n    </table>\n</div>\n",
+          "summary": "# Colors The semantic color tokens, which components use for their backgrounds, text, bord..."
+        }
+      }
+    }
+  }
+}
