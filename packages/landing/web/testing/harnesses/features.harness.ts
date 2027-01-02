@@ -61,6 +61,7 @@ export class FeaturePreviewHarness extends ComponentHarness {
     private readonly titleLocator = this.locatorFor('.title > :first-child');
     private readonly contextLocator = this.locatorFor('.title > :last-child');
     private readonly conceptLocator = this.locatorFor(ChipHarness);
+    private readonly conceptElementLocator = this.locatorFor(ChipHarness.hostSelector);
     private readonly statsLocator = this.locatorForAll('.stats > div');
     private readonly termsLocator = this.locatorForAll('.stats > div > dt');
     private readonly valuesLocator = this.locatorForAll('.stats > div > dd');
@@ -80,6 +81,14 @@ export class FeaturePreviewHarness extends ComponentHarness {
     /** The chip in the header, which marks the preview as a concept. */
     public async getConcept(): Promise<ChipHarness> {
         return await this.conceptLocator();
+    }
+
+    /** Where the context line and the Concept chip sit on the page. */
+    public async getHeaderBoxes(): Promise<{ context: ElementDimensions; concept: ElementDimensions }> {
+        const [context, concept] = await Promise.all([this.contextLocator(), this.conceptElementLocator()]);
+        const [contextBox, conceptBox] = await Promise.all([context.getDimensions(), concept.getDimensions()]);
+
+        return { context: contextBox, concept: conceptBox };
     }
 
     /** The label and value of each stat, in the order they draw; none when the preview shows no stats. */

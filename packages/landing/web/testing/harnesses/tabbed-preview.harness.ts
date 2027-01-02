@@ -29,6 +29,18 @@ export class TabbedPreviewRowHarness extends ComponentHarness {
         return await (await this.valueLocator()).text();
     }
 
+    /** Where the row, its name, and its number sit on the page. */
+    public async getBoxes(): Promise<{ row: ElementDimensions; name: ElementDimensions; value: ElementDimensions }> {
+        const [host, name, value] = await Promise.all([this.host(), this.nameLocator(), this.valueLocator()]);
+        const [rowBox, nameBox, valueBox] = await Promise.all([
+            host.getDimensions(),
+            name.getDimensions(),
+            value.getDimensions(),
+        ]);
+
+        return { row: rowBox, name: nameBox, value: valueBox };
+    }
+
     /** Whether the row is the current one, which the panel draws with a border. */
     public async isCurrent(): Promise<boolean> {
         return await (await this.host()).hasClass('current');
@@ -110,6 +122,28 @@ export class TabbedPreviewPanelHarness extends ComponentHarness {
     /** Where the panel sits on the page. */
     public async getBox(): Promise<ElementDimensions> {
         return await (await this.host()).getDimensions();
+    }
+
+    /** Where the context line, the Concept chip, the highlighted chip, and the inset sit on the page. */
+    public async getPartBoxes(): Promise<{
+        context: ElementDimensions;
+        concept: ElementDimensions;
+        highlight: ElementDimensions;
+        inset: ElementDimensions;
+    }> {
+        const [context, concept, highlight, inset] = await Promise.all([
+            this.contextLocator().then((part) => part.getDimensions()),
+            this.conceptLocator().then((part) => part.getDimensions()),
+            this.highlightLocator().then((part) => part.getDimensions()),
+            this.insetLocator().then((part) => part.getDimensions()),
+        ]);
+
+        return { context, concept, highlight, inset };
+    }
+
+    /** The space between the sides of the inset and its text, in pixels. */
+    public async getInsetPadding(): Promise<number> {
+        return parseFloat(await (await this.insetLocator()).getCssValue('padding-inline-start'));
     }
 }
 

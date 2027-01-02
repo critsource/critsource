@@ -1,3 +1,4 @@
+@use '@critsource/design-tokens/breakpoints.scss' as breakpoints;
 @use '@critsource/design-tokens/typography.scss' as *;
 
 // The Tabbed preview board of Penpot: a raised surface, padded space.16, with the tabs, the panel, and the caption
@@ -183,4 +184,32 @@ code {
 
     grid-row: 3;
     color: var(--color-foreground-muted);
+}
+
+// Below the narrow breakpoint, the paddings of the nested boxes would leave a row room for a letter or two a line. So each
+// box pads space.8 at the sides, the chip of the header and the number of a row wrap under the text beside them, and the
+// highlighted chip wraps its text, with corners that clear it, as the Chip does.
+@media (width < breakpoints.$breakpoint-narrow) {
+    :host,
+    dma-tab-panel {
+        padding: var(--space-8);
+    }
+
+    .header,
+    li {
+        flex-wrap: wrap;
+    }
+
+    li {
+        padding-inline: calc(var(--space-8) - var(--border-width-default));
+    }
+
+    .inset {
+        padding-inline: var(--space-8);
+    }
+
+    .highlight {
+        border-radius: var(--radius-lg);
+        white-space: normal;
+    }
 }
