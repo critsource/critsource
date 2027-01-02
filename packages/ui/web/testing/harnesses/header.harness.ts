@@ -1,4 +1,4 @@
-import { ComponentHarness, HarnessPredicate, type TestElement } from '@angular/cdk/testing';
+import { ComponentHarness, HarnessPredicate } from '@angular/cdk/testing';
 import { ButtonHarness } from './button.harness';
 import { LogoHarness } from './logo.harness';
 import { NavLinkHarness } from './nav-link.harness';
@@ -158,7 +158,7 @@ export class HeaderHarness extends ComponentHarness {
 
     /** How far `part` sits from each edge of the header. */
     public async getInsets(part: HeaderPart): Promise<HeaderPartInsets> {
-        const element: TestElement = await this.locatorFor(PART_SELECTORS[part])();
+        const element = await this.locatorFor(PART_SELECTORS[part])();
         const [header, { top, left, width, height }] = await Promise.all([
             (await this.host()).getDimensions(),
             element.getDimensions(),
